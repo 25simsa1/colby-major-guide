@@ -526,10 +526,6 @@
     if (bar && !bar.querySelector('.rp-btn')) {
       bar.appendChild(button('Save as PDF', 'planner__btn planner__btn--quiet'));
     }
-    var clearBtn = document.getElementById('plan-clear');
-    if (clearBtn && clearBtn.parentNode && !clearBtn.parentNode.querySelector('.rp-btn')) {
-      clearBtn.parentNode.insertBefore(button('Save as PDF', 'setup__clear'), clearBtn);
-    }
   }
 
   mount();

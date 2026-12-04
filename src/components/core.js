@@ -87,6 +87,32 @@ import { areasFrom, tagsOf } from './areas.js';
   }
   function takenCount() { return Object.keys(taken).length; }
 
+  /* Routes list choices as runs of codes joined by "or" ("CS 151, 152, 153 or 166",
+     "MA 160 or 165"): one requirement, not four. A run breaks at "and", a full stop,
+     or a long stretch of prose between two codes. */
+  function altGroups(p) {
+    var rows = stageCodeMap(p), groups = [];
+    p.path.forEach(function (st, si) {
+      var html = st.what, re = /<span class="code">[^<]+<\/span>/g, m, idx = 0, prevEnd = null;
+      var run = [], seps = [], codes = rows[si] || [];
+      function flush() {
+        if (run.length > 1 && seps.some(function (x) { return /\bor\b/.test(x); })) groups.push(run.slice());
+        run = []; seps = [];
+      }
+      while ((m = re.exec(html)) !== null) {
+        var cs = codes[idx++], code = cs && cs[0];
+        if (prevEnd !== null) {
+          var sep = html.slice(prevEnd, m.index).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ');
+          if (sep.length > 45 || /\band\b|;|\.|[()]/.test(sep)) flush(); else seps.push(sep);   /* a bracket is an aside, not a choice */
+        }
+        if (code && run.indexOf(code) === -1) run.push(code);
+        prevEnd = m.index + m[0].length;
+      }
+      flush();
+    });
+    return groups;
+  }
+
   /* the open requirements each route leaves ("one Colby computer science course"),
      read from the prose by slots.js: the database of which courses count where */
   var SLOTS = deriveSlots(PROGRAMS);
@@ -144,6 +170,7 @@ import { areasFrom, tagsOf } from './areas.js';
     progressOf: progressOf,
     progressFor: progressFor,
     slotsOf: function (id) { return (SLOTS[id] || []).slice(); },
+    altGroups: altGroups,
     addMany: addMany,
     isTaken: isTaken,
     isPlaced: function (c) { return !!placed[c]; },

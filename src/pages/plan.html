@@ -51,10 +51,7 @@
 <main id="top">
 
   <section class="shell datum plan" id="plan">
-    <div class="datum__head">
-      <h2>Where you stand</h2>
-    </div>
-    <p class="datum__lede">Start with your transcript and we&rsquo;ll fill in the rest. This is a friendly preview; Workday holds your official audit.</p>
+    <h2 class="sr-only">Where you stand</h2>
 
     <h3 class="phase"><span>1</span>Add your courses</h3>
     <div class="tx">
@@ -66,20 +63,22 @@
           <span>The unofficial transcript PDF from Workday. It stays on your computer.</span>
           <span class="tx__cta">Choose a PDF</span>
         </label>
-        <details class="tx__paste">
-          <summary>Or paste the text</summary>
-          <label class="sr-only" for="tx-text">Transcript text</label>
-          <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
-          <button type="button" class="planner__btn" id="tx-read">Read it</button>
-        </details>
       </div>
       <div id="tx-out" aria-live="polite"></div>
     </div>
+    <details class="tx-other">
+      <summary>Other ways to add courses</summary>
+      <div class="tx__paste">
+        <p class="tx-other__label">Paste your transcript text</p>
+          <label class="sr-only" for="tx-text">Transcript text</label>
+          <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
+          <button type="button" class="planner__btn" id="tx-read">Read it</button>
+      </div>
     <div class="taken" id="taken">
-      <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="false" aria-controls="taken-panel">
-        Or add courses one by one <span class="taken__n" id="taken-n">0</span>
+      <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="true" aria-controls="taken-panel">
+        Add a course by number <span class="taken__n" id="taken-n">0</span>
       </button>
-      <div class="taken__panel" id="taken-panel" hidden>
+      <div class="taken__panel" id="taken-panel">
         <div class="taken__col">
           <label class="taken__label" for="course-find">Find a course you have finished</label>
           <input class="find taken__find" id="course-find" type="search" autocomplete="off"
@@ -98,6 +97,7 @@
     </div>
 
 
+    </details>
     <div id="plan-courses" data-reveal="2"></div>
 
     <p class="step__skip" data-reveal-only="1"><button type="button" class="linkish" id="plan-skip">No transcript handy? Skip ahead &rarr;</button></p>
@@ -137,31 +137,29 @@
   </section>
 
 
-  <section class="shell datum planner" id="planner" hidden>
-    <div class="datum__head">
-      <h2>Plan your four years</h2>
-    </div>
-    <p class="datum__lede">Drag what&rsquo;s left into the terms you want, or press <b>Lay out a draft</b> and adjust from there. Dashed chips hold a spot for any course that meets a requirement.</p>
+  <section class="shell planner" id="planner" hidden>
+    <h3 class="phase"><span>4</span>Plan your four years</h3>
+    <p class="phase__hint">Drag courses into terms, or press <b>Lay out a draft</b> and adjust.</p>
 
-    <div class="planner__bar">
-      <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
-      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Start over</button>
-      <span class="planner__note" id="planner-share-note"></span>
-    </div>
     <input class="planner__link" id="planner-share-out" hidden readonly aria-label="A link containing your plan">
 
     <div class="pbank" id="planner-bank"></div>
     <div id="planner-grid"></div>
     <div id="planner-sum"></div>
 
-    <div class="rec">
+    <div class="rec" hidden>
       <button type="button" class="rec__go" id="rec-go">Recommend next courses</button>
       <p class="rec__lede">Not sure what to take next? Get suggestions from your routes, soonest first.</p>
       <div id="rec-out" hidden></div>
     </div>
 
 
-    <p class="datum__note">No account needed: your plan lives in this browser. <b>Copy a link</b> to open it on another device. Nothing here registers you for a class; that happens in Workday.</p>
+    <div class="planner__bar planner__bar--quiet">
+      <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
+      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Start over</button>
+      <span class="planner__note" id="planner-share-note"></span>
+    </div>
+    <p class="phase__hint">Saved in this browser, no account needed. Registering still happens in Workday.</p>
 
     <div class="pickwrap" id="picker" hidden>
       <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pick-title">

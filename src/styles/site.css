@@ -1458,12 +1458,12 @@ p { margin: 0; text-wrap: pretty; }
 .map.no-gl .map__key { display: none; }
 
 /* ======================= Where you stand: revealed as you fill it in ======================= */
-.plan .phase {
+.phase {
   display: flex; align-items: center; gap: var(--space-sm);
   margin: var(--space-2xl) 0 var(--space-md);
   font-size: var(--text-lg); font-variation-settings: "wdth" 104; color: var(--ink);
 }
-.plan .phase span {
+.phase span {
   display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
   background: var(--colby); color: var(--ground); font: 700 var(--text-sm)/1 var(--font-code);
 }
@@ -1528,3 +1528,29 @@ p { margin: 0; text-wrap: pretty; }
 .mycourse__drop { border: 0; background: none; color: var(--ink-3); font-size: 1.1rem; cursor: pointer; line-height: 1; }
 .mycourse__drop:hover { color: var(--ink); }
 .req__from { color: var(--colby); font-weight: 600; }
+
+/* ======================= simpler plan page ======================= */
+.plan { padding-top: var(--space-xl); }
+.planner { padding-block: 0 var(--space-3xl); }
+.phase__hint { margin: calc(-1 * var(--space-xs)) 0 var(--space-md); font-size: var(--text-sm); color: var(--ink-3); }
+.tx__in { grid-template-columns: minmax(0, 40rem); }
+.tx-other { margin-top: var(--space-sm); }
+.tx-other > summary { cursor: pointer; font-size: var(--text-sm); color: var(--colby); text-decoration: underline; text-underline-offset: 3px; width: max-content; }
+.tx-other[open] > summary { margin-bottom: var(--space-sm); }
+.tx-other__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
+.tx-other .taken { margin-top: var(--space-md); border: 1px solid var(--rule); border-radius: 10px; }
+.tx-other .taken__toggle { pointer-events: none; }
+.pcard__tally { font-size: var(--text-md); }
+.pcard__next { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--ink-2); }
+.pcard__next span { display: inline-block; margin-right: 0.5rem; font: 700 0.68rem/1 var(--font-code); letter-spacing: 0.06em; text-transform: uppercase; color: var(--colby); }
+.pcard__more { margin-top: var(--space-sm); }
+.pcard__more > summary { cursor: pointer; font-size: var(--text-sm); color: var(--colby); }
+.reqs__done { grid-column: 1 / -1; list-style: none; }
+.reqs__done > details > summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--colby); padding: var(--space-xs) 0; }
+.planner__bar--quiet { margin-top: var(--space-lg); gap: var(--space-xs) var(--space-md); }
+.planner__bar--quiet .planner__btn, .planner__bar--quiet button {
+  background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important;
+  color: var(--colby) !important; font: 500 var(--text-sm)/1.4 var(--font-sign) !important;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+#planner-sum { display: none; }

@@ -258,18 +258,23 @@
       h += '<p class="pcard__none">This route names no specific course numbers, so there is nothing here to tick off. Open it on the chart for the requirements in full.</p>';
     } else {
       h += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
-      h += '<p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> ' +
-           plural(pr.total, 'requirement') + ' done';
-      if (left.length) {
-        h += ', <b>' + left.length + '</b> left';
-        if (yr) {
-          h += reachable.length === left.length
-            ? ', all normally open to you as a ' + yr.label.toLowerCase()
-            : ', ' + reachable.length + ' of them normally open to you as a ' + yr.label.toLowerCase();
-        }
-      }
-      h += '.</p>';
-
+      h += '<p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> done</p>';
+      /* what to take next: the earliest open named courses, then unfilled open requirements */
+      var nextUp = [], groups = API.altGroups(p);
+      reachable.forEach(function (c) {
+        if (nextUp.length >= 3) return;
+        /* "CS 151, 152 or 153" is one choice: show it once, and not at all once one is done */
+        var g = groups.find(function (gr) { return gr.indexOf(c.code) !== -1; });
+        if (g && (g.some(API.isTaken) || g[0] !== c.code && reachable.some(function (x) { return x.code === g[0]; }))) return;
+        nextUp.push(g ? esc(g.join(' / ')) : esc(c.code));
+      });
+      slots.forEach(function (sl) {
+        if (nextUp.length >= 4) return;
+        var got = pr.fills.filter(function (f) { return f.slot === sl.label; }).length;
+        if (got < sl.n) nextUp.push(esc(sl.label.replace(/^(\w)/, function (x) { return x.toLowerCase(); })));
+      });
+      if (nextUp.length) h += '<p class="pcard__next"><span>Next up</span>' + nextUp.join(' &middot; ') + '</p>';
+      h += '<details class="pcard__more"><summary>See the whole route</summary>';
       h += '<ol class="stages">';
       API.stageCodes(p).forEach(function (row, i) {
         var codes = [], seen = {};
@@ -305,6 +310,7 @@
         });
         h += '</ul>';
       }
+      h += '</details>';
     }
 
     if ((p.rules || []).length) {
@@ -332,8 +338,18 @@
 
   function renderReqs() {
     var host = el('plan-reqs');
-    var h = '';
+    var h = '', done = '';
     REQS.forEach(function (r) {
+      var out = reqHtml(r);
+      if (reqMet(r)) done += out; else h += out;
+    });
+    var nDone = REQS.filter(reqMet).length;
+    host.innerHTML = h + (nDone ? '<li class="reqs__done"><details><summary>&#10003; ' + nDone + ' done</summary><ul class="reqs__list">' + done + '</ul></details></li>' : '');
+  }
+
+  function reqHtml(r) {
+    var h = '';
+    (function () {
       var met = reqMet(r), v = reqValue(r);
       h += '<li class="req"' + (met ? ' data-met="yes"' : '') + '>';
       if (r.kind === 'check') {
@@ -352,8 +368,8 @@
       }
       var from = AUTO.from[r.key];
       h += '<span class="req__how">' + (from ? '<span class="req__from">From ' + from.map(esc).join(', ') + '</span>' : r.how) + '</span></li>';
-    });
-    host.innerHTML = h;
+    })();
+    return h;
   }
 
   /* ------------------------------------------------------------- render */
@@ -460,15 +476,6 @@
         bad.forEach(function (w) { h += '<li>' + esc(w) + '</li>'; });
         h += '</ul>';
       }
-      if (plan.programs.length > 1 && totalAll) {
-        h += '<p class="plan__total">Across everything you have declared: <b>' + totalDone +
-             ' of ' + totalAll + '</b> named courses done. Programs that share a course only ' +
-             'count it once each, so the total runs ahead of the real number of classes.</p>';
-      }
-      h += '<p class="plan__legend">Every course number below is a button: click one to mark it done, ' +
-           'click it again to undo. ' + (yearOf(plan.year)
-             ? 'A dashed outline means the course sits at a level that normally opens above your year.'
-             : 'Pick a class year above and the ones you cannot register for yet get marked.') + '</p>';
       plan.programs.forEach(function (id) { h += programCard(id); });
       out.innerHTML = h;
     }
