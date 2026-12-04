@@ -10,8 +10,8 @@ owes whichever major they pick.
 produced by Colby College, and it is not an authoritative source for degree requirements.
 The Colby wordmark and Colby Blue are the College's trademarks, used here to identify the
 subject of the guide, not to suggest the College made or approved it. The page carries an
-"Unofficial" tag in the header and a full notice in the colophon. **Keep both.** The mule
-in the colophon is an original drawing made for this page, not the College's athletics mark.
+"Unofficial" tag in the header and a full notice in the colophon. **Keep both.** The compass
+mark in the colophon and the tab icon is an original drawing made for this page, not a College mark.
 
 If this ever goes anywhere public-facing beyond a personal site, it is worth a note to
 Colby Communications about the wordmark.

@@ -85,7 +85,7 @@
  * academic divisions keep their own hues, pushed off Colby Blue's hue angle so a
  * selected node can never be misread as a division.
  * Type: Archivo (variable width, used as signage) + Azeret Mono (course codes only).
- * The mule mark is an original drawing, not the College's athletics logo.
+ * The compass mark is an original drawing, not a College logo.
  */
 
 /* ============================ tokens ============================ */
@@ -490,7 +490,7 @@ p { margin: 0; text-wrap: pretty; }
 .colophon a { color: var(--signal); text-underline-offset: 3px; }
 .colophon a:hover { color: var(--ink); }
 
-.mule { flex: none; fill: var(--colby); display: block; }
+.mark { flex: none; fill: var(--colby); display: block; }
 .head__logo { display: block; height: 30px; width: auto; flex: none; }
 @media (max-width: 430px) { .head__logo { height: 24px; } }
 /* The College's own wordmark is on this page, so the fact that this is not the
@@ -503,9 +503,9 @@ p { margin: 0; text-wrap: pretty; }
 }
 .head__meta { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
 .head__brand { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: inherit; }
-.head__brand .mule[hidden] { display: none; }
+.head__brand .mark[hidden] { display: none; }
 .colophon__brand { display: flex; align-items: center; gap: var(--space-sm); }
-.colophon__brand .mule { width: 40px; height: 40px; }
+.colophon__brand .mark { width: 40px; height: 40px; }
 .disclaimer {
   margin-top: var(--space-lg); padding: var(--space-md);
   border: 1px solid var(--rule-2); border-radius: 2px;
