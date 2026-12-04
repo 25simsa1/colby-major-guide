@@ -91,8 +91,7 @@ export function standing(r) {
   done.forEach(function (c) { if (/^January/.test(c.term)) jans[c.term] = true; });
   out.reqs.jan = Object.keys(jans).length;
   if (r.creditsEarned) out.reqs.cr = r.creditsEarned;
-  /* Colby marks W1 courses with a W after the number ("AR 101W") */
-  if (done.some(function (c) { return /\d[W]$/.test(c.code); })) out.reqs.W1 = true;
+  /* areas, W1 and diversity come from the catalogue's designations (areas.js) */
   /* three semesters of one language: done at 127 (modern) or 131 (classical) */
   if (done.some(function (c) {
     var pre = c.code.slice(0, 2), n = parseInt(c.code.slice(3), 10);

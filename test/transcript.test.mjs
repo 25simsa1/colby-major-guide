@@ -54,7 +54,7 @@ test('reads declared programs and course statuses', () => {
 test('standing: year, January programs, credits, W1 and language', () => {
   const st = standing(parseTranscript(sample));
   assert.equal(st.year, 'so');               // Fall, Spring, Fall: the third semester
-  assert.deepEqual(st.reqs, { jan: 1, cr: 20, W1: true, lang: true });
+  assert.deepEqual(st.reqs, { jan: 1, cr: 20, lang: true });
 });
 
 test('empty or unrelated text gives nothing', () => {

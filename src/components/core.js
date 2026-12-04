@@ -4,6 +4,7 @@
  * small surface plan.js, planner.js, seats.js, timetable.js and report.js read. */
 
 import { deriveSlots, progressWith } from './slots.js';
+import { areasFrom, tagsOf } from './areas.js';
 
 (function () {
   'use strict';
@@ -94,8 +95,27 @@ import { deriveSlots, progressWith } from './slots.js';
   function progressFor(id, codes, has) {
     return progressWith(PROGRAM_COURSES[id] || [], SLOTS[id] || [], codes, has);
   }
+  /* "AR 101W" on the list also satisfies a route that names "AR 101" */
+  function base(c) { return c.replace(/^([A-Z]{2,3} \d{3})[A-Z]+$/, '$1'); }
+  function isTaken(c) {
+    if (taken[c]) return true;
+    for (var k in taken) if (base(k) === c) return true;
+    return false;
+  }
   function progressOf(id) {
-    return progressFor(id, Object.keys(taken), function (c) { return taken[c] ? 'done' : null; });
+    return progressFor(id, Object.keys(taken), function (c) { return isTaken(c) ? 'done' : null; });
+  }
+
+  /* AP placements and credit by exam: on the list, but they do not settle areas */
+  var PLACED_STORE = 'colbymajorguide.placed', placed = Object.create(null);
+  try { (JSON.parse(localStorage.getItem(PLACED_STORE) || '[]') || []).forEach(function (c) { placed[c] = true; }); } catch (e) {}
+  function markPlaced(list) {
+    list.forEach(function (c) { placed[c] = true; });
+    try { localStorage.setItem(PLACED_STORE, JSON.stringify(Object.keys(placed))); } catch (e) {}
+  }
+  /* the all-College requirements the list settles on its own, and which course did it */
+  function autoReqs() {
+    return areasFrom(Object.keys(taken).filter(function (c) { return !placed[c]; }));
   }
 
   /* any real code, not only route-named ones: an unnamed course can still fill an open slot */
@@ -125,7 +145,12 @@ import { deriveSlots, progressWith } from './slots.js';
     progressFor: progressFor,
     slotsOf: function (id) { return (SLOTS[id] || []).slice(); },
     addMany: addMany,
-    isTaken: function (c) { return !!taken[c]; },
+    isTaken: isTaken,
+    isPlaced: function (c) { return !!placed[c]; },
+    markPlaced: markPlaced,
+    autoReqs: autoReqs,
+    tagsOf: tagsOf,
+    taken: function () { return Object.keys(taken).sort(); },
     takenCount: takenCount,
     add: addCourse,
     remove: removeCourse,

@@ -308,8 +308,8 @@
     }
 
     if ((p.rules || []).length) {
-      h += '<details class="pcard__rules"><summary>' + p.rules.length + ' ' +
-           plural(p.rules.length, 'rule') + ' no course list can check</summary><ul>';
+      h += '<details class="pcard__rules"><summary>' + p.rules.length + ' more ' +
+           plural(p.rules.length, 'rule') + ' to know</summary><ul>';
       p.rules.forEach(function (r) { h += '<li>' + r + '</li>'; });
       h += '</ul></details>';
     }
@@ -319,10 +319,13 @@
 
   /* ------------------------------------------------- all-College section */
 
+  /* what your course list settles by itself, from the catalogue's designations */
+  var AUTO = { reqs: {}, from: {} };
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
   function reqValue(r) {
-    var v = plan.reqs[r.key];
-    if (r.kind === 'check') return v ? 1 : 0;
-    return typeof v === 'number' && isFinite(v) ? v : 0;
+    var v = plan.reqs[r.key], a = AUTO.reqs[r.key];
+    if (r.kind === 'check') return (v || a) ? 1 : 0;
+    return Math.max(num(v), num(a));
   }
   function reqNeed(r) { return r.kind === 'check' ? 1 : r.need; }
   function reqMet(r) { return reqValue(r) >= reqNeed(r); }
@@ -347,7 +350,8 @@
         h += '<span class="step"><input type="number" min="0" max="200" step="1" value="' + v +
              '" data-num="' + r.key + '" aria-label="' + stripTags(r.label) + '"><b>/ ' + r.need + '</b></span>';
       }
-      h += '<span class="req__how">' + r.how + '</span></li>';
+      var from = AUTO.from[r.key];
+      h += '<span class="req__how">' + (from ? '<span class="req__from">From ' + from.map(esc).join(', ') + '</span>' : r.how) + '</span></li>';
     });
     host.innerHTML = h;
   }
@@ -388,8 +392,33 @@
     if (setup) setup.querySelector('button, input').focus();
   });
 
+  /* every course on your list: what it carries, and what it counts toward */
+  function renderCourses() {
+    var host = el('plan-courses');
+    if (!host) return;
+    var codes = API.taken();
+    if (!codes.length) { host.innerHTML = ''; return; }
+    var h = '<ul class="mycourses">';
+    codes.forEach(function (c) {
+      var tags = API.tagsOf(c), placedIt = API.isPlaced(c);
+      var counts = plan.programs.filter(function (id) {
+        var pr = API.progressOf(id);
+        return API.coursesOf(id).indexOf(c) !== -1 || API.coursesOf(id).indexOf(c.replace(/[A-Z]+$/, '')) !== -1 ||
+               pr.fills.some(function (f) { return f.code === c; });
+      }).map(function (id) { return plain(API.byId[id].short || API.byId[id].name); });
+      h += '<li><span class="mycourse__code">' + esc(c) + '</span>' +
+        '<span class="mycourse__tags">' + (placedIt ? '<i class="tag tag--ap">AP / exam</i>' : '') +
+        (placedIt ? '' : tags.map(function (t) { return '<i class="tag">' + esc(t) + '</i>'; }).join('')) + '</span>' +
+        '<span class="mycourse__for">' + (counts.length ? esc(counts.join(', ')) : '') + '</span>' +
+        '<button type="button" class="mycourse__drop" data-uncourse="' + esc(c) + '" aria-label="Remove ' + esc(c) + '">&times;</button></li>';
+    });
+    host.innerHTML = '<h4 class="mycourses__head">Your courses <span>' + codes.length + '</span></h4>' + h + '</ul>';
+  }
+
   function render() {
     var keep = focusKey();
+    AUTO = API.autoReqs();
+    renderCourses();
     if (root) {
       var n = step();
       root.dataset.step = n;
@@ -465,6 +494,11 @@
     } else if (t.dataset.drop) {
       drop(t.dataset.drop);
     }
+  });
+
+  if (el('plan-courses')) el('plan-courses').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-uncourse]');
+    if (b) API.remove(b.dataset.uncourse);
   });
 
   el('plan-reqs').addEventListener('click', function (ev) {

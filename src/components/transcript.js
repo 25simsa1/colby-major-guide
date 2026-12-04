@@ -100,7 +100,7 @@ import { parseTranscript, standing } from './transcript-parse.js';
     r.courses.forEach(function (c) {
       groups[c.status].push(c);
       if (c.family || c.status === 'none') return;
-      c.keep = onRoute(c) || c.code;
+      c.keep = c.code;                         /* every course, not only route ones */
       [c.code, c.base].forEach(function (k) {
         if (!status[k]) codes.push(k);
         if (status[k] !== 'done') status[k] = c.status === 'done' ? 'done' : 'going';
@@ -127,7 +127,6 @@ import { parseTranscript, standing } from './transcript-parse.js';
     if (st.year) settles.push('you are a <b>' + YEAR_WORD[st.year] + '</b>');
     if (st.reqs.cr) settles.push('<b>' + st.reqs.cr + '</b> of 128 credits');
     settles.push('<b>' + st.reqs.jan + '</b> of 3 January programs');
-    if (st.reqs.W1) settles.push('W1 writing <b>done</b>');
     settles.push(st.reqs.lang ? 'language <b>done</b>' : 'language not yet');
 
     var h = '<p class="tx-sum">Read <b>' + r.courses.length + ' courses</b>: ' + groups.done.length + ' finished or placed out, ' +
@@ -166,7 +165,8 @@ import { parseTranscript, standing } from './transcript-parse.js';
     h += '<p class="tx-note">That adds your finished courses below, declares your programs, sets your class year and ticks what the transcript settles. Distribution areas and diversity are not printed on a transcript, so those stay yours to tick. Workday holds the real audit.</p>';
 
     out.innerHTML = h;
-    last = { summary: settles, count: doneCodes.length, done: doneCodes, going: goingCodes, standing: st, programs: declared.map(function (p) { return p.id; }) };
+    last = { placed: groups.done.filter(function (c) { return /^(PL|CR)$/.test(c.grade) && c.keep; }).map(function (c) { return c.keep; }),
+             summary: settles, count: doneCodes.length, done: doneCodes, going: goingCodes, standing: st, programs: declared.map(function (p) { return p.id; }) };
   }
 
   out.addEventListener('click', function (ev) {
@@ -174,6 +174,7 @@ import { parseTranscript, standing } from './transcript-parse.js';
     if (!b || !last) return;
     var going = document.getElementById('tx-going');
     API.addMany(last.done.concat(going && going.checked ? last.going : []));
+    API.markPlaced(last.placed);
     if (PLAN) PLAN.apply({ year: last.standing.year, reqs: last.standing.reqs, programs: last.programs });
     /* the reading has done its job: fold it to one line and let the steps below take over */
     var full = out.innerHTML.replace(/<div class="tx-actions">[\s\S]*$/, '');

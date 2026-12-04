@@ -44,7 +44,7 @@
 </header>
   <section class="shell title">
     <h1 class="lift" style="--i:0">Your plan</h1>
-    <p class="title__lede lift" style="--i:1">Where you stand and the four years ahead. Everything stays in this browser.</p>
+    <p class="title__lede lift" style="--i:1">Let&rsquo;s see where you are and what&rsquo;s next. Three quick steps, and nothing ever leaves your browser.</p>
   </section>
 </div>
 
@@ -53,22 +53,21 @@
   <section class="shell datum plan" id="plan">
     <div class="datum__head">
       <h2>Where you stand</h2>
-      <p class="spec">Your year, your programs, what is left</p>
     </div>
-    <p class="datum__lede">Start with your transcript, or add the courses you have finished by hand. Everything below is matched against them: your class year, the programs you have declared, every route's named courses and open requirements, and the all-College requirements. <b>Workday holds the official audit and this is not it</b>, but it shows the shape of what is left early enough that you can still change your mind.</p>
+    <p class="datum__lede">Start with your transcript and we&rsquo;ll fill in the rest. This is a friendly preview; Workday holds your official audit.</p>
 
-    <h3 class="step"><span>1</span>Your courses</h3>
+    <h3 class="phase"><span>1</span>Add your courses</h3>
     <div class="tx">
       <div class="tx__in">
         <label class="tx__drop">
           <input type="file" id="tx-file" accept="application/pdf,.pdf,text/plain,.txt">
           <span class="tx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
-          <b>Upload your transcript</b>
-          <span>Drop the unofficial transcript PDF from Workday here. It is read in this browser and never sent anywhere.</span>
+          <b>Drop your transcript here</b>
+          <span>The unofficial transcript PDF from Workday. It stays on your computer.</span>
           <span class="tx__cta">Choose a PDF</span>
         </label>
         <details class="tx__paste">
-          <summary>Or paste its text</summary>
+          <summary>Or paste the text</summary>
           <label class="sr-only" for="tx-text">Transcript text</label>
           <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
           <button type="button" class="planner__btn" id="tx-read">Read it</button>
@@ -78,7 +77,7 @@
     </div>
     <div class="taken" id="taken">
       <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="false" aria-controls="taken-panel">
-        Courses I&rsquo;ve taken <span class="taken__n" id="taken-n">0</span>
+        Or add courses one by one <span class="taken__n" id="taken-n">0</span>
       </button>
       <div class="taken__panel" id="taken-panel" hidden>
         <div class="taken__col">
@@ -99,9 +98,11 @@
     </div>
 
 
-    <p class="step__skip" data-reveal-only="1"><button type="button" class="linkish" id="plan-skip">No transcript? Start with your year and programs</button></p>
+    <div id="plan-courses" data-reveal="2"></div>
 
-    <h3 class="step" data-reveal="2"><span>2</span>Your year and programs</h3>
+    <p class="step__skip" data-reveal-only="1"><button type="button" class="linkish" id="plan-skip">No transcript handy? Skip ahead &rarr;</button></p>
+
+    <h3 class="phase" data-reveal="2"><span>2</span>Your year and majors</h3>
     <div class="setup" data-reveal="2">
       <div class="setup__row">
         <span class="setup__label" id="yr-label">Class year</span>
@@ -109,7 +110,7 @@
         <button type="button" class="setup__clear" id="plan-clear">Start over</button>
       </div>
       <div class="setup__row">
-        <label class="setup__label" for="plan-find">What you are doing</label>
+        <label class="setup__label" for="plan-find">Add a major or minor</label>
         <div class="setup__find">
           <input class="find" id="plan-find" type="search" autocomplete="off"
                  placeholder="e.g. Computer Science, Government, Music">
@@ -117,31 +118,30 @@
         </div>
       </div>
       <div class="setup__row">
-        <span class="setup__label">Declared</span>
+        <span class="setup__label">Yours</span>
         <ul class="chips chips--chosen" id="plan-chosen" aria-label="Programs you have declared"></ul>
       </div>
     </div>
 
-    <h3 class="step" data-reveal="3"><span>3</span>What is left</h3>
-    <p class="step__wait" data-reveal-only="2">Pick the programs you have declared, or are thinking about, and what is left on each appears here.</p>
+    <h3 class="phase" data-reveal="3"><span>3</span>What&rsquo;s left</h3>
+    <p class="step__wait" data-reveal-only="2">Add a major above, even one you&rsquo;re only thinking about, and what&rsquo;s left shows up here.</p>
     <div id="plan-out" data-reveal="3"></div>
 
     <div class="reqs" data-reveal="3">
-      <h3 class="datum__sub">The all-College requirements <span class="reqs__tally" id="plan-reqs-tally"></span></h3>
-      <p class="reqs__note">Credits, January programs, W1 and language come from a transcript; distribution areas and diversity are not printed on one, so those are yours to tick. Every one of them is spelled out in full on <a href="requirements.html">the requirements page</a>.</p>
+      <h3 class="datum__sub">College-wide requirements <span class="reqs__tally" id="plan-reqs-tally"></span></h3>
+      <p class="reqs__note">Ticked for you from your courses where the catalogue says so. Tick anything else yourself. <a href="requirements.html">What each one means</a></p>
       <ul class="reqs__list" id="plan-reqs"></ul>
     </div>
 
-    <p class="datum__note" data-reveal="3">Every count here is of <b>courses named on a route</b>. Routes also say things like &ldquo;four electives at the 200 level&rdquo;, which no list of numbers can stand in for, so a full bar means the named courses are done and not that the program is. Levels follow the catalogue rule that 200 opens to sophomores and 300 to juniors, and an instructor may admit you to either earlier.</p>
+    <p class="datum__note" data-reveal="3">Counts come from the courses each route names, plus its open requirements. Your advisor and Workday have the final word.</p>
   </section>
 
 
   <section class="shell datum planner" id="planner" hidden>
     <div class="datum__head">
-      <h2>Plan the four years</h2>
-      <p class="spec">Twelve terms &middot; saved in this browser</p>
+      <h2>Plan your four years</h2>
     </div>
-    <p class="datum__lede">Put the courses you intend to take into the term you intend to take them. The plan checks each one against the year it sits in, tells you which of your declared programs it covers, and counts your JanPlans. Colby&rsquo;s year is three terms, so January gets a slot of its own.</p>
+    <p class="datum__lede">Drag what&rsquo;s left into the terms you want, or press <b>Lay out a draft</b> and adjust from there. Dashed chips hold a spot for any course that meets a requirement.</p>
 
     <div class="planner__bar">
       <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
@@ -156,12 +156,12 @@
 
     <div class="rec">
       <button type="button" class="rec__go" id="rec-go">Recommend next courses</button>
-      <p class="rec__lede">Put in everything you have done and everything you have already placed. Then this reads your declared routes and says what is left, soonest first.</p>
+      <p class="rec__lede">Not sure what to take next? Get suggestions from your routes, soonest first.</p>
       <div id="rec-out" hidden></div>
     </div>
 
 
-    <p class="datum__note"><b>There is no account, and that is deliberate.</b> Your plan lives in this browser and nowhere else. Hyperschedule can offer a Claremont sign-in because it runs a server that completes the handshake with the colleges&rsquo; identity provider; this site is a handful of files with nothing behind them, and a page that asked you for a Colby password would look exactly like one phishing for it. What signing in really buys is carrying your plan to another device, which the link button above does instead. Nothing here is a registration: <b>a course is only really yours once it is registered in Workday</b>.</p>
+    <p class="datum__note">No account needed: your plan lives in this browser. <b>Copy a link</b> to open it on another device. Nothing here registers you for a class; that happens in Workday.</p>
 
     <div class="pickwrap" id="picker" hidden>
       <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pick-title">
