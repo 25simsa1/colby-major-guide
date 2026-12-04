@@ -40,8 +40,16 @@ export function parseTranscript(text) {
     return k ? { name: k[1].trim(), kind: k[2].toLowerCase() } : { name: s.trim(), kind: 'major' };
   }).filter(function (d) { return d.name; });
 
-  var byCode = Object.create(null), order = [];
+  var byCode = Object.create(null), order = [], terms = [], term = '', credits = 0;
   for (i = 0; i < lines.length; i++) {
+    /* "Period Start Date Sep 3, 2025 Fall 2025 Period End Date ..." opens a term */
+    var t = lines[i].match(/\b(Fall|Spring|January|Summer) (\d{4})\b/);
+    if (t && /Period|^(Fall|Spring|January|Summer) \d{4}$/.test(lines[i])) {
+      term = t[1] + ' ' + t[2];
+      if (terms.indexOf(term) === -1) terms.push(term);
+    }
+    var cum = lines[i].match(/Cumulative Credits Earned\s+(\d+(?:\.\d+)?)/);
+    if (cum) credits = parseFloat(cum[1]);
     var c = lines[i].match(COURSE);
     if (!c) continue;
     var suffix = c[3], section = c[4];
@@ -58,7 +66,7 @@ export function parseTranscript(text) {
     var title = c[5].replace(GRADE, ' ').replace(/\s\d{1,2}\.\d{2}.*$/, '').trim();
     var entry = {
       code: code, base: c[1] + ' ' + c[2], title: title,
-      credits: parseFloat(g[1]), grade: g[2], status: statusOf(g[2]),
+      credits: parseFloat(g[1]), grade: g[2], status: statusOf(g[2]), term: term,
       family: /X/.test(c[2])
     };
     var had = byCode[code];
@@ -66,5 +74,29 @@ export function parseTranscript(text) {
     else if (RANK[entry.status] > RANK[had.status]) byCode[code] = entry;   /* a retake that passed */
   }
 
-  return { declared: declared, courses: order.map(function (k) { return byCode[k]; }) };
+  return { declared: declared, courses: order.map(function (k) { return byCode[k]; }),
+           terms: terms, creditsEarned: credits };
+}
+
+/* What a transcript settles of the all-College requirements, and nothing it does not.
+   Distribution areas and diversity are not printed on it, so they are left alone. */
+var MODERN = ['CN', 'JA', 'FR', 'GM', 'IT', 'RU', 'SP'], CLASSICAL = ['LA', 'GK'];
+export function standing(r) {
+  var sems = r.terms.filter(function (t) { return /^(Fall|Spring)/.test(t); }).length;
+  var done = r.courses.filter(function (c) { return c.status === 'done'; });
+  var out = { reqs: {} };
+  if (sems) out.year = ['fy', 'so', 'jr', 'sr'][Math.min(3, Math.floor((sems - 1) / 2))];
+  /* a January term counts once something in it is finished */
+  var jans = {};
+  done.forEach(function (c) { if (/^January/.test(c.term)) jans[c.term] = true; });
+  out.reqs.jan = Object.keys(jans).length;
+  if (r.creditsEarned) out.reqs.cr = r.creditsEarned;
+  /* Colby marks W1 courses with a W after the number ("AR 101W") */
+  if (done.some(function (c) { return /\d[W]$/.test(c.code); })) out.reqs.W1 = true;
+  /* three semesters of one language: done at 127 (modern) or 131 (classical) */
+  if (done.some(function (c) {
+    var pre = c.code.slice(0, 2), n = parseInt(c.code.slice(3), 10);
+    return (MODERN.indexOf(pre) !== -1 && n >= 127) || (CLASSICAL.indexOf(pre) !== -1 && n >= 131);
+  })) out.reqs.lang = true;
+  return out;
 }

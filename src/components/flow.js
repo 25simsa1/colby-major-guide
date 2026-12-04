@@ -10,11 +10,47 @@
  * Bails out to a static CSS gradient when WebGL is unavailable, renders a single
  * frame under prefers-reduced-motion, and stops the loop when scrolled out of view.
  */
+/* The field itself, shared: the hero draws it flat behind the title, and map.js
+   lays it on the ground under the galaxies so it tilts and pans with the map. */
+export var FLOW_GLSL = [
+  'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+  'float noise(vec2 p){',
+  '  vec2 i = floor(p), f = fract(p);',
+  '  vec2 u = f * f * (3.0 - 2.0 * f);',
+  '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),',
+  '             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);',
+  '}',
+  'float fbm(vec2 p){',
+  '  float v = 0.0, a = 0.5;',
+  '  for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.03; a *= 0.5; }',
+  '  return v;',
+  '}',
+  'vec3 flowColour(vec2 p, float t){',
+  /* two rounds of domain warping: the field drags itself around, which is what
+     makes the result curl and sheet like ink rather than churn like static */
+  '  vec2 q = vec2(fbm(p + vec2(0.0, 0.0) + t * 0.9),',
+  '                fbm(p + vec2(5.2, 1.3) - t * 0.7));',
+  '  vec2 r = vec2(fbm(p + 3.4 * q + vec2(1.7, 9.2) + t * 1.15),',
+  '                fbm(p + 3.4 * q + vec2(8.3, 2.8) - t * 0.85));',
+  '  float f = fbm(p + 3.6 * r);',
+  /* three-stop ramp: near-black navy ground, Colby Blue body, a cooler blue on
+     the crests. Kept off pure white so text over it stays readable. */
+  '  vec3 deep   = vec3(0.020, 0.043, 0.098);',
+  '  vec3 colby  = vec3(0.000, 0.129, 0.412);',
+  '  vec3 crest  = vec3(0.235, 0.529, 0.937);',
+  '  vec3 col = mix(deep, colby, smoothstep(0.24, 0.72, f));',
+  /* highlights ride the warp magnitude, so they sit on the folds */
+  '  return mix(col, crest, smoothstep(0.42, 0.98, length(r) * 1.25) * 0.85);',
+  '}'
+].join('\n');
+
 (function () {
   'use strict';
 
-  /* the same field runs behind the hero and, darker, behind the map's stars */
-  function field(canvas, map) {
+  function field(canvas) {
+  /* once per canvas: a dev reload can evaluate this module twice */
+  if (canvas.dataset.flow) return;
+  canvas.dataset.flow = 'on';
 
   var gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false,
                                         powerPreference: 'low-power' }) ||
@@ -26,63 +62,20 @@
     'void main(){ gl_Position = vec4(a, 0.0, 1.0); }'
   ].join('\n');
 
-  var FRAG = (map ? '#define MAP\n' : '') + [
+  var FRAG = [
     'precision highp float;',
     'uniform vec2 u_res;',
     'uniform float u_t;',
-
-    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
-
-    'float noise(vec2 p){',
-    '  vec2 i = floor(p), f = fract(p);',
-    '  vec2 u = f * f * (3.0 - 2.0 * f);',
-    '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),',
-    '             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);',
-    '}',
-
-    'float fbm(vec2 p){',
-    '  float v = 0.0, a = 0.5;',
-    '  for (int i = 0; i < 5; i++){ v += a * noise(p); p *= 2.03; a *= 0.5; }',
-    '  return v;',
-    '}',
-
+    FLOW_GLSL,
     'void main(){',
     '  vec2 uv = gl_FragCoord.xy / u_res;',
     '  vec2 p = vec2(uv.x * (u_res.x / u_res.y), uv.y) * 2.6;',
-    '  float t = u_t * 0.055;',
-
-    /* two rounds of domain warping: the field drags itself around, which is what
-       makes the result curl and sheet like ink rather than churn like static */
-    '  vec2 q = vec2(fbm(p + vec2(0.0, 0.0) + t * 0.9),',
-    '                fbm(p + vec2(5.2, 1.3) - t * 0.7));',
-    '  vec2 r = vec2(fbm(p + 3.4 * q + vec2(1.7, 9.2) + t * 1.15),',
-    '                fbm(p + 3.4 * q + vec2(8.3, 2.8) - t * 0.85));',
-    '  float f = fbm(p + 3.6 * r);',
-
-    /* three-stop ramp: near-black navy ground, Colby Blue body, a cooler blue on
-       the crests. Kept off pure white so text over it stays readable. */
-    '  vec3 deep   = vec3(0.020, 0.043, 0.098);',
-    '  vec3 colby  = vec3(0.000, 0.129, 0.412);',
-    '  vec3 crest  = vec3(0.235, 0.529, 0.937);',
-
-    '  float body = smoothstep(0.24, 0.72, f);',
-    '  vec3 col = mix(deep, colby, body);',
-
-    /* highlights ride the warp magnitude, so they sit on the folds */
-    '  float edge = smoothstep(0.42, 0.98, length(r) * 1.25);',
-    '  col = mix(col, crest, edge * 0.85);',
-
+    '  vec3 col = flowColour(p, u_t * 0.055);',
     /* fade the whole field toward the ground at the bottom so the band meets the
        white page below it without a hard seam */
-    '#ifdef MAP',
-    '  col *= 0.45;',                              /* as dark as the hero under its scrim, so the stars carry the light */
-    '#else',
     '  col *= smoothstep(-0.35, 0.30, uv.y);',
-    '#endif',
-
     /* a little grain kills the banding that smooth gradients show on wide screens */
     '  col += (hash(gl_FragCoord.xy) - 0.5) * 0.014;',
-
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
@@ -190,7 +183,5 @@
   }
 
   var hero = document.getElementById('flow');
-  if (hero) field(hero, false);
-  var sky = document.getElementById('map-flow');
-  if (sky) field(sky, true);
+  if (hero) field(hero);
 })();

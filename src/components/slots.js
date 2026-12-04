@@ -1,0 +1,146 @@
+/* ColbyMajorGuide: open requirement slots, read from the route prose.
+ * Pure (no DOM), so node can test it against the real data.
+ *
+ * Routes name some courses outright ("MA 253") and leave others open: "one Colby
+ * computer science course", "three more mathematics courses numbered 200 or above",
+ * "two 300-level biology electives from 320, 323, 345". Counting only the named
+ * ones under-reports every student, so this turns the open phrases into slots:
+ *   { label, n, prefixes: ['CS'], min: 200, max: 999, list: ['BI 320', ...], not: ['MA 484'] }
+ * A phrase it cannot read with confidence is left out rather than guessed at. */
+
+var NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
+
+function strip(html) {
+  return String(html).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+}
+
+/* department words -> course prefix. Written out rather than learned, because the
+   data cannot tell it: statistics courses are SC though the Statistics route is mostly
+   MA, and EA is Earth sciences. Every prefix here appears on a route in data.js. */
+var DEPTS = {
+  'computer science': 'CS', cs: 'CS', mathematics: 'MA', math: 'MA', maths: 'MA',
+  statistics: 'SC', physics: 'PH', astronomy: 'AY', biology: 'BI', chemistry: 'CH',
+  'earth sciences': 'EA', 'environmental studies': 'ES', economics: 'EC', psychology: 'PS',
+  government: 'GO', sociology: 'SO', anthropology: 'AY', history: 'HI', english: 'EN',
+  philosophy: 'PL', 'religious studies': 'RE', art: 'AR', music: 'MU', education: 'ED',
+  spanish: 'SP', russian: 'RU', french: 'FR', italian: 'IT', german: 'GM', chinese: 'CN',
+  japanese: 'JA', cinema: 'CI', 'cinema studies': 'CI', theater: 'TD', 'american studies': 'AM',
+  'jewish studies': 'JS', latin: 'LA'
+};
+export function prefixTable() { return DEPTS; }
+
+/* a route of a single department: a bare "one further 300-level course" is its own */
+function homePrefix(p) {
+  var dept = strip(p.dept).toLowerCase().replace(/\s+/g, ' ').trim();
+  return DEPTS[dept] || null;
+}
+
+var SLOT = /\b(one|two|three|four|five|six|seven|eight)\b(?: or more)?(?: more| further| additional)?((?: [\w&\/-]+){0,5}?) (courses?|electives?)\b([^.;]{0,90})/gi;
+
+/* The level range a phrase asks for. "numbered 200 or above" and "300+" are open
+   upward; "at the 300 level" means the 300s; "300 or 400 level" means 300 to 499.
+   Only the words up to the first comma count: after it the prose usually adds a
+   sub-rule ("four electives, at least two at the 300 level") that is not the slot's. */
+function levelOf(text) {
+  var scope = text.split(/,|;| then | plus /)[0];
+  /* a level is a number the prose marks as one: "300-level", "numbered 150 or above",
+     "228 and above", "the 300 or 400 level". A bare list of course numbers is not. */
+  var re = /\b([1-4]\d\d)(?=\+|-level| level| or above| or higher| and above|-or-above| or [1-4]00 level| and [1-4]00 level)/g;
+  var nums = [], m;
+  while ((m = re.exec(scope)) !== null) nums.push(+m[1]);
+  if (!nums.length) return { min: 0, max: 999 };
+  var lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+  var open = /\+| or above| or higher| and above|-or-above/.test(scope);
+  return { min: lo, max: open ? 999 : Math.floor(hi / 100) * 100 + 99 };
+}
+
+function slotsIn(text, table, home) {
+  var out = [], m;
+  SLOT.lastIndex = 0;
+  while ((m = SLOT.exec(text)) !== null) {
+    var tail = m[4];
+    /* the tail is only read, not eaten: "One CS course, three maths courses" is two slots */
+    SLOT.lastIndex = m.index + m[0].length - tail.length;
+    var words = m[2].toLowerCase().replace(/\b[1-4]00(-level|-or-above)?\b/g, ' ')
+      .replace(/\b(colby|upper|level|lower|related|elective)\b/g, ' ').trim().replace(/\s+/g, ' ');
+    if (/^\s*(must|should|may|can|are|is)\b/i.test(tail)) continue;   /* a rule about courses, not more of them */
+    if (/^\s*(each|in each|at each)\b/i.test(tail)) continue;          /* "one course each in four of": the count is elsewhere */
+    if (/at most\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;   /* a cap, not a requirement */
+    var prefixes = [];
+    /* "physics or astronomy", "maths/CS": each named department counts */
+    words.split(/\s*(?:\/| or |, )\s*/).forEach(function (w) {
+      w = w.trim();
+      if (!w) return;
+      prefixes.push(table[w] || null);
+    });
+    if (!words && home) prefixes.push(home);
+    if (!prefixes.length || prefixes.indexOf(null) !== -1) continue;   /* a word it does not know */
+    var lv = levelOf(m[2] + ' ' + tail);
+    var slot = { label: m[0].trim(), n: NUM[m[1].toLowerCase()], prefixes: prefixes, min: lv.min, max: lv.max };
+    /* "from 320, 323, 345" or "from CH 261 or 263" pins the slot to a list */
+    var bareTail = tail.replace(/\b[A-Z]{2} (?=\d{3})/g, '');
+    var from = bareTail.match(/^\s*(?:\([^)]*\)\s*)?from ((?:\d{3}[A-Z]?(?:\/\d{3})?(?:,|, or| or| and|, and)?\s*)+)/);
+    if (from) {
+      slot.list = [];
+      from[1].match(/\d{3}[A-Z]?/g).forEach(function (num) { slot.list.push(prefixes[0] + ' ' + num); });
+    }
+    var not = bareTail.match(/excluding ((?:\d{3}[A-Z]?(?:,| and| or)?\s*)+)/);
+    if (not) slot.not = not[1].match(/\d{3}/g).map(function (num) { return prefixes[0] + ' ' + num; });
+    out.push(slot);
+  }
+  return out;
+}
+
+export function deriveSlots(programs) {
+  var all = Object.create(null);
+  programs.forEach(function (p) {
+    var list = [], home = homePrefix(p);
+    p.path.forEach(function (s) { list = list.concat(slotsIn(strip(s.what), DEPTS, home)); });
+    /* routes restate a requirement across years ("begin the four upper courses" ...
+       "finish the four courses numbered 228 and above"): same count and department is
+       one requirement, and the narrower wording is the precise one */
+    var kept = [];
+    list.forEach(function (sl) {
+      var twin = kept.find(function (k) { return k.n === sl.n && k.prefixes.join() === sl.prefixes.join() && !k.list && !sl.list; });
+      if (!twin) kept.push(sl);
+      else if (sl.max - sl.min < twin.max - twin.min) kept[kept.indexOf(twin)] = sl;
+    });
+    all[p.id] = kept;
+  });
+  return all;
+}
+
+export function fits(slot, code) {
+  var m = code.match(/^([A-Z]{2,3}) (\d{3})/);
+  if (!m) return false;
+  if (slot.list) return slot.list.indexOf(m[1] + ' ' + m[2]) !== -1;
+  if (slot.not && slot.not.indexOf(m[1] + ' ' + m[2]) !== -1) return false;
+  return slot.prefixes.indexOf(m[1]) !== -1 && +m[2] >= slot.min && +m[2] <= slot.max;
+}
+
+/* Count one program: named courses first, then the open slots, tightest slot
+   first, each course used once. has(code) says 'done', 'going' or falsy. */
+export function progressWith(named, slots, codes, has) {
+  var used = Object.create(null), done = 0, going = 0, fills = [];
+  named.forEach(function (c) {
+    var s = has(c);
+    if (s) used[c] = true;
+    if (s === 'done') done++; else if (s === 'going') going++;
+  });
+  var ordered = slots.slice().sort(function (a, b) { return (a.list ? 0 : 1) - (b.list ? 0 : 1) || (a.max - a.min) - (b.max - b.min); });
+  /* done courses fill before in-progress ones, so a slot reports what is finished */
+  ['done', 'going'].forEach(function (want) {
+    ordered.forEach(function (slot) {
+      codes.forEach(function (c) {
+        if (slot._got >= slot.n || used[c] || has(c) !== want || !fits(slot, c)) return;
+        slot._got = (slot._got || 0) + 1;
+        used[c] = true;
+        if (want === 'done') done++; else going++;
+        fills.push({ code: c, slot: slot.label, status: want });
+      });
+    });
+  });
+  ordered.forEach(function (s) { delete s._got; });
+  var total = named.length + slots.reduce(function (t, s) { return t + s.n; }, 0);
+  return { done: done, going: going, total: total, fills: fills };
+}

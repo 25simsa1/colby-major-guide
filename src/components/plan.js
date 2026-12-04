@@ -242,7 +242,9 @@
     var done = courses.filter(function (c) { return API.isTaken(c.code); });
     var left = courses.filter(function (c) { return !API.isTaken(c.code); });
     var reachable = left.filter(function (c) { return openNow(c.code, yr); });
-    var pct = courses.length ? Math.round(done.length / courses.length * 100) : 0;
+    /* named courses plus the open requirements ("one Colby computer science course") */
+    var slots = API.slotsOf(id), pr = API.progressOf(id);
+    var pct = pr.total ? Math.round(pr.done / pr.total * 100) : 0;
 
     var h = '';
     h += '<article class="pcard" data-div="' + esc(p.div) + '">';
@@ -252,12 +254,12 @@
     h += '<button type="button" class="pcard__drop" data-drop="' + esc(p.id) + '" aria-label="Remove ' + esc(plain(p.name)) + '">Remove</button>';
     h += '</header>';
 
-    if (!courses.length) {
+    if (!courses.length && !slots.length) {
       h += '<p class="pcard__none">This route names no specific course numbers, so there is nothing here to tick off. Open it on the chart for the requirements in full.</p>';
     } else {
       h += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
-      h += '<p class="pcard__tally"><b>' + done.length + ' of ' + courses.length + '</b> named ' +
-           plural(courses.length, 'course') + ' done';
+      h += '<p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> ' +
+           plural(pr.total, 'requirement') + ' done';
       if (left.length) {
         h += ', <b>' + left.length + '</b> left';
         if (yr) {
@@ -290,6 +292,19 @@
         h += '</span></li>';
       });
       h += '</ol>';
+
+      if (slots.length) {
+        h += '<ul class="slots">';
+        slots.forEach(function (sl) {
+          var got = pr.fills.filter(function (f) { return f.slot === sl.label; });
+          h += '<li class="slot"' + (got.length >= sl.n ? ' data-done="yes"' : '') + '>' +
+               '<span class="slot__n">' + got.length + '/' + sl.n + '</span>' +
+               '<span class="slot__what">' + esc(sl.label) +
+               (got.length ? ' <b>' + got.map(function (f) { return esc(f.code); }).join(', ') + '</b>' : '') +
+               '</span></li>';
+        });
+        h += '</ul>';
+      }
     }
 
     if ((p.rules || []).length) {
@@ -359,8 +374,28 @@
     if (n && typeof n.focus === 'function') n.focus();
   }
 
+  /* The page reveals itself as it is filled in: courses first, then year and
+     programs, then what is left, so nobody meets every panel at once. */
+  var root = document.getElementById('plan'), skipped = false;
+  function step() {
+    if (plan.programs.length) return 3;
+    return (skipped || plan.year || API.takenCount()) ? 2 : 1;
+  }
+  var skipBtn = document.getElementById('plan-skip');
+  if (skipBtn) skipBtn.addEventListener('click', function () {
+    skipped = true; render();
+    var setup = root.querySelector('.setup');
+    if (setup) setup.querySelector('button, input').focus();
+  });
+
   function render() {
     var keep = focusKey();
+    if (root) {
+      var n = step();
+      root.dataset.step = n;
+      var planner = document.getElementById('planner');
+      if (planner) planner.hidden = n < 3;
+    }
     Array.prototype.forEach.call(yearWrap.querySelectorAll('.yr'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.year === plan.year ? 'true' : 'false');
     });
@@ -470,6 +505,22 @@
   var watchers = [];
   window.CMGPlan = {
     declared: function () { return plan.programs.slice(); },
+    /* a transcript's reading: class year, declared programs, and the all-College
+       requirements it can settle. Only raises what is there, never clears a tick. */
+    apply: function (st) {
+      if (st.year) plan.year = st.year;
+      Object.keys(st.reqs || {}).forEach(function (k) {
+        var r = REQS.find(function (x) { return x.key === k; });
+        if (!r) return;
+        var v = st.reqs[k];
+        if (r.kind === 'check') { if (v) plan.reqs[k] = true; }
+        else plan.reqs[k] = Math.max(typeof plan.reqs[k] === 'number' ? plan.reqs[k] : 0, Math.min(r.kind === 'num' ? 200 : r.need, v));
+      });
+      (st.programs || []).forEach(function (pid) {
+        if (API.byId[pid] && plan.programs.indexOf(pid) < 0) plan.programs.push(pid);
+      });
+      persist(); render();
+    },
     pick: function (id) { if (API.byId[id]) pick(id); },
     year: function () { return plan.year; },
     yearIndex: function () {

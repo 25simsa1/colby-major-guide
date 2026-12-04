@@ -7,6 +7,7 @@
  * Enter and screen readers keep working. */
 
 import * as THREE from 'three';
+import { FLOW_GLSL } from './flow.js';
 
 (function () {
   'use strict';
@@ -365,9 +366,13 @@ import * as THREE from 'three';
     return new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace);
   }
   var WHITE = new THREE.Color(1, 1, 1);
-  function bright(c) { return c.clone().lerp(WHITE, 0.18).multiplyScalar(1.25); }
+  /* the ground is flow.js's Colby Blue ink, so the galaxies borrow its crest blue:
+     each division keeps its own hue, pulled a third of the way into the same family */
+  function srgb(r, g, b) { return new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace); }
+  var CREST = srgb(0.235, 0.529, 0.937), DEEP = srgb(0.020, 0.043, 0.098);
+  function bright(c) { return c.clone().lerp(CREST, 0.34).lerp(WHITE, 0.16).multiplyScalar(1.3); }
   var COL = {
-    sky: new THREE.Color(0x02030a), edge: css('--edge'), accent: css('--flow-accent'),
+    sky: DEEP, edge: css('--edge').lerp(CREST, 0.45), accent: css('--flow-accent'),
     sci: bright(css('--terr-sci')), soc: bright(css('--terr-soc')), hum: bright(css('--terr-hum'))
   };
 
@@ -412,15 +417,35 @@ import * as THREE from 'three';
       transparent: true, opacity: opacity, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
   }
 
-  /* the far field: faint stars well below and around the galaxies, for depth as you fly */
+  /* the ground: the hero's moving ink field, laid flat under the galaxies so it sits
+     in the same perspective as the map and tilts, pans and zooms with it */
+  var SKY = 6;                                   /* plate widths across */
+  var skyMat = new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 12 } },
+    vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: ['precision highp float;', 'uniform float uT;', 'varying vec2 vUv;', FLOW_GLSL,
+      'void main(){',
+      /* about the hero's grain: one plate height spans roughly what the hero shows */
+      '  vec2 p = vec2(vUv.x * ' + (VW / VH).toFixed(4) + ', vUv.y) * ' + (SKY * 3.0).toFixed(1) + ';',
+      '  vec3 col = flowColour(p, uT * 0.055) * 0.5;',        /* darker, so the stars carry the light */
+      '  col *= smoothstep(0.5, 0.22, length(vUv - 0.5));',  /* fades out before its edges */
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'].join('\n'),
+    depthWrite: false
+  });
+  var sky = new THREE.Mesh(flat(new THREE.PlaneGeometry(VW * SKY, VH * SKY), -60), skyMat);
+  sky.renderOrder = -1;
+  scene.add(sky);
+
+  /* the far field: faint stars scattered just above the ground, for depth as you fly */
   (function () {
     var pos = [], col = [];
     for (var i = 0; i < 4200; i++) {
-      pos.push((rnd() - 0.5) * VW * 7, -300 - rnd() * 1600, (rnd() - 0.5) * VH * 7);
+      pos.push((rnd() - 0.5) * VW * 5, -20 - rnd() * 34, (rnd() - 0.5) * VH * 5);
       var b = 0.35 + rnd() * 0.65, tint = rnd();
       col.push(b * (tint > 0.8 ? 0.8 : 1), b * 0.92, b * (tint < 0.3 ? 0.8 : 1));
     }
-    scene.add(dust(pos, col, 7, 0.9));
+    scene.add(dust(pos, col, 4, 0.8));
   })();
 
   /* each division is a small galaxy: a bright core, two spiral arms of dust swept
@@ -610,7 +635,7 @@ import * as THREE from 'three';
      bar. The tilt makes the plate a trapezoid, so this is measured, not formula'd:
      step the camera back until every star and its name land inside the window,
      then slide it so the whole cloud sits in the middle of what is left. */
-  var FIT = { top: 96, left: 20, right: 84, bottom: 40 };   /* clear of the search bar and zoom buttons */
+  var FIT = { top: 96, left: 20, right: 84, bottom: 150 };  /* clear of the search bar, key and zoom buttons */
   function fits() {
     var ok = true;
     nodes.forEach(function (n) {
@@ -698,9 +723,17 @@ import * as THREE from 'three';
     });
   }
 
+  var skyOn = false, skyT0 = 0, skyLast = 0;      /* skyOn: the map is on screen */
   function frame(now) {
     requestAnimationFrame(frame);
     if (tween) stepTween(now);
+    /* 30fps is plenty for something this slow, and only while the map is in view */
+    if (skyOn && !document.hidden && !reduceMotion.matches && now - skyLast > 33) {
+      if (!skyT0) skyT0 = now - 12000;
+      skyMat.uniforms.uT.value = (now - skyT0) / 1000;
+      skyLast = now;
+      dirty = true;
+    }
     if (!dirty) return;
     dirty = false;
     renderer.render(scene, camera);
@@ -1126,6 +1159,10 @@ import * as THREE from 'three';
   } else enter();
   /* a background tab never intersects; the map must still arrive */
   if (document.hidden) enter();
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { skyOn = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
+  } else skyOn = true;
 
   requestAnimationFrame(frame);
 })();

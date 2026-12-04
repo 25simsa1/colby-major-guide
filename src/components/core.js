@@ -3,6 +3,8 @@
  * taken" list (and its tray, on the pages that carry one), and window.CMG, the
  * small surface plan.js, planner.js, seats.js, timetable.js and report.js read. */
 
+import { deriveSlots, progressWith } from './slots.js';
+
 (function () {
   'use strict';
 
@@ -44,7 +46,7 @@
           if (/00$/.test(raw)) codes = null;                    /* a bare "300" is a level */
           else if (last) codes = [last + ' ' + raw];
         }
-        if (codes && /\b(numbered|above|level|at the)$/i.test(before)) codes = null;
+        if (codes && /\b(numbered|above|level|at the|excluding|except|not)$/i.test(before)) codes = null;
         if (codes && /^\s*(or above|or higher|and above|-level|level\b)/i.test(after)) codes = null;
         if (codes) codes = codes.filter(function (c) { return CODE_SHAPE.test(c); });
         row.push(codes && codes.length ? codes : null);
@@ -77,20 +79,32 @@
   var listeners = [];            /* plan.js subscribes here */
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || '[]');
-    if (Array.isArray(saved)) saved.forEach(function (c) { if (COURSE_OWNERS[c]) taken[c] = true; });
+    if (Array.isArray(saved)) saved.forEach(function (c) { if (CODE_SHAPE.test(c)) taken[c] = true; });
   } catch (e) { /* private mode, or nothing stored */ }
   function persist() {
     try { localStorage.setItem(STORE, JSON.stringify(Object.keys(taken))); } catch (e) {}
   }
   function takenCount() { return Object.keys(taken).length; }
 
+  /* the open requirements each route leaves ("one Colby computer science course"),
+     read from the prose by slots.js: the database of which courses count where */
+  var SLOTS = deriveSlots(PROGRAMS);
+
+  /* named courses plus open slots; has(code) is 'done', 'going' or nothing */
+  function progressFor(id, codes, has) {
+    return progressWith(PROGRAM_COURSES[id] || [], SLOTS[id] || [], codes, has);
+  }
   function progressOf(id) {
-    var all = PROGRAM_COURSES[id] || [], done = 0;
-    all.forEach(function (c) { if (taken[c]) done++; });
-    return { done: done, total: all.length };
+    return progressFor(id, Object.keys(taken), function (c) { return taken[c] ? 'done' : null; });
   }
 
-  function addCourse(c) { if (COURSE_OWNERS[c] && !taken[c]) { taken[c] = true; afterChange(); } }
+  /* any real code, not only route-named ones: an unnamed course can still fill an open slot */
+  function addCourse(c) { if (CODE_SHAPE.test(c) && !taken[c]) { taken[c] = true; afterChange(); } }
+  function addMany(list) {
+    var any = false;
+    list.forEach(function (c) { if (CODE_SHAPE.test(c) && !taken[c]) { taken[c] = true; any = true; } });
+    if (any) afterChange();
+  }
   function removeCourse(c) { if (taken[c]) { delete taken[c]; afterChange(); } }
   function afterChange() {
     persist();
@@ -108,6 +122,9 @@
     programsWith: function (code) { return Object.keys(COURSE_OWNERS[code] || {}); },
     stageCodes: stageCodeMap,
     progressOf: progressOf,
+    progressFor: progressFor,
+    slotsOf: function (id) { return (SLOTS[id] || []).slice(); },
+    addMany: addMany,
     isTaken: function (c) { return !!taken[c]; },
     takenCount: takenCount,
     add: addCourse,
