@@ -470,6 +470,7 @@
   var watchers = [];
   window.CMGPlan = {
     declared: function () { return plan.programs.slice(); },
+    pick: function (id) { if (API.byId[id]) pick(id); },
     year: function () { return plan.year; },
     yearIndex: function () {
       for (var i = 0; i < YEARS.length; i++) if (YEARS[i].key === plan.year) return i;

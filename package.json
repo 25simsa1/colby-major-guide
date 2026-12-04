@@ -6,9 +6,11 @@
     "dev": "vite",
     "build": "node verify.mjs && vite build",
     "preview": "vite preview",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "pdfjs-dist": "^6.5.438",
     "three": "^0.187.0"
   },
   "devDependencies": {

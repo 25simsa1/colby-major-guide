@@ -31,6 +31,7 @@ public/         copied as-is: fonts/, colby-wordmark.png, og.jpg, CNAME, seats.d
 | File | What it is |
 | --- | --- |
 | `src/components/map.js` | Deterministic layout, then a three.js scene: each division a small galaxy, each program a star. Names are real buttons pinned over the canvas. |
+| `src/components/transcript.js` | Upload a Workday unofficial transcript (PDF or pasted text): declared programs, progress, closest programs. Read in the browser, never sent. Parser in `transcript-parse.js`, tested by `npm test`. |
 | `src/components/core.js` | Course codes per route, the "courses I've taken" list and tray, and `window.CMG` for the other scripts. |
 | `verify.mjs` | Data integrity check. `npm run verify`, exits non-zero on any problem. |
 | `build-seats.mjs`, `build-colby.mjs` | Write `public/seats.data.js` from a seat feed. See `SEATS.md`. |

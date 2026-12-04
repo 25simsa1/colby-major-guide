@@ -105,6 +105,7 @@
     byId: byId,
     exclGroups: typeof EXCL_GROUPS === 'object' ? EXCL_GROUPS : {},
     coursesOf: function (id) { return (PROGRAM_COURSES[id] || []).slice(); },
+    programsWith: function (code) { return Object.keys(COURSE_OWNERS[code] || {}); },
     stageCodes: stageCodeMap,
     progressOf: progressOf,
     isTaken: function (c) { return !!taken[c]; },

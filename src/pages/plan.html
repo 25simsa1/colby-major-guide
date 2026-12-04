@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Your plan · ColbyMajorGuide</title>
 <meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
@@ -55,6 +55,23 @@
       <p class="spec">Saved on this device</p>
     </div>
     <p class="datum__lede">Add what you have finished. Every program on <a href="./">the map</a> fills in a ring as its route gets done, and the plan below reads the same list.</p>
+
+    <div class="tx">
+      <div class="tx__in">
+        <label class="tx__drop">
+          <input type="file" id="tx-file" accept="application/pdf,.pdf,text/plain,.txt">
+          <b>Upload your transcript</b>
+          <span>The unofficial transcript PDF from Workday. It is read here, in this browser, and never sent anywhere.</span>
+        </label>
+        <details class="tx__paste">
+          <summary>Or paste its text</summary>
+          <label class="sr-only" for="tx-text">Transcript text</label>
+          <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
+          <button type="button" class="planner__btn" id="tx-read">Read it</button>
+        </details>
+      </div>
+      <div id="tx-out" aria-live="polite"></div>
+    </div>
     <div class="taken">
       <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="true" aria-controls="taken-panel">
         Courses I&rsquo;ve taken <span class="taken__n" id="taken-n">0</span>
@@ -231,5 +248,6 @@
 <script type="module" src="../components/seats.js"></script>
 <script type="module" src="../components/timetable.js"></script>
 <script type="module" src="../components/report.js"></script>
+<script type="module" src="../components/transcript.js"></script>
 </body>
 </html>
