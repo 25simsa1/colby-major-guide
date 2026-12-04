@@ -1,0 +1,17 @@
+{
+  "name": "colby-major-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node verify.mjs && vite build",
+    "preview": "vite preview",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

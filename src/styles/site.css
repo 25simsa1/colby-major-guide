@@ -1,29 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ColbyMajorGuide: the Colby program chart</title>
-<meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%23002169%22%3E%3Cpath%20d%3D%22M20.6%2014.2C18.2%209.6%2016.4%204.6%2017.2%202.4c.8-2%203.4-.2%205%202.8%201.4%202.6%202.2%205.4%202.4%207.6z%22%2F%3E%3Cpath%20d%3D%22M26.2%2012.4c1.2-4.4%203.6-8.8%205.8-10.4%201.8-1.3%202.6%201.2%201.6%204.4-1%203-2.6%206-4%208z%22%2F%3E%3Cpath%20d%3D%22M5%2026.5c0-1.1.8-1.7%202-1.9l5.4-1.4c2.6-.8%204.8-2.6%206-4.8l2.4-4.4c1-1.8%202.8-2.4%204.6-2%203.8.8%206.6%203.8%207.4%207.6l2.2%2010.2c.6%202.8%202.2%205.2%204.6%206.8%201.6%201%202.4%202.8%202.4%204.6V46H24.6v-5c0-3.6-2.4-6.8-5.8-7.8L8%2030.2C6%2029.6%205%2028.4%205%2026.5z%22%2F%3E%3Ccircle%20cx%3D%2220.6%22%20cy%3D%2219.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%227.6%22%20cy%3D%2227.4%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20fill%3D%22%23002169%22%3E%3Cpath%20d%3D%22M20.6%2014.2C18.2%209.6%2016.4%204.6%2017.2%202.4c.8-2%203.4-.2%205%202.8%201.4%202.6%202.2%205.4%202.4%207.6z%22%2F%3E%3Cpath%20d%3D%22M26.2%2012.4c1.2-4.4%203.6-8.8%205.8-10.4%201.8-1.3%202.6%201.2%201.6%204.4-1%203-2.6%206-4%208z%22%2F%3E%3Cpath%20d%3D%22M5%2026.5c0-1.1.8-1.7%202-1.9l5.4-1.4c2.6-.8%204.8-2.6%206-4.8l2.4-4.4c1-1.8%202.8-2.4%204.6-2%203.8.8%206.6%203.8%207.4%207.6l2.2%2010.2c.6%202.8%202.2%205.2%204.6%206.8%201.6%201%202.4%202.8%202.4%204.6V46H24.6v-5c0-3.6-2.4-6.8-5.8-7.8L8%2030.2C6%2029.6%205%2028.4%205%2026.5z%22%2F%3E%3Ccircle%20cx%3D%2220.6%22%20cy%3D%2219.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%227.6%22%20cy%3D%2227.4%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="theme-color" content="#002169">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ColbyMajorGuide: the Colby program chart">
-<meta property="og:description" content="All 101 Colby College programs charted as one network: shared gateway courses, joint degrees, the rules that lock majors out of each other, and everything every student owes whichever major they pick.">
-<meta property="og:image" content="https://colbymajorguide.com/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements.">
-<meta property="og:url" content="https://colbymajorguide.com/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="preload" href="fonts/archivo-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/azeret-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
 /* ======================= typefaces =======================
  * Archivo and Azeret Mono, served from here rather than from Google, so reading
  * this page does not report the visitor to a third party. Subsets and their
@@ -35,7 +9,7 @@
   font-weight: 300 800;
   font-stretch: 62% 125%;
   font-display: swap;
-  src: url('fonts/archivo-300-800-latin.woff2') format('woff2');
+  src: url('/fonts/archivo-300-800-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -44,7 +18,7 @@
   font-weight: 300 800;
   font-stretch: 62% 125%;
   font-display: swap;
-  src: url('fonts/archivo-300-800-latin-ext.woff2') format('woff2');
+  src: url('/fonts/archivo-300-800-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -53,7 +27,7 @@
   font-weight: 300 800;
   font-stretch: 62% 125%;
   font-display: swap;
-  src: url('fonts/archivo-300-800-vietnamese.woff2') format('woff2');
+  src: url('/fonts/archivo-300-800-vietnamese.woff2') format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 @font-face {
@@ -61,7 +35,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/azeret-mono-400-latin.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-400-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -69,7 +43,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/azeret-mono-400-latin-ext.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-400-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -77,7 +51,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('fonts/azeret-mono-500-latin.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-500-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -85,7 +59,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('fonts/azeret-mono-500-latin-ext.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-500-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -93,7 +67,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('fonts/azeret-mono-700-latin.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-700-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -101,7 +75,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('fonts/azeret-mono-700-latin-ext.woff2') format('woff2');
+  src: url('/fonts/azeret-mono-700-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -263,7 +237,6 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 /* ============================ chart ============================ */
-.chart { margin-top: var(--space-lg); }
 
 .controls {
   position: sticky; top: 0; z-index: var(--z-sticky);
@@ -330,124 +303,6 @@ p { margin: 0; text-wrap: pretty; }
 .controls__hint { margin-left: auto; white-space: nowrap; }
 @media (max-width: 1080px) { .controls__hint { display: none; } }
 
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) 26.5rem; }
-@media (max-width: 1180px) { .stage { grid-template-columns: minmax(0, 1fr); } }
-
-.canvas {
-  position: relative; min-width: 0;
-  display: flex; flex-direction: column;
-  background: var(--ground);
-  border-right: 1px solid var(--rule);
-  overflow: hidden;
-}
-@media (max-width: 1180px) {
-  .canvas { border-right: 0; border-bottom: 1px solid var(--rule); }
-}
-#chart {
-  /* matches the 1600x1000 viewBox, so the plate fills the panel instead of
-     letterboxing 85px of dead ground above and below it */
-  display: block; width: 100%; aspect-ratio: 32 / 23;
-  max-height: 82vh; min-height: 400px;
-  touch-action: none; cursor: grab;
-}
-#chart.is-panning { cursor: grabbing; }
-
-/* --- chart furniture --- */
-.graticule { stroke: var(--graticule); stroke-width: 1; opacity: 0.45; }
-.frame { fill: none; stroke: var(--rule-2); stroke-width: 1; opacity: 0.8; }
-.frame-tick { stroke: var(--rule-2); stroke-width: 1; opacity: 0.8; }
-
-.territory { stroke-width: 1; fill-opacity: 0.85; stroke-opacity: 0.45; }
-.territory[data-div="sci"] { fill: var(--terr-sci-wash); stroke: var(--terr-sci); }
-.territory[data-div="soc"] { fill: var(--terr-soc-wash); stroke: var(--terr-soc); }
-.territory[data-div="hum"] { fill: var(--terr-hum-wash); stroke: var(--terr-hum); }
-
-.terr-name {
-  font-family: var(--font-sign); font-weight: 700;
-  font-variation-settings: "wdth" 112; letter-spacing: 0.11em; text-transform: uppercase;
-  pointer-events: none; user-select: none; opacity: 0.55;
-}
-.terr-name[data-div="sci"] { fill: var(--terr-sci); }
-.terr-name[data-div="soc"] { fill: var(--terr-soc); }
-.terr-name[data-div="hum"] { fill: var(--terr-hum); }
-
-.link { stroke: var(--edge); stroke-width: 1; fill: none; opacity: 0.3; }
-.link--cross { stroke-dasharray: 6 5; opacity: 0.2; }
-.link--tether { opacity: 0.5; stroke-width: 1; }
-.link--tether[data-div="sci"] { stroke: var(--terr-sci); }
-.link--tether[data-div="soc"] { stroke: var(--terr-soc); }
-.link--tether[data-div="hum"] { stroke: var(--terr-hum); }
-.link.is-live { stroke: var(--signal); stroke-width: 2.2; opacity: 1; }
-.link.is-mute { opacity: 0.16; }
-
-.dot { cursor: pointer; }
-.dot__disc { stroke-width: 1.6; }
-.dot[data-div="sci"] .dot__disc { fill: var(--terr-sci); stroke: var(--ground); }
-.dot[data-div="soc"] .dot__disc { fill: var(--terr-soc); stroke: var(--ground); }
-.dot[data-div="hum"] .dot__disc { fill: var(--terr-hum); stroke: var(--ground); }
-.dot__core { fill: var(--ground); }
-/* a minor is a satellite of its major: hollow, so the majors still carry the read */
-.dot[data-kind="minor"] .dot__disc { fill: var(--ground); stroke-width: 2; }
-.dot[data-kind="minor"][data-div="sci"] .dot__disc { stroke: var(--terr-sci); }
-.dot[data-kind="minor"][data-div="soc"] .dot__disc { stroke: var(--terr-soc); }
-.dot[data-kind="minor"][data-div="hum"] .dot__disc { stroke: var(--terr-hum); }
-.dot[data-kind="minor"] .dot__name {
-  font-size: 15px; fill: var(--ink-3);
-  opacity: 0; transition: opacity var(--dur-short) var(--ease-out);
-}
-/* zoom in, or point at one, and the minor names arrive */
-#chart.is-close .dot[data-kind="minor"] .dot__name,
-.dot[data-kind="minor"].is-live .dot__name,
-.dot[data-kind="minor"].is-near .dot__name,
-.dot[data-kind="minor"]:focus-visible .dot__name { opacity: 1; }
-.dot[data-kind="minor"].is-live .dot__disc { fill: var(--signal); stroke: var(--signal); }
-.dot__halo { fill: none; stroke-width: 1.3; opacity: 0; }
-.dot__name {
-  font-family: var(--font-sign); font-weight: 500; font-size: 16px;
-  font-variation-settings: "wdth" 84;
-  fill: var(--ink-2); pointer-events: none; user-select: none;
-  paint-order: stroke; stroke: var(--ground); stroke-width: 4.5px; stroke-linejoin: round;
-}
-.dot.is-live .dot__disc { fill: var(--signal); stroke: var(--ground); }
-.dot.is-live .dot__core { fill: var(--signal-deep); }
-.dot.is-live .dot__halo { stroke: var(--signal); opacity: 0.8; }
-.dot.is-live .dot__name { fill: var(--ink); font-weight: 700; font-variation-settings: "wdth" 96; }
-.dot.is-near .dot__name { fill: var(--ink); }
-.dot.is-mute { opacity: 0.3; }
-.dot:focus-visible { outline: none; }
-.dot:focus-visible .dot__disc { stroke: var(--signal); stroke-width: 4; }
-
-.key {
-  display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg);
-  padding: var(--space-sm) var(--space-lg);
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-code); font-size: var(--text-xs);
-  letter-spacing: 0.04em; color: var(--ink-3);
-}
-.key div { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
-#zoom-note { color: var(--signal); font-weight: 500; }
-#zoom-note[hidden] { display: none; }
-/* the swatches say what the marks are; this says what they mean */
-.key__note {
-  padding: 0 var(--space-lg) var(--space-md);
-  font-size: var(--text-sm); line-height: 1.6;
-  color: var(--ink-3); max-width: 78ch;
-}
-.key-line { width: 20px; height: 0; border-top: 1px solid var(--edge); flex: none; }
-.key-line--dash { border-top-style: dashed; }
-.key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
-.key-dot--lg { width: 15px; height: 15px; }
-.key-ring { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--ink-3); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3px var(--ink-3); flex: none; }
-.key-hollow { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; }
-
-/* ============================ readout ============================ */
-.readout {
-  min-width: 0; background: var(--ground);
-  display: flex; flex-direction: column;
-  max-height: 82vh;
-}
-@media (max-width: 1180px) { .readout { max-height: none; } }
-.readout__body { overflow-y: auto; padding: var(--space-lg) var(--space-lg) var(--space-2xl); }
 
 .idle { color: var(--ink-3); font-size: var(--text-sm); max-width: 46ch; }
 .idle b { display: block; color: var(--ink-2); font-weight: 600; margin-bottom: var(--space-2xs); }
@@ -734,7 +589,6 @@ p { margin: 0; text-wrap: pretty; }
 .chips__empty { font-size: var(--text-sm); color: var(--ink-3); padding: 0.3rem 0; }
 
 /* progress the student has made, on the chart and in the index */
-.dot__prog { fill: none; stroke: var(--colby); stroke-width: 3.4; stroke-linecap: butt; opacity: 0.9; }
 .entry__prog {
   font-family: var(--font-code); font-size: var(--text-xs); color: var(--colby);
   font-weight: 700; white-space: nowrap;
@@ -1296,34 +1150,11 @@ p { margin: 0; text-wrap: pretty; }
   .lift { animation: lift var(--dur-long) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 65ms); }
   @keyframes lift { from { opacity: 0; transform: translateY(10px); } }
 
-  /* hubs land first, leaves follow: the chart assembles by importance.
-     `backwards` holds each node at opacity 0 through its delay, and CSS animations do
-     not run in a background tab - so the chart could stay blank forever if the page
-     loaded unfocused. map.js adds .entered as a hard floor; see below. */
-  .dot { animation: plot 420ms var(--ease-out) backwards; animation-delay: calc(var(--d, 0) * 9ms + 140ms); }
-  @keyframes plot { from { opacity: 0; transform: scale(0.55); } }
-  .link { animation: ink 760ms var(--ease-out) backwards; animation-delay: 70ms; }
-  @keyframes ink { from { opacity: 0; } }
-  .territory { animation: ink 900ms var(--ease-out) backwards; }
-
-  .dot__disc, .dot__core, .dot__halo {
-    transition: fill var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
-  }
-  .link {
-    transition: stroke var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out),
-                stroke-width var(--dur-short) var(--ease-out);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
-/* the floor: once this lands the chart is visible whatever the animations did or did
-   not do. Only the animation is cancelled - opacity falls back to each element's own
-   rule, so muted and lit states keep working. */
-#chart.entered .dot,
-#chart.entered .link,
-#chart.entered .territory { animation: none !important; }
 
 /* ============================ live seats ============================
  * Fullness is shown by fill, not by hue. The page already spends three colours
@@ -1463,333 +1294,158 @@ p { margin: 0; text-wrap: pretty; }
   }
 
 }
-</style>
-</head>
-<body>
 
-<div class="masthead">
-<canvas id="flow" aria-hidden="true"></canvas>
-<header class="head">
-  <a class="head__brand" href="#top">
-    <img class="head__logo" src="colby-wordmark.png" width="480" height="238"
-         alt="Colby" fetchpriority="high">
-    <svg class="mule" viewBox="0 0 48 48" aria-hidden="true" hidden><path d="M20.6 14.2C18.2 9.6 16.4 4.6 17.2 2.4c.8-2 3.4-.2 5 2.8 1.4 2.6 2.2 5.4 2.4 7.6z"/><path d="M26.2 12.4c1.2-4.4 3.6-8.8 5.8-10.4 1.8-1.3 2.6 1.2 1.6 4.4-1 3-2.6 6-4 8z"/><path d="M5 26.5c0-1.1.8-1.7 2-1.9l5.4-1.4c2.6-.8 4.8-2.6 6-4.8l2.4-4.4c1-1.8 2.8-2.4 4.6-2 3.8.8 6.6 3.8 7.4 7.6l2.2 10.2c.6 2.8 2.2 5.2 4.6 6.8 1.6 1 2.4 2.8 2.4 4.6V46H24.6v-5c0-3.6-2.4-6.8-5.8-7.8L8 30.2C6 29.6 5 28.4 5 26.5z"/><circle cx="20.6" cy="19.6" r="1.7" fill="var(--ground)"/><circle cx="7.6" cy="27.4" r="1.1" fill="var(--ground)"/></svg>
-    <span class="head__mark"><b>Major</b>Guide</span>
-  </a>
-  <div class="head__meta">
-    <span class="tag-unofficial" title="Not a Colby College publication">Unofficial</span>
-    <p class="spec"><a href="#requirements">All-College requirements</a> &middot; catalogue 2026&ndash;27</p>
-  </div>
-</header>
+/* ======================= pages nav ======================= */
+.head__nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
+.head__nav a {
+  font-family: var(--font-code); font-size: var(--text-xs); font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  color: color-mix(in srgb, var(--flow-ink) 74%, transparent);
+  padding-block: 0.2rem; border-bottom: 1px solid transparent;
+}
+.head__nav a:hover { color: var(--flow-ink); }
+.head__nav a[aria-current="page"] { color: var(--flow-ink); border-bottom-color: var(--flow-accent); }
 
-<main id="top">
+.index__find { margin-top: var(--space-md); width: 100%; max-width: 34rem; }
+.taken-wrap .taken { margin-top: var(--space-lg); border: 1px solid var(--rule); }
 
-  <section class="shell title">
-    <div class="title__grid">
-      <div>
-        <h1 class="lift" style="--i:0">Discover every path Colby offers</h1>
-        <p class="title__lede lift" style="--i:1">The Colby catalogue lists departments and programs alphabetically, as though the order didn&rsquo;t matter. But if you look at <b>which majors share a gateway course, which ones lock each other out,</b> and how a first-year course you already took can open three doors, things start to make more sense. The routes in this chart follow the shared requirements, our joint degree options, and the named prerequisite bridges that got so many of you through your minor and into the major it lives inside. Beneath every route are <a href="#requirements">the requirements all Colby students have to finish</a>, no matter which major they pick.</p>
-      </div>
-      <div class="readings lift" style="--i:2">
-        <div class="reading"><b id="n-programs">101</b><span>programs charted: every major, concentration and minor in the catalogue</span></div>
-        <div class="reading"><b id="n-minors">39</b><span>of them minors, tethered to the major they sit inside</span></div>
-        <div class="reading"><b id="n-links">397</b><span>requirement links between them</span></div>
-        <div class="reading"><b id="n-cross">86</b><span>of those cross a division boundary</span></div>
-      </div>
-    </div>
-  </section>
-</div>
+/* ======================= the map =======================
+ * A window onto the sky, like the portfolio's design peek: one screen tall, the
+ * three.js galaxies fill it, and the controls, key and program card float above on
+ * frosted glass so the stars slide underneath them. */
+.map {
+  position: relative; height: 100svh; min-height: 560px;
+  overflow: hidden; isolation: isolate;
+  background: #02030a;                       /* the sky behind the galaxies */
+  touch-action: none; cursor: grab;
+  user-select: none; -webkit-user-select: none;
+}
+.map.is-panning { cursor: grabbing; }
+#map-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  <section class="chart" aria-labelledby="chart-h">
-    <h2 id="chart-h" class="sr-only">Interactive chart of Colby programs</h2>
+/* the glass: same recipe as the design peek, tinted with the page's own ground */
+.map__ui {
+  position: absolute; z-index: 3;
+  background: color-mix(in oklch, var(--ground) 80%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklch, var(--ground) 30%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 10px 40px -12px color-mix(in oklch, var(--ink) 28%, transparent);
+  cursor: auto; user-select: text; -webkit-user-select: text; touch-action: auto;
+}
 
-    <div class="controls">
-      <div class="controls__set" role="group" aria-label="Show or hide a division">
-        <button class="terr-btn" type="button" data-div="sci" aria-pressed="true"><span class="terr-btn__key"></span>Natural sciences</button>
-        <button class="terr-btn" type="button" data-div="soc" aria-pressed="true"><span class="terr-btn__key"></span>Social sciences</button>
-        <button class="terr-btn" type="button" data-div="hum" aria-pressed="true"><span class="terr-btn__key"></span>Humanities</button>
-      </div>
-      <button class="terr-btn" type="button" id="toggle-minors" aria-pressed="true"><span class="terr-btn__key" style="border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px currentColor"></span>Minors</button>
-      <label class="sr-only" for="find">Search programs and course codes</label>
-      <input class="find" id="find" type="search" placeholder="Search a program or course code" autocomplete="off">
-      <button class="ghost-btn" type="button" id="reset">Reset</button>
-      <p class="spec controls__hint">Drag to pan &middot; pinch or ctrl-scroll to zoom &middot; click a program for its route</p>
-    </div>
+.map__controls {
+  top: var(--space-md); left: var(--space-md); right: var(--space-md);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+}
+.map__controls .find { flex: 1 1 14rem; max-width: 22rem; }
+.map__controls .controls__set { flex-wrap: wrap; }
+.map__taken { text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+.terr-btn__key--ring { border-radius: 50%; background: transparent !important; box-shadow: inset 0 0 0 2px currentColor; }
 
+.map__key {
+  left: var(--space-md); bottom: var(--space-md);
+  display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); max-width: min(46rem, calc(100% - 7rem));
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-code); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--ink-3);
+  pointer-events: none;
+}
+.map__key div { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+.map__hint { flex-basis: 100%; margin: 0; color: var(--ink-3); opacity: 0.85; }
+#zoom-note { color: var(--signal); font-weight: 500; }
+#zoom-note[hidden] { display: none; }
+.key-line { width: 20px; height: 0; border-top: 1px solid var(--edge); flex: none; }
+.key-line--dash { border-top-style: dashed; }
+.key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.key-dot--lg { width: 15px; height: 15px; }
+.key-ring { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--ink-3); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3px var(--ink-3); flex: none; }
+.key-hollow { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; }
 
-    <div class="taken">
-      <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="false" aria-controls="taken-panel">
-        Courses I&rsquo;ve taken <span class="taken__n" id="taken-n">0</span>
-      </button>
-      <div class="taken__panel" id="taken-panel" hidden>
-        <div class="taken__col">
-          <label class="taken__label" for="course-find">Find a course you have finished</label>
-          <input class="find taken__find" id="course-find" type="search" autocomplete="off"
-                 placeholder="e.g. CS 231, MA 253, BI 163">
-          <ul class="chips" id="course-results" aria-label="Matching courses"></ul>
-        </div>
-        <div class="taken__col taken__col--tray">
-          <p class="taken__label">
-            Drag them here, or press Enter
-            <button class="taken__clear" id="taken-clear" type="button" hidden>Clear all</button>
-          </p>
-          <ul class="chips chips--tray" id="taken-tray" aria-label="Courses you have taken"></ul>
-          <p class="taken__note" id="taken-note">Nothing added yet. Your list stays on this device.</p>
-        </div>
-      </div>
-    </div>
+.map__zoom {
+  right: var(--space-md); bottom: var(--space-md);
+  display: flex; flex-direction: column; padding: 4px;
+}
+.map__zoom button {
+  width: 2.4rem; height: 2.4rem; border: 0; background: transparent; border-radius: 10px;
+  font: 500 1.25rem/1 var(--font-code); color: var(--ink-2); cursor: pointer;
+}
+.map__zoom button:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); color: var(--ink); }
 
-    <div class="stage">
-      <div class="canvas">
-        <svg id="chart" role="application" aria-label="Network chart of Colby College programs. Tab moves between programs, Enter opens one."></svg>
-        <div class="key" aria-hidden="true">
-          <div><span class="key-line"></span>Shared requirement</div>
-          <div><span class="key-line key-line--dash"></span>Crosses a division</div>
-          <div><span class="key-dot"></span><span class="key-dot key-dot--lg"></span>Sized by connections</div>
-          <div><span class="key-ring"></span>Concentration inside a major</div>
-          <div><span class="key-hollow"></span>Minor, tethered to its major</div>
-          <div id="zoom-note">Zoom in for minor names</div>
-        </div>
-        <p class="key__note">Solid pale lines mean two programs share a required course, dashed lines mean that shared requirement crosses a division boundary, the shorter coloured lines tether each minor to the major it lives inside, and any line turns Colby Blue when you select a program at one of its ends.</p>
-      </div>
+/* names and hit targets, pinned to the projected towers by map.js */
+.map__labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.map .dot {
+  position: absolute; left: 0; top: 0;
+  padding: 0; border: 0; border-radius: 50%; background: transparent;
+  pointer-events: auto; cursor: pointer;
+}
+.map .dot[hidden] { display: none; }
+.map .dot:focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+.dot__name {
+  position: absolute; left: 50%; top: 50%; white-space: nowrap;
+  font-family: var(--font-sign); font-weight: 500; font-variation-settings: "wdth" 84;
+  line-height: 1; color: oklch(90% 0.02 255); pointer-events: none;
+  text-shadow: 0 0 3px #02030a, 0 0 3px #02030a, 0 0 8px #02030a;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.map .dot.is-live .dot__name { color: #fff; font-weight: 700; font-variation-settings: "wdth" 96; }
+.map .dot.is-near .dot__name { color: #fff; }
+.map .dot.is-mute .dot__name { opacity: 0.3; }
+.map .dot[data-kind="minor"] .dot__name { color: oklch(76% 0.03 255); opacity: 0; }
+.map.is-close .dot[data-kind="minor"] .dot__name,
+.map .dot[data-kind="minor"].is-live .dot__name,
+.map .dot[data-kind="minor"].is-near .dot__name,
+.map .dot[data-kind="minor"]:focus-visible .dot__name { opacity: 1; }
+/* from altitude only the hubs keep their names */
+.map.is-far .dot:not(.is-live):not(.is-near) .dot__name { opacity: 0; }
+.map.is-far .dot:nth-child(-n+21) .dot__name { opacity: 1; }
 
-      <aside class="readout" aria-live="polite">
-        <div class="readout__body" id="readout">
-          <p class="idle"><b>Nothing selected.</b>Pick a program on the chart, or a row from the index below. You get its four-year route with real course numbers, the rules that can lock you out, and every program it shares requirements with.</p>
-        </div>
-      </aside>
-    </div>
-  </section>
+.terr-name {
+  position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1;
+  font-family: var(--font-sign); font-weight: 700; font-variation-settings: "wdth" 112;
+  letter-spacing: 0.11em; text-transform: uppercase; opacity: 0.75;
+  transform-origin: 0 100%; translate: 0 -100%;
+}
+.terr-name[data-div="sci"] { color: color-mix(in oklch, var(--terr-sci) 55%, white); }
+.terr-name[data-div="soc"] { color: color-mix(in oklch, var(--terr-soc) 55%, white); }
+.terr-name[data-div="hum"] { color: color-mix(in oklch, var(--terr-hum) 55%, white); }
+.terr-name[hidden] { display: none; }
 
+/* the program card: an overlay over the map, not a column beside it */
+.readout {
+  top: calc(var(--space-md) + 4.2rem); right: var(--space-md); bottom: var(--space-md);
+  width: min(27rem, calc(100% - 2 * var(--space-md)));
+  display: flex; flex-direction: column;
+  background: color-mix(in oklch, var(--ground) 92%, transparent);
+}
+.readout[hidden] { display: none; }
+.readout__body { overflow-y: auto; overscroll-behavior: contain; padding: var(--space-lg) var(--space-lg) var(--space-xl); }
+.readout__close {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 1;
+  width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+  background: color-mix(in oklch, var(--ink) 7%, transparent);
+  font: 400 1.3rem/1 var(--font-sign); color: var(--ink-2); cursor: pointer;
+}
+.readout__close:hover { background: color-mix(in oklch, var(--ink) 14%, transparent); color: var(--ink); }
+.pgm__more { margin-top: var(--space-xl); font-size: var(--text-sm); }
 
-  <section class="shell datum plan" id="plan">
-    <div class="datum__head">
-      <h2>Where you stand</h2>
-      <p class="spec">Your year, your programs, what is left</p>
-    </div>
-    <p class="datum__lede">The chart shows every route. This shows yours. Say what year you are in and what you have declared, and every course already in your list gets matched against the routes you are actually walking. <b>Workday holds the official audit and this is not it</b>, but it will show you the shape of what is left early enough that you can still change your mind.</p>
+.map__nogl { display: none; }
+.map.no-gl .map__nogl {
+  display: block; position: absolute; inset: 40% 0 auto; text-align: center;
+  color: var(--flow-ink); padding: 0 var(--gutter);
+}
+.map.no-gl .map__labels, .map.no-gl .map__key, .map.no-gl .map__zoom { display: none; }
 
-    <div class="setup">
-      <div class="setup__row">
-        <span class="setup__label" id="yr-label">Class year</span>
-        <div class="yrs" id="plan-year" role="group" aria-labelledby="yr-label"></div>
-        <button type="button" class="setup__clear" id="plan-clear">Start over</button>
-      </div>
-      <div class="setup__row">
-        <label class="setup__label" for="plan-find">What you are doing</label>
-        <div class="setup__find">
-          <input class="find" id="plan-find" type="search" autocomplete="off"
-                 placeholder="e.g. Computer Science, Government, Music">
-          <ul class="chips" id="plan-results" aria-label="Matching programs"></ul>
-        </div>
-      </div>
-      <div class="setup__row">
-        <span class="setup__label">Declared</span>
-        <ul class="chips chips--chosen" id="plan-chosen" aria-label="Programs you have declared"></ul>
-      </div>
-    </div>
-
-    <div id="plan-out"></div>
-
-    <div class="reqs">
-      <h3 class="datum__sub">The all-College requirements <span class="reqs__tally" id="plan-reqs-tally"></span></h3>
-      <p class="reqs__note">A course number does not say which area it carries, so these are yours to tick. Every one of them is spelled out in full in the section below.</p>
-      <ul class="reqs__list" id="plan-reqs"></ul>
-    </div>
-
-    <p class="datum__note">Every count here is of <b>courses named on a route</b>. Routes also say things like &ldquo;four electives at the 200 level&rdquo;, which no list of numbers can stand in for, so a full bar means the named courses are done and not that the program is. Levels follow the catalogue rule that 200 opens to sophomores and 300 to juniors, and an instructor may admit you to either earlier.</p>
-  </section>
-
-
-  <section class="shell datum planner" id="planner">
-    <div class="datum__head">
-      <h2>Plan the four years</h2>
-      <p class="spec">Twelve terms &middot; saved in this browser</p>
-    </div>
-    <p class="datum__lede">Put the courses you intend to take into the term you intend to take them. The plan checks each one against the year it sits in, tells you which of your declared programs it covers, and counts your JanPlans. Colby&rsquo;s year is three terms, so January gets a slot of its own.</p>
-
-    <div class="planner__bar">
-      <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
-      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Start over</button>
-      <span class="planner__note" id="planner-share-note"></span>
-    </div>
-    <input class="planner__link" id="planner-share-out" hidden readonly aria-label="A link containing your plan">
-
-    <div id="planner-grid"></div>
-    <div id="planner-sum"></div>
-
-    <div class="rec">
-      <button type="button" class="rec__go" id="rec-go">Recommend next courses</button>
-      <p class="rec__lede">Put in everything you have done and everything you have already placed. Then this reads your declared routes and says what is left, soonest first.</p>
-      <div id="rec-out" hidden></div>
-    </div>
-
-
-    <p class="datum__note"><b>There is no account, and that is deliberate.</b> Your plan lives in this browser and nowhere else. Hyperschedule can offer a Claremont sign-in because it runs a server that completes the handshake with the colleges&rsquo; identity provider; this site is a handful of files with nothing behind them, and a page that asked you for a Colby password would look exactly like one phishing for it. What signing in really buys is carrying your plan to another device, which the link button above does instead. Nothing here is a registration: <b>a course is only really yours once it is registered in Workday</b>.</p>
-
-    <div class="pickwrap" id="picker" hidden>
-      <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pick-title">
-        <header class="pick__head">
-          <h3 id="pick-title">Add to <span id="pick-where"></span></h3>
-          <button type="button" class="pick__close" id="pick-close" aria-label="Close">&times;</button>
-        </header>
-        <input class="find pick__find" id="pick-find" type="search" autocomplete="off"
-               placeholder="Type a course code, e.g. CS 231">
-        <ul class="pick__list" id="pick-list" aria-label="Courses you can add"></ul>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="shell datum timetable" id="timetable" hidden>
-    <div class="datum__head">
-      <h2>Build the week</h2>
-      <p class="spec" id="tt-term"></p>
-    </div>
-    <p class="datum__lede">Pick sections and watch them land on the week. Clashes are drawn where they happen rather than hidden, because two courses at the same hour is a decision you have to make, not an error to suppress. Nothing here holds a seat: <b>a course is only yours once it is registered in Workday</b>.</p>
-
-    <div class="tt-tabs" role="tablist">
-      <button type="button" class="tt-tab" role="tab" data-pane="search" aria-selected="true">Course search</button>
-      <button type="button" class="tt-tab" role="tab" data-pane="week" aria-selected="false">The week</button>
-    </div>
-
-    <div class="tt-layout">
-      <div class="tt-main">
-        <div data-paneof="search">
-          <div class="tt-searchbar">
-            <input class="find tt-find" id="tt-find" type="search" autocomplete="off"
-                   placeholder="Search a code or a title">
-            <span class="tt-count" id="tt-count"></span>
-          </div>
-          <ul class="tt-results" id="tt-results"></ul>
-        </div>
-        <div data-paneof="week" hidden>
-          <div class="tt-weekwrap" id="tt-week"></div>
-        </div>
-      </div>
-
-      <aside class="tt-side">
-        <div id="tt-basket"></div>
-        <div class="tt-out">
-          <h4>Take it with you</h4>
-          <p class="tt-out__why">There is no account here, so the way to keep a schedule is to move it somewhere that will still have it tomorrow.</p>
-          <div class="tt-dates">
-            <label>Term starts <input type="date" id="tt-from"></label>
-            <label>and ends <input type="date" id="tt-to"></label>
-          </div>
-          <div class="tt-outbtns">
-            <button type="button" class="tt-btn" id="tt-ics">Calendar file</button>
-            <button type="button" class="tt-btn tt-btn--quiet" id="tt-print">Print or save a PDF</button>
-            <button type="button" class="tt-btn tt-btn--quiet" id="tt-clear">Clear</button>
-          </div>
-          <p class="tt-out__note" id="tt-export-note"></p>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="shell datum" id="requirements">
-    <div class="datum__head">
-      <h2>Underneath all of it</h2>
-      <p class="spec">Bachelor of arts &middot; all-College requirements</p>
-    </div>
-    <p class="datum__lede">Every route on the chart above sits on the same base plane. <b>128 credits, at least seven full-time semesters, a 2.00 cumulative average</b>, and a fixed set of courses you owe the College whichever major you pick. Normally you clear the distribution areas in your first two years, which is exactly when the major requirements are lightest. <b>No part of any of it may be taken satisfactory/unsatisfactory.</b></p>
-
-    <h3 class="datum__sub">The six distribution areas</h3>
-    <div class="areas">
-      <div class="area"><span class="area__glyph">A</span><span class="area__name">Arts</span><span class="area__how">One course &middot; history, theory or practice of the creative arts</span></div>
-      <div class="area"><span class="area__glyph">H</span><span class="area__name">Historical Studies</span><span class="area__how">One course &middot; cultures and societies as they change through time</span></div>
-      <div class="area"><span class="area__glyph">L</span><span class="area__name">Literature</span><span class="area__how">One course &middot; literary works, and the methods for analysing them</span></div>
-      <div class="area"><span class="area__glyph">Q</span><span class="area__name">Quantitative Reasoning</span><span class="area__how">One course &middot; reasoning about formally defined abstract structures</span></div>
-      <div class="area area--double"><span class="area__glyph">N &times;2</span><span class="area__name">Natural Sciences</span><span class="area__how">Two courses, and at least one must carry a substantial laboratory (Lb, or OptLb taken with the lab)</span></div>
-      <div class="area"><span class="area__glyph">S</span><span class="area__name">Social Sciences</span><span class="area__how">One course &middot; methodical inquiry into human behaviour and interaction</span></div>
-    </div>
-
-    <h3 class="datum__sub">Your first year, specifically</h3>
-    <ol class="firstyear">
-      <li><b>A W1 writing course, during the first year.</b><span>The only exemption is a transfer student who completed an equivalent before arriving. W1 courses run out of departments across the College (Writing, English, Physics, Psychology among them) and all of them centre on drafting, argument and revision.</span></li>
-      <li><b>A January Program, on campus.</b><span>First-years must take one and, unlike everyone else, cannot opt out. You get preference in 100-level programs. Fail to register by the third day of January and it is recorded as a failed program on your transcript.</span></li>
-      <li><b>The First-Year Journey, in full.</b><span>Part of the wellness requirement, along with the web-based eCheckup and a two-session sexual violence prevention training, both due in the semester you arrive. It earns no academic credit and is still a graduation requirement.</span></li>
-      <li><b>Start the language requirement.</b><span>Take the placement exam; the score lands in Workday. New language, register at <span class="code">125</span>. Continuing one from school, register where placement puts you. Native speaker of a language taught here, contact that department chair and the requirement is marked fulfilled.</span></li>
-      <li><b>Expect to live at the 100 level.</b><span>First-years get priority there; 200-level courses only open to sophomores and above. You may declare a major in your second semester, but nothing forces the decision until you register for junior year.</span></li>
-    </ol>
-
-    <h3 class="datum__sub">The rest of the ledger</h3>
-    <dl class="ledger">
-      <dt>Credits</dt><dd><b>128 minimum</b>, earned across at least seven semesters of full-time study. At most 16 of them may be satisfactory/unsatisfactory. A normal load is 12&ndash;16 credits a semester plus one January offering worth up to three.</dd>
-      <dt>Residence</dt><dd><b>At least 64 credits earned in residence</b>, and at least four semesters as a resident student, including your last one. Resident means full-time, 12 credits or more, paying tuition at the semester rate.</dd>
-      <dt>Grades</dt><dd><b>2.00 cumulative minimum.</b> A semester below 2.00 puts you on probation; below 1.70, or below 2.00 while already on probation, is dismissal for an academic year.</dd>
-      <dt>Foreign language</dt><dd>Three semesters of a single language: modern languages usually numbered <span class="code">127</span> and up, classical usually <span class="code">131</span> and up. Or place out: 640+ on an SAT subject or Colby placement test, 4&ndash;5 on an AP, 6&ndash;7 on an IB higher-level exam or 7 on a standard-level one. Or complete the intensive program in Salamanca or Dijon. Chinese, French, German, Greek, Hebrew, Italian, Japanese, Latin, Russian and Spanish are taught here.</dd>
-      <dt>Diversity</dt><dd><b>Two courses</b> centrally concerned with prejudice, privilege, oppression, inequality and injustice: their structures and consequences, the efforts against them, or the progress made. One must treat these as they concern the United States (<b>U</b>), one in a context other than the United States (<b>I</b>). Many also satisfy an area requirement at the same time.</dd>
-      <dt>Wellness</dt><dd>Three programs: the web-based eCheckup, a two-session sexual violence prevention training, and the First-Year Journey. Certified by the Dean of the College Division, worth no academic credit, and not finishing it can cost you leadership positions and application-based housing.</dd>
-      <dt>The major</dt><dd>Exactly one is required. You may declare from your second semester and <b>must declare before selecting junior-year courses</b>. You can change up to the end of junior year if you have 12 credits at a 2.00 average in the new one. If your major average falls below 2.00 in senior year the degree is not awarded.</dd>
-      <dt>January Program</dt><dd><b>Three</b> if you are in residence seven semesters or more, <b>two</b> if six or fewer. No more than one a year except in unusual circumstances. January courses carry zero, two or three credits, and you are expected to put 30&ndash;40 hours a week into one.</dd>
-    </dl>
-
-    <h3 class="datum__sub">Reading a course number</h3>
-    <div class="numkey">
-      <div><b>000</b><span>Noncredit January programs. Priority to first-year students unless noted.</span></div>
-      <div><b>100</b><span>Priority to first-year students. Most of your first year lives here.</span></div>
-      <div><b>200</b><span>Open to sophomores and the classes above.</span></div>
-      <div><b>300</b><span>Open to juniors and seniors.</span></div>
-      <div><b>400</b><span>Restricted to seniors.</span></div>
-    </div>
-    <p class="datum__note">Reserved numbers you will meet on the chart: <span class="code">090</span> internship, <span class="code">091</span> and <span class="code">291</span> January independent study, <span class="code">_97</span> and <span class="code">_98</span> special topics, <span class="code">483</span> and <span class="code">484</span> honours project, <span class="code">491</span> and <span class="code">492</span> independent study. An instructor may admit you to a level normally closed to your class, and to any course whose stated prerequisite you have not met.</p>
-  </section>
-
-  <section class="shell index" id="index">
-    <div class="index__head">
-      <h2>Index of programs</h2>
-      <p class="spec" id="index-spec"></p>
-    </div>
-
-    <div class="group" data-div="sci" id="g-sci">
-      <div class="group__bar"><h3>Natural sciences &amp; mathematics</h3><p id="count-sci"></p></div>
-      <p class="group__note">The most sequenced division at Colby. Almost every route here is gated by a first-year lab or a calculus placement, and several majors formally exclude each other, so the order you take things in matters more than it does anywhere else on this chart.</p>
-      <div class="rows" id="rows-sci"></div>
-    </div>
-
-    <div class="group" data-div="soc" id="g-soc">
-      <div class="group__bar"><h3>Social sciences</h3><p id="count-soc"></p></div>
-      <p class="group__note">The hinge of the chart. Every department here runs its own research-methods course, and those are the most widely substituted requirement at Colby: pass one and you have partly satisfied four other programs.</p>
-      <div class="rows" id="rows-soc"></div>
-    </div>
-
-    <div class="group" data-div="hum" id="g-hum">
-      <div class="group__bar"><h3>Humanities</h3><p id="count-hum"></p></div>
-      <p class="group__note">Fewer prerequisites, more joint degrees. Classics and English are braided into three combined majors, computation reaches into music and theater, and the area-studies departments are built almost entirely out of other departments&rsquo; courses.</p>
-      <div class="rows" id="rows-hum"></div>
-    </div>
-  </section>
-
-  <footer class="shell colophon">
-    <div>
-      <div class="colophon__brand">
-        <svg class="mule" viewBox="0 0 48 48" aria-hidden="true"><path d="M20.6 14.2C18.2 9.6 16.4 4.6 17.2 2.4c.8-2 3.4-.2 5 2.8 1.4 2.6 2.2 5.4 2.4 7.6z"/><path d="M26.2 12.4c1.2-4.4 3.6-8.8 5.8-10.4 1.8-1.3 2.6 1.2 1.6 4.4-1 3-2.6 6-4 8z"/><path d="M5 26.5c0-1.1.8-1.7 2-1.9l5.4-1.4c2.6-.8 4.8-2.6 6-4.8l2.4-4.4c1-1.8 2.8-2.4 4.6-2 3.8.8 6.6 3.8 7.4 7.6l2.2 10.2c.6 2.8 2.2 5.2 4.6 6.8 1.6 1 2.4 2.8 2.4 4.6V46H24.6v-5c0-3.6-2.4-6.8-5.8-7.8L8 30.2C6 29.6 5 28.4 5 26.5z"/><circle cx="20.6" cy="19.6" r="1.7" fill="var(--ground)"/><circle cx="7.6" cy="27.4" r="1.1" fill="var(--ground)"/></svg>
-        <p class="colophon__mark">Colby<b>Major</b>Guide</p>
-      </div>
-      <p class="spec" style="margin-top:var(--space-xs)">Waterville, Maine</p>
-    </div>
-    <div>
-      <p>Charted from the Colby College course catalogue, department and program requirements, read on 27&nbsp;August&nbsp;2026. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping the requirements into four-year stages is this chart&rsquo;s reading of them, not the registrar&rsquo;s.</p>
-      <p>Requirements change between catalogue years, and several programs are mid-transition by class year. Confirm anything you are about to register for against <a href="https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/">the catalogue</a> and your advisor.</p>
-      <div class="disclaimer">
-        <p><b>This is an unofficial student project.</b> It is not affiliated with, endorsed by, or produced by Colby College, and it is not an authoritative source for degree requirements. <b>The Colby wordmark and Colby Blue are the College&rsquo;s trademarks</b>, used here to identify the subject of the guide, not to suggest the College made or approved it. The mule beside this notice is an original drawing for this page, not the College&rsquo;s athletics mark.</p>
-      </div>
-    </div>
-  </footer>
-
-</main>
-
-<script src="flow.js" defer></script>
-<script src="data.js"></script>
-<script src="map.js"></script>
-<script src="plan.js"></script>
-<script src="planner.js"></script>
-<!-- The seat feed loads itself; see seats.js. It is a script rather than JSON
-     because this page ships connect-src 'none' and must run offline from file://. -->
-<script src="seats.js" defer></script>
-<script src="timetable.js" defer></script>
-<script src="report.js" defer></script>
-</body>
-</html>
+@media (max-width: 780px) {
+  .map__controls { left: var(--space-xs); right: var(--space-xs); top: var(--space-xs); }
+  .map__controls .controls__set { order: 2; }
+  .map__key { display: none; }
+  .map__taken { margin-left: 0; }
+  /* a bottom sheet on phones */
+  .readout { top: auto; left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); width: auto; max-height: 62%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map .dot { transition: opacity 600ms var(--ease-out); }
+  .map:not(.entered) .map__labels { opacity: 0; }
+  .map__labels { transition: opacity 1200ms var(--ease-out) 900ms; }
+}

@@ -34,8 +34,8 @@
   var API = window.CMG;
   if (!API) return;                       /* map.js failed; leave the feature inert */
 
+  /* the program card only exists on the map page; the feed itself serves every page */
   var readout = document.getElementById('readout');
-  if (!readout) return;
 
   /* Hyperschedule's SectionStatus, kept verbatim so a future feed that speaks its
      vocabulary needs no translation layer. R is a section that closed and reopened,
@@ -201,6 +201,7 @@
      Additive by design: seats.js can be deleted and nothing else changes. */
   var observer = null;
   function watch() {
+    if (!readout) return;
     if (observer || !window.MutationObserver) return;
     observer = new MutationObserver(function () { decorate(); });
     observer.observe(readout, { childList: true, subtree: false });
@@ -213,7 +214,7 @@
   }
 
   function decorate() {
-    if (!DATA) return;
+    if (!DATA || !readout) return;
     var route = readout.querySelector('.route');
     if (!route || route.getAttribute('data-seats') === DATA.term + ':' + DATA.count) return;
 

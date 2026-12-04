@@ -105,7 +105,7 @@ const banner = [
   'window.CMG_SEATS = '
 ].join('\n');
 
-fs.writeFileSync('seats.data.js', banner + JSON.stringify(feed, null, 1) + ';\n');
+fs.writeFileSync('public/seats.data.js', banner + JSON.stringify(feed, null, 1) + ';\n');
 
 const courses = new Set([...seen.keys()].map(k => k.split('|')[0]));
 console.log('seats.data.js written');

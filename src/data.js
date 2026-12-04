@@ -1917,3 +1917,6 @@ const PROGRAMS = [
 }
 
 ];
+
+/* modules scope top-level const; the feature scripts read these as globals */
+Object.assign(globalThis, { CLUSTERS, BANDS, EXCL_GROUPS, PROGRAMS });

@@ -18,28 +18,35 @@ Colby Communications about the wordmark.
 
 ## What's here
 
+```
+src/
+  pages/        index.html (hero, the map, footer), plan.html, programs.html, requirements.html
+  components/   core.js (shared data layer, window.CMG), map.js (three.js galaxy map),
+                plan.js, planner.js, timetable.js, report.js, seats.js, programs.js, flow.js
+  styles/       site.css (every page), tokens.css (design tokens, exported)
+  data.js       every program: division, kind, department, four-year route, exclusion rules, links
+public/         copied as-is: fonts/, colby-wordmark.png, og.jpg, CNAME, seats.data.js, seats.sample.js
+```
+
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. All CSS is inlined so it works as a single file offline. |
-| `data.js` | Every program: division, kind, department, four-year route, exclusion rules, links. |
-| `map.js` | Chart layout (deterministic relaxation), rendering, and interaction. |
-| `tokens.css` | The design tokens, exported so the system can travel to another project. |
-| `colby-wordmark.png` | The Colby wordmark, keyed to transparency and normalised to #002169. |
-| `flow.js` | The masthead's WebGL noise field. Falls back to a CSS gradient without WebGL. |
-| `verify.mjs` | Data integrity check. `node verify.mjs`, exits non-zero on any problem. |
-| `plan.js` | "Where you stand": matches your course list against the programs you have declared. |
-| `report.js` | "Save as PDF": builds the printable advising report from your plan and standing. |
-| `seats.js` | Live seats: badges each course on a route with how full it is. Dark until `seats.data.js` exists. |
-| `build-seats.mjs` | Validates a published seat feed and writes `seats.data.js`. Refuses to write a bad one. |
-| `seats.sample.js` | Invented counts on real course codes, for previewing the layout. `?p=cs#seats=sample`. |
-| `timetable.js` | "Build the week": section search, a Mon-Fri grid, clash detection, and the .ics and print exports. |
-| `SEATS.md` | Where Colby's seat numbers live, what has to be asked for, and the feed contract. |
-| `planner.js` | "Plan the four years": twelve term slots, level checks, and a link that carries a plan to another browser. |
-| `fonts/` | Archivo and Azeret Mono, self-hosted. See `fonts/README.md` before touching them. |
-| `CNAME` | The custom domain. GitHub Pages reads this; deleting it drops the site back to the github.io path. |
-| `og.jpg` | The 1200×630 link-preview card. |
+| `src/components/map.js` | Deterministic layout, then a three.js scene: each division a small galaxy, each program a star. Names are real buttons pinned over the canvas. |
+| `src/components/core.js` | Course codes per route, the "courses I've taken" list and tray, and `window.CMG` for the other scripts. |
+| `verify.mjs` | Data integrity check. `npm run verify`, exits non-zero on any problem. |
+| `build-seats.mjs`, `build-colby.mjs` | Write `public/seats.data.js` from a seat feed. See `SEATS.md`. |
+| `public/fonts/` | Archivo and Azeret Mono, self-hosted. See `public/fonts/README.md` before touching them. |
+| `public/CNAME` | The custom domain. |
 
-No build step, no dependencies, no server code. Open `index.html` and it runs.
+## Running it
+
+```bash
+npm install
+npm run dev       # local server with reload
+npm run build     # verify.mjs, then a static build into dist/
+```
+
+`.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every push
+to `main`. Pages must be set to **Settings → Pages → Source: GitHub Actions**.
 
 ## Checking the data
 
@@ -51,7 +58,7 @@ Confirms every link resolves to a real program, every required field is present,
 match their division, minors point at a parent that exists in the same division (or declare
 `parent: null` if they are genuinely standalone), nothing is orphaned, and the
 `<span class="code">` markup around course numbers is intact. **Run it after any edit to
-`data.js`**. The whole worth of this chart is that its numbers are real.
+`src/data.js`**. The whole worth of this chart is that its numbers are real.
 
 ## Sharing a program
 
