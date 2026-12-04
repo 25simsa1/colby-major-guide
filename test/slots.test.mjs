@@ -36,3 +36,10 @@ test('rules about courses are not read as more courses', () => {
   assert.ok(!SLOTS.bio.some((s) => /must carry labs/.test(s.label)));
   assert.ok(!(SLOTS['min-anth'] || []).some((s) => /At most|further 100-level/i.test(s.label)));
 });
+
+test('a choice of courses is one requirement', () => {
+  const has = (c) => (c === 'CS 152' ? 'done' : null);
+  const pr = progressWith([['CS 151', 'CS 152', 'CS 153'], 'CS 231'], [], ['CS 152'], has);
+  assert.equal(pr.total, 2);
+  assert.equal(pr.done, 1);
+});

@@ -99,7 +99,7 @@ import { parseTranscript, standing } from './transcript-parse.js';
     var groups = { done: [], inprogress: [], none: [] };
     r.courses.forEach(function (c) {
       groups[c.status].push(c);
-      if (c.family || c.status === 'none') return;
+      if (c.status === 'none') return;                  /* "CS 15X" credit stays: it meets the CS gateway */
       c.keep = c.code;                         /* every course, not only route ones */
       [c.code, c.base].forEach(function (k) {
         if (!status[k]) codes.push(k);
@@ -123,50 +123,53 @@ import { parseTranscript, standing } from './transcript-parse.js';
       }).slice(0, 5);
 
     var st = standing(r);
-    var settles = [];
-    if (st.year) settles.push('you are a <b>' + YEAR_WORD[st.year] + '</b>');
-    if (st.reqs.cr) settles.push('<b>' + st.reqs.cr + '</b> of 128 credits');
-    settles.push('<b>' + st.reqs.jan + '</b> of 3 January programs');
-    settles.push(st.reqs.lang ? 'language <b>done</b>' : 'language not yet');
 
-    var h = '<p class="tx-sum">Read <b>' + r.courses.length + ' courses</b>: ' + groups.done.length + ' finished or placed out, ' +
-      groups.inprogress.length + ' in progress' + (groups.none.length ? ', ' + groups.none.length + ' not counted (failed, withdrawn or incomplete)' : '') +
-      '. It also shows ' + settles.join(', ') + '.</p>';
-
-    if (declared.length) {
-      h += '<h3 class="datum__sub">You are declared in</h3><ul class="tx-progs">';
-      declared.forEach(function (p) { h += row(p, progress(p.id)); });
-      h += '</ul>';
-    }
-    if (unknown.length) h += '<p class="tx-note">Not on this chart: ' + unknown.map(esc).join(', ') + '.</p>';
-    if (!declared.length && !unknown.length) h += '<p class="tx-note">The transcript does not list a declared program yet.</p>';
-    if (ranked.length) {
-      /* folded away when there is a declared program to look at first */
-      h += declared.length
-        ? '<details class="tx-more"><summary>' + ranked.length + ' other programs you are close to</summary><ul class="tx-progs">'
-        : '<h3 class="datum__sub">Closest programs</h3><ul class="tx-progs">';
-      ranked.forEach(function (o) { h += row(o.p, o.pr); });
-      h += declared.length ? '</ul></details>' : '</ul>';
-    }
-
-    h += '<details class="tx-list"><summary>Every course it read</summary><ul>';
-    r.courses.forEach(function (c) {
-      h += '<li data-status="' + c.status + '"><span class="code">' + esc(c.code) + '</span> ' + esc(c.title) +
-        ' <small>' + esc(c.grade) + (c.term ? ' &middot; ' + esc(c.term) : '') + '</small></li>';
-    });
-    h += '</ul></details>';
+    /* One sentence and one button. Progress, credits and requirements are shown once,
+       further down the page, after "Use this transcript" puts them there. */
+    var names = declared.map(function (p) { return plain(p.short || p.name); });
+    /* counted the way they will be added, so the next line's number matches */
+    var nDone = groups.done.filter(function (c) { return c.keep; }).length;
+    var nGoing = groups.inprogress.filter(function (c) { return c.keep; }).length;
+    var h = '<p class="tx-sum">Found <b>' + nDone + ' finished course' + (nDone === 1 ? '' : 's') + '</b>' +
+      (nGoing ? ' and <b>' + nGoing + '</b> you&rsquo;re taking now' : '') +
+      (st.year ? '. You&rsquo;re a <b>' + YEAR_WORD[st.year] + '</b>' : '') +
+      (names.length ? ', declared in <b>' + names.map(esc).join('</b> and <b>') + '</b>' : '') + '.</p>';
+    if (unknown.length) h += '<p class="tx-note">Not on this site yet: ' + unknown.map(esc).join(', ') + '.</p>';
 
     var doneCodes = groups.done.filter(function (c) { return c.keep; }).map(function (c) { return c.keep; });
     var goingCodes = groups.inprogress.filter(function (c) { return c.keep; }).map(function (c) { return c.keep; });
     h += '<div class="tx-actions">';
     h += '<button type="button" class="planner__btn" data-tx="use">Use this transcript</button>';
-    if (goingCodes.length) h += '<label class="tx-going"><input type="checkbox" id="tx-going"> also count the ' + goingCodes.length + ' in progress</label>';
+    if (goingCodes.length) h += '<label class="tx-going"><input type="checkbox" id="tx-going"> Also add the ' + goingCodes.length + ' I&rsquo;m taking now</label>';
     h += '</div>';
-    h += '<p class="tx-note">That adds your finished courses below, declares your programs, sets your class year and ticks what the transcript settles. Distribution areas and diversity are not printed on a transcript, so those stay yours to tick. Workday holds the real audit.</p>';
+
+    h += '<details class="tx-list"><summary>Check what it read</summary><ul>';
+    r.courses.forEach(function (c) {
+      h += '<li data-status="' + c.status + '"><span class="code">' + esc(c.code) + '</span> ' + esc(c.title) +
+        ' <small>' + esc(c.grade) + (c.term ? ' &middot; ' + esc(c.term) : '') + '</small></li>';
+    });
+    h += '</ul></details>';
+    if (!declared.length && ranked.length) {
+      /* nothing declared yet: the one place to see which programs these courses lean toward */
+      h += '<details class="tx-more"><summary>Programs these courses lean toward</summary><ul class="tx-progs">';
+      ranked.forEach(function (o) { h += row(o.p, o.pr); });
+      h += '</ul></details>';
+    }
 
     out.innerHTML = h;
-    last = { placed: groups.done.filter(function (c) { return /^(PL|CR)$/.test(c.grade) && c.keep; }).map(function (c) { return c.keep; }),
-             summary: settles, count: doneCodes.length, done: doneCodes, going: goingCodes, standing: st, programs: declared.map(function (p) { return p.id; }) };
+    /* which grid term each course sat in: the first fall is year 1, January and spring
+       belong to the fall before them. Placements are not courses taken in a term. */
+    var hist = {}, first = null;
+    r.courses.forEach(function (c) {
+      var m = /^(Fall|January|Spring) (\d{4})$/.exec(c.term || '');
+      if (!m || !c.keep || /^(PL|CR)$/.test(c.grade) || c.status === 'none') return;
+      var ay = m[1] === 'Fall' ? +m[2] : +m[2] - 1;
+      if (first === null) first = ay;
+      var key = 'y' + (ay - first + 1) + { Fall: 'f', January: 'j', Spring: 's' }[m[1]];
+      (hist[key] || (hist[key] = [])).push(c.keep);
+    });
+    last = { history: hist, placed: groups.done.filter(function (c) { return /^(PL|CR)$/.test(c.grade) && c.keep; }).map(function (c) { return c.keep; }),
+             count: doneCodes.length, done: doneCodes, going: goingCodes, standing: st, programs: declared.map(function (p) { return p.id; }) };
   }
 
   out.addEventListener('click', function (ev) {
@@ -175,14 +178,12 @@ import { parseTranscript, standing } from './transcript-parse.js';
     var going = document.getElementById('tx-going');
     API.addMany(last.done.concat(going && going.checked ? last.going : []));
     API.markPlaced(last.placed);
+    API.setHistory(last.history);
     if (PLAN) PLAN.apply({ year: last.standing.year, reqs: last.standing.reqs, programs: last.programs });
-    /* the reading has done its job: fold it to one line and let the steps below take over */
-    var full = out.innerHTML.replace(/<div class="tx-actions">[\s\S]*$/, '');
-    out.innerHTML = '<p class="tx-sum">Added <b>' + last.count + ' courses</b> to your list' +
-      (last.programs.length ? ' and declared ' + last.programs.map(function (id) { return plain(API.byId[id].short || API.byId[id].name); }).join(' and ') : '') +
-      '. ' + last.summary.join(', ').replace(/^./, function (x) { return x.toUpperCase(); }) + '.</p>' +
-      '<details class="tx-more"><summary>Show what it read</summary>' + full + '</details>';
-    var next = document.querySelector('#plan [data-reveal="3"].step') || document.getElementById('plan-out');
+    /* the reading has done its job: one line, and the page below takes over */
+    var added = last.done.length + (going && going.checked ? last.going.length : 0);
+    out.innerHTML = '<p class="tx-sum">&#10003; Added <b>' + added + ' course' + (added === 1 ? '' : 's') + '</b> from your transcript.</p>';
+    var next = document.querySelector('#plan [data-reveal="3"].phase') || document.getElementById('plan-out');
     if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 

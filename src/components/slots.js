@@ -122,10 +122,17 @@ export function fits(slot, code) {
    first, each course used once. has(code) says 'done', 'going' or falsy. */
 export function progressWith(named, slots, codes, has) {
   var used = Object.create(null), done = 0, going = 0, fills = [];
+  /* a named entry is a course, or a choice of courses (["CS 151", "CS 152"]):
+     either way one requirement, met by the best of its options */
   named.forEach(function (c) {
-    var s = has(c);
-    if (s) used[c] = true;
-    if (s === 'done') done++; else if (s === 'going') going++;
+    var opts = Array.isArray(c) ? c : [c], best = null, by = null;
+    opts.forEach(function (o) {
+      var st = used[o] ? null : has(o);              /* one course meets one requirement */
+      if (st === 'done' && best !== 'done') { best = 'done'; by = o; }
+      else if (st === 'going' && !best) { best = 'going'; by = o; }
+    });
+    if (by) used[by] = true;
+    if (best === 'done') done++; else if (best === 'going') going++;
   });
   var ordered = slots.slice().sort(function (a, b) { return (a.list ? 0 : 1) - (b.list ? 0 : 1) || (a.max - a.min) - (b.max - b.min); });
   /* done courses fill before in-progress ones, so a slot reports what is finished */

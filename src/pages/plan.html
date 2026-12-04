@@ -44,7 +44,7 @@
 </header>
   <section class="shell title">
     <h1 class="lift" style="--i:0">Your plan</h1>
-    <p class="title__lede lift" style="--i:1">Let&rsquo;s see where you are and what&rsquo;s next. Three quick steps, and nothing ever leaves your browser.</p>
+    <p class="title__lede lift" style="--i:1">Let&rsquo;s see where you are and what&rsquo;s next. Four quick steps, and nothing ever leaves your browser.</p>
   </section>
 </div>
 
@@ -60,7 +60,7 @@
           <input type="file" id="tx-file" accept="application/pdf,.pdf,text/plain,.txt">
           <span class="tx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
           <b>Drop your transcript here</b>
-          <span>The unofficial transcript PDF from Workday. It stays on your computer.</span>
+          <span>The unofficial transcript PDF from Workday.</span>
           <span class="tx__cta">Choose a PDF</span>
         </label>
       </div>
@@ -75,28 +75,15 @@
           <button type="button" class="planner__btn" id="tx-read">Read it</button>
       </div>
     <div class="taken" id="taken">
-      <button class="taken__toggle" id="taken-toggle" type="button" aria-expanded="true" aria-controls="taken-panel">
-        Add a course by number <span class="taken__n" id="taken-n">0</span>
-      </button>
       <div class="taken__panel" id="taken-panel">
         <div class="taken__col">
-          <label class="taken__label" for="course-find">Find a course you have finished</label>
+          <label class="taken__label" for="course-find">Add a course by number</label>
           <input class="find taken__find" id="course-find" type="search" autocomplete="off"
                  placeholder="e.g. CS 231, MA 253, BI 163">
           <ul class="chips" id="course-results" aria-label="Matching courses"></ul>
         </div>
-        <div class="taken__col taken__col--tray">
-          <p class="taken__label">
-            Drag them here, or press Enter
-            <button class="taken__clear" id="taken-clear" type="button" hidden>Clear all</button>
-          </p>
-          <ul class="chips chips--tray" id="taken-tray" aria-label="Courses you have taken"></ul>
-          <p class="taken__note" id="taken-note">Nothing added yet. Your list stays on this device.</p>
-        </div>
       </div>
     </div>
-
-
     </details>
     <div id="plan-courses" data-reveal="2"></div>
 
@@ -107,19 +94,21 @@
       <div class="setup__row">
         <span class="setup__label" id="yr-label">Class year</span>
         <div class="yrs" id="plan-year" role="group" aria-labelledby="yr-label"></div>
-        <button type="button" class="setup__clear" id="plan-clear">Start over</button>
+        <button type="button" class="setup__clear" id="plan-clear" hidden>Start over</button>
       </div>
       <div class="setup__row">
-        <label class="setup__label" for="plan-find">Add a major or minor</label>
-        <div class="setup__find">
-          <input class="find" id="plan-find" type="search" autocomplete="off"
-                 placeholder="e.g. Computer Science, Government, Music">
-          <ul class="chips" id="plan-results" aria-label="Matching programs"></ul>
+        <span class="setup__label">Your majors</span>
+        <div>
+          <ul class="chips chips--chosen" id="plan-chosen" aria-label="Your majors and minors"></ul>
+          <details class="add-major" id="add-major">
+            <summary>+ Add another major or minor</summary>
+            <div class="setup__find">
+              <label class="sr-only" for="plan-find">Search majors and minors</label>
+              <input class="find" id="plan-find" type="search" autocomplete="off" placeholder="Search, e.g. Economics">
+              <ul class="chips" id="plan-results" aria-label="Matching programs"></ul>
+            </div>
+          </details>
         </div>
-      </div>
-      <div class="setup__row">
-        <span class="setup__label">Yours</span>
-        <ul class="chips chips--chosen" id="plan-chosen" aria-label="Programs you have declared"></ul>
       </div>
     </div>
 
@@ -129,17 +118,15 @@
 
     <div class="reqs" data-reveal="3">
       <h3 class="datum__sub">College-wide requirements <span class="reqs__tally" id="plan-reqs-tally"></span></h3>
-      <p class="reqs__note">Ticked for you from your courses where the catalogue says so. Tick anything else yourself. <a href="requirements.html">What each one means</a></p>
+      <p class="reqs__note">We ticked what your courses already cover. Tick the rest as you finish them. <a href="requirements.html">What each one means</a></p>
       <ul class="reqs__list" id="plan-reqs"></ul>
     </div>
 
-    <p class="datum__note" data-reveal="3">Counts come from the courses each route names, plus its open requirements. Your advisor and Workday have the final word.</p>
   </section>
 
 
   <section class="shell planner" id="planner" hidden>
     <h3 class="phase"><span>4</span>Plan your four years</h3>
-    <p class="phase__hint">Drag courses into terms, or press <b>Lay out a draft</b> and adjust.</p>
 
     <input class="planner__link" id="planner-share-out" hidden readonly aria-label="A link containing your plan">
 
@@ -156,10 +143,10 @@
 
     <div class="planner__bar planner__bar--quiet">
       <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
-      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Start over</button>
+      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Empty the grid</button>
       <span class="planner__note" id="planner-share-note"></span>
     </div>
-    <p class="phase__hint">Saved in this browser, no account needed. Registering still happens in Workday.</p>
+    <p class="phase__hint">Saved in this browser, no account needed. Check with your advisor and register in Workday.</p>
 
     <div class="pickwrap" id="picker" hidden>
       <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pick-title">

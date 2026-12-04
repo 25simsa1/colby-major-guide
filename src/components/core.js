@@ -20,7 +20,7 @@ import { areasFrom, tagsOf } from './areas.js';
    * needs care: "at the 300 level" is not a course, "CS 15X" is a family rather than
    * one class, and "BI/ES 271" is one course cross-listed under two codes. */
   var SPAN_RE = /<span class="code">([^<]+)<\/span>/g;
-  var CODE_SHAPE = /^[A-Z]{2,3} \d{3}[A-Z]?$/;
+  var CODE_SHAPE = /^[A-Z]{2,3} \d{2}[\dX][A-Z]?$/;   /* "CS 15X" is credit for any of CS 150-159 */
   function bare(html) {
     return html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
   }
@@ -103,7 +103,12 @@ import { areasFrom, tagsOf } from './areas.js';
         var cs = codes[idx++], code = cs && cs[0];
         if (prevEnd !== null) {
           var sep = html.slice(prevEnd, m.index).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ');
-          if (sep.length > 45 || /\band\b|;|\.|[()]/.test(sep)) flush(); else seps.push(sep);   /* a bracket is an aside, not a choice */
+          if (/\(\s*or\s*$/.test(sep)) {
+            /* "MA 274 (or 165 ...)": the bracketed option pairs with the course just before it */
+            var lastCode = run.pop();
+            flush();
+            run = lastCode ? [lastCode] : []; seps = ['or'];
+          } else if (sep.length > 45 || /\band\b|;|\.|[()]/.test(sep)) flush(); else seps.push(sep);   /* a bracket is an aside, not a choice */
         }
         if (code && run.indexOf(code) === -1) run.push(code);
         prevEnd = m.index + m[0].length;
@@ -113,24 +118,60 @@ import { areasFrom, tagsOf } from './areas.js';
     return groups;
   }
 
+  /* What a program actually requires: each choice once, and nothing the route marks
+     as optional ("Honours students run CS 483/484"). A course in a sentence about
+     honours, options or recommendations is not counted against anyone. */
+  var OPTIONAL = /honou?rs|optional|recommend|if you|students who|may also/i;
+  var UNITS = Object.create(null);
+  function requiredUnits(p) {
+    if (UNITS[p.id]) return UNITS[p.id];
+    var rows = stageCodeMap(p), opt = Object.create(null), groups = altGroups(p);
+    p.path.forEach(function (st, si) {
+      var html = st.what, re = /<span class="code">[^<]+<\/span>/g, m, idx = 0;
+      while ((m = re.exec(html)) !== null) {
+        var cs = rows[si] && rows[si][idx++];
+        var from = html.lastIndexOf('.', m.index), to = html.indexOf('.', m.index + m[0].length);
+        var sentence = html.slice(from + 1, to < 0 ? html.length : to);
+        if (cs && OPTIONAL.test(sentence)) cs.forEach(function (c) { opt[c] = true; });
+      }
+    });
+    var units = [], seen = Object.create(null);
+    (PROGRAM_COURSES[p.id] || []).forEach(function (c) {
+      if (opt[c] || seen[c]) return;
+      var g = groups.find(function (gr) { return gr.indexOf(c) !== -1 && !gr.every(function (x) { return seen[x]; }); });
+      if (g) {
+        var keep = g.filter(function (x) { return !opt[x]; });
+        keep.forEach(function (x) { seen[x] = true; });
+        units.push(keep.length > 1 ? keep : keep[0]);
+      } else { seen[c] = true; units.push(c); }
+    });
+    return (UNITS[p.id] = units);
+  }
+
   /* the open requirements each route leaves ("one Colby computer science course"),
      read from the prose by slots.js: the database of which courses count where */
   var SLOTS = deriveSlots(PROGRAMS);
 
   /* named courses plus open slots; has(code) is 'done', 'going' or nothing */
   function progressFor(id, codes, has) {
-    return progressWith(PROGRAM_COURSES[id] || [], SLOTS[id] || [], codes, has);
+    return progressWith(byId[id] ? requiredUnits(byId[id]) : [], SLOTS[id] || [], codes, has);
   }
   /* "AR 101W" on the list also satisfies a route that names "AR 101" */
   function base(c) { return c.replace(/^([A-Z]{2,3} \d{3})[A-Z]+$/, '$1'); }
   function isTaken(c) {
     if (taken[c]) return true;
-    for (var k in taken) if (base(k) === c) return true;
+    for (var k in taken) {
+      if (base(k) === c) return true;
+      if (/X/.test(k) && new RegExp('^' + k.replace(/X/g, '\\d') + '$').test(c)) return true;
+    }
     return false;
   }
   function progressOf(id) {
     return progressFor(id, Object.keys(taken), function (c) { return isTaken(c) ? 'done' : null; });
   }
+
+  var HISTORY_STORE = 'colbymajorguide.history', history = {};
+  try { history = JSON.parse(localStorage.getItem(HISTORY_STORE) || '{}') || {}; } catch (e) {}
 
   /* AP placements and credit by exam: on the list, but they do not settle areas */
   var PLACED_STORE = 'colbymajorguide.placed', placed = Object.create(null);
@@ -171,6 +212,20 @@ import { areasFrom, tagsOf } from './areas.js';
     progressFor: progressFor,
     slotsOf: function (id) { return (SLOTS[id] || []).slice(); },
     altGroups: altGroups,
+    requiredUnits: function (id) { return byId[id] ? requiredUnits(byId[id]).slice() : []; },
+    /* which courses you took in which term, from a transcript: { termKey: [codes] } */
+    history: function () { return JSON.parse(JSON.stringify(history)); },
+    setHistory: function (h) {
+      history = h || {};
+      try { localStorage.setItem(HISTORY_STORE, JSON.stringify(history)); } catch (e) {}
+      afterChange();
+    },
+    /* "CS 151, 152, 153 or 166": one way to write a choice everywhere */
+    orList: function (codes) {
+      var pre = codes[0].split(' ')[0];
+      var parts = codes.map(function (c, i) { return i && c.split(' ')[0] === pre ? c.split(' ')[1] : c; });
+      return parts.length < 2 ? parts[0] : parts.slice(0, -1).join(', ') + ' or ' + parts[parts.length - 1];
+    },
     addMany: addMany,
     isTaken: isTaken,
     isPlaced: function (c) { return !!placed[c]; },
@@ -187,15 +242,10 @@ import { areasFrom, tagsOf } from './areas.js';
   };
 
   /* ---- tray UI, only on pages that carry it ---- */
-  var tToggle = document.getElementById('taken-toggle');
-  if (!tToggle) return;
-  var tPanel = document.getElementById('taken-panel');
+  /* only the search that adds a course: the list itself lives in "Your courses" */
   var tFind = document.getElementById('course-find');
   var tResults = document.getElementById('course-results');
-  var tTray = document.getElementById('taken-tray');
-  var tCount = document.getElementById('taken-n');
-  var tClear = document.getElementById('taken-clear');
-  var tNote = document.getElementById('taken-note');
+  if (!tFind || !tResults) return;
 
   function chip(code, inTray) {
     var owners = Object.keys(COURSE_OWNERS[code] || {}).length;
@@ -242,30 +292,6 @@ import { areasFrom, tagsOf } from './areas.js';
     }
   }
 
-  function renderTray() {
-    var codes = Object.keys(taken).sort();
-    tTray.innerHTML = '';
-    codes.forEach(function (c) { tTray.appendChild(chip(c, true)); });
-    tCount.textContent = codes.length;
-    tCount.dataset.any = codes.length ? 'yes' : 'no';
-    tClear.hidden = !codes.length;
-    if (!codes.length) {
-      tNote.textContent = 'Nothing added yet. Your list stays on this device.';
-    } else {
-      var touched = 0;
-      PROGRAMS.forEach(function (p) { if (progressOf(p.id).done) touched++; });
-      tNote.textContent = codes.length + ' course' + (codes.length === 1 ? '' : 's') +
-        ' \u00b7 they appear in ' + touched + ' of the ' + PROGRAMS.length + ' programs charted.';
-    }
-  }
-
-
-  tToggle.addEventListener('click', function () {
-    var open = tToggle.getAttribute('aria-expanded') === 'true';
-    tToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-    tPanel.hidden = open;
-    if (!open) tFind.focus();
-  });
   var findTimer2 = null;
   tFind.addEventListener('input', function () {
     clearTimeout(findTimer2);
@@ -281,45 +307,6 @@ import { areasFrom, tagsOf } from './areas.js';
     var b = ev.target.closest && ev.target.closest('.chip-course');
     if (b) addCourse(b.dataset.code);
   });
-  tTray.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.chip-course');
-    if (b) removeCourse(b.dataset.code);
-  });
-  tClear.addEventListener('click', function () { CMG.clear(); });
-
-  /* drag is the asked-for gesture; click and Enter above do the same job for touch
-     and keyboard, which HTML5 drag-and-drop does not serve */
-  document.addEventListener('dragstart', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.chip-course');
-    if (!b) return;
-    ev.dataTransfer.setData('text/plain', b.dataset.code);
-    ev.dataTransfer.effectAllowed = 'copyMove';
-    b.classList.add('is-dragging');
-  });
-  document.addEventListener('dragend', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.chip-course');
-    if (b) b.classList.remove('is-dragging');
-    tTray.classList.remove('is-target');
-  });
-  tTray.addEventListener('dragover', function (ev) {
-    ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy';
-    tTray.classList.add('is-target');
-  });
-  tTray.addEventListener('dragleave', function (ev) {
-    if (!tTray.contains(ev.relatedTarget)) tTray.classList.remove('is-target');
-  });
-  tTray.addEventListener('drop', function (ev) {
-    ev.preventDefault();
-    tTray.classList.remove('is-target');
-    addCourse(ev.dataTransfer.getData('text/plain'));
-  });
-  tResults.addEventListener('dragover', function (ev) { ev.preventDefault(); });
-  tResults.addEventListener('drop', function (ev) {   /* drag out of the tray to remove */
-    ev.preventDefault();
-    removeCourse(ev.dataTransfer.getData('text/plain'));
-  });
-
-  CMG.onChange(function () { renderTray(); renderResults(); });
+  CMG.onChange(renderResults);
   renderResults();
-  renderTray();
 })();

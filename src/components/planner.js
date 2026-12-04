@@ -27,7 +27,7 @@
   var TERMS = [];
   [1, 2, 3, 4].forEach(function (y) {
     TERMS.push({ key: 'y' + y + 'f', year: y, label: 'Fall', long: 'Year ' + y + ' fall' });
-    TERMS.push({ key: 'y' + y + 'j', year: y, label: 'Jan',  long: 'Year ' + y + ' JanPlan', jan: true });
+    TERMS.push({ key: 'y' + y + 'j', year: y, label: 'JanPlan', long: 'Year ' + y + ' JanPlan', jan: true });
     TERMS.push({ key: 'y' + y + 's', year: y, label: 'Spring', long: 'Year ' + y + ' spring' });
   });
 
@@ -78,8 +78,8 @@
   }
   function isFiller(code) { return !!fillerOf(code); }
   function fillerLabel(f) {
-    var lv = f.slot.min ? ' ' + f.slot.min + (f.slot.max < 999 ? 's' : '+') : '';
-    return (f.slot.list ? 'One of ' + f.slot.prefixes[0] + ' list' : 'Any ' + f.slot.prefixes.join('/') + lv) + ' course';
+    var lv = f.slot.min ? (f.slot.max < 999 ? ' at the ' + f.slot.min + ' level' : ' numbered ' + f.slot.min + '+') : '';
+    return f.slot.list ? 'One ' + f.slot.prefixes[0] + ' course from a list' : 'Any ' + f.slot.prefixes.join('/') + ' course' + lv;
   }
   function display(code) { var f = fillerOf(code); return f ? fillerLabel(f) : code; }
   /* the earliest year a course (or a filler's level) normally opens */
@@ -180,15 +180,41 @@
       esc(code) + (n.label ? '<i>' + esc(n.label) + '</i>' : '') + '</button></li>';
   }
 
+  /* The first term you can still plan. A transcript says exactly which terms are
+     behind you (the in-progress one included); without one, your class year does. */
+  function firstOpen() {
+    var hist = API.history(), last = -1;
+    TERMS.forEach(function (t, i) { if (hist[t.key] && hist[t.key].length) last = i; });
+    if (last >= 0) return last + 1;
+    var yrIdx = PLAN.yearIndex();
+    return yrIdx > 0 ? yrIdx * 3 : 0;
+  }
+
   function draw() {
     var host = el('planner-grid');
     var h = '';
-    var byYear = {};
+    var byYear = {}, open = firstOpen(), hist = API.history();
     TERMS.forEach(function (t) { (byYear[t.year] || (byYear[t.year] = [])).push(t); });
 
     Object.keys(byYear).forEach(function (y) {
+      var ts = byYear[y];
+      /* a year that is all behind you folds to one line of what you took */
+      if (TERMS.indexOf(ts[ts.length - 1]) < open) {
+        var took = [];
+        ts.forEach(function (t) { took = took.concat(hist[t.key] || []); });
+        h += '<section class="pyear pyear--done"><h4>Year ' + y + ' &middot; done</h4>' +
+             (took.length ? '<p class="pyear__took">' + took.map(esc).join(', ') + '</p>' : '') + '</section>';
+        return;
+      }
       h += '<section class="pyear"><h4>Year ' + y + '</h4><div class="pterms">';
-      byYear[y].forEach(function (t) {
+      ts.forEach(function (t) {
+        if (TERMS.indexOf(t) < open) {
+          var past = hist[t.key] || [];
+          h += '<div class="pterm pterm--past' + (t.jan ? ' pterm--jan' : '') + '">' +
+               '<header><span class="pterm__name">' + t.label + '</span><span class="pterm__n">done</span></header>' +
+               '<p class="pyear__took">' + (past.length ? past.map(esc).join(', ') : '&nbsp;') + '</p></div>';
+          return;
+        }
         var list = terms[t.key];
         h += '<div class="pterm' + (t.jan ? ' pterm--jan' : '') + '" data-term="' + t.key + '">';
         h += '<header><span class="pterm__name">' + t.label + '</span>' +
@@ -244,16 +270,18 @@
     var placed = Object.create(null), seen = Object.create(null), out = [];
     allPlanned().forEach(function (c) { placed[c] = true; });
     var yrIdx = PLAN.yearIndex(), now = yrIdx >= 0 ? yrIdx + 1 : 1;
+    var underway = Object.create(null), hist = API.history();
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (c) { underway[c] = true; }); });
     PLAN.declared().forEach(function (pid) {
       var p = API.byId[pid]; if (!p) return;
-      var items = [], groups = altGroups(p);
-      function settled(c) { return API.isTaken(c) || placed[c]; }
-      API.coursesOf(pid).forEach(function (c) {
-        if (settled(c) || seen[c]) return;
-        /* a choice: gone once any option is done or placed, else shown once */
-        var g = groups.find(function (gr) { return gr.indexOf(c) !== -1; });
-        if (g && g.some(settled)) return;
-        if (g) g.forEach(function (x) { seen[x] = true; }); else seen[c] = true;
+      var items = [];
+      /* done, already planned, or sitting in a term the transcript says is underway */
+      function settled(c) { return API.isTaken(c) || placed[c] || underway[c]; }
+      /* only what the program requires: each choice once, honours and options left out */
+      API.requiredUnits(pid).forEach(function (u) {
+        var g = Array.isArray(u) ? u : null, c = g ? g[0] : u;
+        if ((g || [c]).some(function (x) { return settled(x) || seen[x]; })) return;
+        (g || [c]).forEach(function (x) { seen[x] = true; });
         items.push({ code: c, alts: g, year: Math.max(now, stageYearOf(pid, c) || 1, levelYear(levelOf(c))) });
       });
       var fills = API.progressOf(pid).fills;
@@ -290,7 +318,7 @@
         h += '<li><button type="button" class="pchip' + (f ? ' pchip--fill' : '') + '" draggable="true" data-bank="' + esc(it.code) + '"' +
              (armed === it.code ? ' aria-pressed="true"' : '') +
              (f ? ' title="' + esc(f.slot.label) + '"' : it.alts ? ' title="Any one of ' + esc(it.alts.join(', ')) + '. Placed as ' + esc(it.code) + '; swap it in the term if you pick another."' : '') + '>' +
-             esc(it.alts ? it.alts[0] + ' / ' + it.alts.slice(1).map(function (x) { return x.split(' ')[0] === it.alts[0].split(' ')[0] ? x.split(' ')[1] : x; }).join(' / ') : display(it.code)) + '</button></li>';
+             esc(it.alts ? API.orList(it.alts) : display(it.code)) + '</button></li>';
       });
       h += '</ul></div>';
     });
@@ -301,13 +329,13 @@
   /* a first draft: each item into the first fall or spring at or after the year its
      route and level allow, four courses a term at most. Nothing already placed moves. */
   function draft() {
-    var items = [];
+    var items = [], open = firstOpen();
     bankItems().forEach(function (g) { items = items.concat(g.items); });
     items.sort(function (a, b) { return a.year - b.year || (isFiller(a.code) ? 1 : 0) - (isFiller(b.code) ? 1 : 0); });
     items.forEach(function (it) {
       for (var i = 0; i < TERMS.length; i++) {
         var t = TERMS[i];
-        if (t.jan || t.year < it.year || terms[t.key].length >= 4) continue;
+        if (i < open || t.jan || t.year < it.year || terms[t.key].length >= 4) continue;
         terms[t.key].push(it.code);
         return;
       }
