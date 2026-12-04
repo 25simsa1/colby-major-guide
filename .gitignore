@@ -8,3 +8,7 @@ Thumbs.db
 # local scratch
 _*.html
 *.log
+
+node_modules/
+dist/
+.playwright-mcp/

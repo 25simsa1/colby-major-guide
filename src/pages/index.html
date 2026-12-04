@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ColbyMajorGuide: the Colby program chart</title>
+<meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#002169">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ColbyMajorGuide: the Colby program chart">
+<meta property="og:description" content="All 101 Colby College programs charted as one network: shared gateway courses, joint degrees, the rules that lock majors out of each other, and everything every student owes whichever major they pick.">
+<meta property="og:image" content="https://colbymajorguide.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements.">
+<meta property="og:url" content="https://colbymajorguide.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="preload" href="/fonts/archivo-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/azeret-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles/site.css">
+</head>
+<body>
+
+<div class="masthead">
+<canvas id="flow" aria-hidden="true"></canvas>
+<header class="head">
+  <a class="head__brand" href="./">
+    <img class="head__logo" src="/colby-wordmark.png" width="480" height="238"
+         alt="Colby" fetchpriority="high">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" hidden><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+    <span class="head__mark"><b>Major</b>Guide</span>
+  </a>
+  <div class="head__meta">
+  <div class="head__meta">
+    <span class="tag-unofficial" title="Not a Colby College publication">Unofficial</span>
+    <nav class="head__nav" aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="plan.html">Your plan</a><a href="programs.html">Programs</a><a href="requirements.html">Requirements</a></nav>
+  </div>
+</header>
+  <section class="shell title">
+    <div class="title__grid">
+      <div>
+        <h1 class="lift" style="--i:0">Discover every path Colby offers</h1>
+        <p class="title__lede lift" style="--i:1">The Colby catalogue lists departments and programs alphabetically, as though the order didn&rsquo;t matter. But if you look at <b>which majors share a gateway course, which ones lock each other out,</b> and how a first-year course you already took can open three doors, things start to make more sense. The routes in this chart follow the shared requirements, our joint degree options, and the named prerequisite bridges that got so many of you through your minor and into the major it lives inside. Beneath every route are <a href="requirements.html">the requirements all Colby students have to finish</a>, no matter which major they pick.</p>
+      </div>
+      <div class="readings lift" style="--i:2">
+        <div class="reading"><b id="n-programs">101</b><span>programs charted: every major, concentration and minor in the catalogue</span></div>
+        <div class="reading"><b id="n-minors">39</b><span>of them minors, tethered to the major they sit inside</span></div>
+        <div class="reading"><b id="n-links">397</b><span>requirement links between them</span></div>
+        <div class="reading"><b id="n-cross">86</b><span>of those cross a division boundary</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main id="top">
+  <section class="shell intro" aria-labelledby="intro-h">
+    <h2 id="intro-h">A map of every way through Colby</h2>
+    <p>Each division is a small galaxy and every major, minor and concentration is a star in it. The brighter a star, the more programs it shares required courses with, and the lines between stars are those shared courses. Two programs joined by a line can often be taken together, or reached from the same first-year classes.</p>
+    <ol class="intro__steps">
+      <li><b>Find your major</b> in the search at the top right, or click any star.</li>
+      <li><b>Read its route:</b> the courses year by year, the rules that can lock you out, and the programs it connects to.</li>
+      <li><b>Bring your own record.</b> Upload your transcript on <a href="plan.html">Your plan</a> to see how far along you already are.</li>
+    </ol>
+  </section>
+
+  <section class="map" id="map" aria-labelledby="map-h" aria-describedby="map-note">
+    <h2 id="map-h" class="sr-only">Map of Colby programs</h2>
+    <p id="map-note" class="sr-only">Each division is a small galaxy and every program a star in it, larger and brighter the more programs it shares requirements with. Lines arc between two programs that share a required course, dashed where that crosses a division boundary; shorter coloured lines tether each minor to the major it lives inside. Tab moves between programs, Enter opens one, arrow keys pan, plus and minus zoom, Escape closes the card.</p>
+
+    <canvas id="map-gl" aria-hidden="true"></canvas>
+    <div class="map__labels" id="map-labels"></div>
+    <p class="map__nogl">This map needs WebGL, which this browser has switched off. <a href="programs.html">Every program is in the index</a>.</p>
+
+    <div class="map__ui map__search" role="search">
+      <label class="sr-only" for="find">Find your major</label>
+      <input class="map__find" id="find" type="search" placeholder="Find your major" autocomplete="off"
+             role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list">
+      <ul class="find-list" id="find-list" role="listbox" aria-label="Matching programs" hidden></ul>
+    </div>
+
+    <p class="map__hint" aria-hidden="true">Drag to explore &middot; click a star to open it</p>
+
+    <div class="map__ui map__key" aria-hidden="true">
+      <div><span class="key-star"></span>A program, brighter when more connected</div>
+      <div><span class="key-div" data-div="sci"></span>Natural sciences</div>
+      <div><span class="key-line"></span>Shares a required course</div>
+      <div><span class="key-div" data-div="soc"></span>Social sciences</div>
+      <div><span class="key-line key-line--dash"></span>Crosses a division</div>
+      <div><span class="key-div" data-div="hum"></span>Humanities</div>
+      <div><span class="key-ring"></span>Minor or concentration</div>
+    </div>
+
+    <div class="map__ui map__zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+    </div>
+
+    <aside class="map__ui readout" id="readout-panel" aria-labelledby="readout-h" hidden>
+      <button class="readout__close" type="button" data-close aria-label="Close">&times;</button>
+      <div class="readout__body" id="readout" aria-live="polite"></div>
+    </aside>
+  </section>
+
+</main>
+
+  <footer class="shell colophon">
+    <div>
+      <div class="colophon__brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+        <p class="colophon__mark">Colby<b>Major</b>Guide</p>
+      </div>
+      <p class="spec" style="margin-top:var(--space-xs)">Waterville, Maine</p>
+    </div>
+    <div>
+      <p>Charted from the Colby College course catalogue, department and program requirements, read on 27&nbsp;August&nbsp;2026. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping the requirements into four-year stages is this chart&rsquo;s reading of them, not the registrar&rsquo;s.</p>
+      <p>Requirements change between catalogue years, and several programs are mid-transition by class year. Confirm anything you are about to register for against <a href="https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/">the catalogue</a> and your advisor.</p>
+      <div class="disclaimer">
+        <p><b>This is an unofficial student project.</b> It is not affiliated with, endorsed by, or produced by Colby College, and it is not an authoritative source for degree requirements. <b>The Colby wordmark and Colby Blue are the College&rsquo;s trademarks</b>, used here to identify the subject of the guide, not to suggest the College made or approved it. The compass mark beside this notice is an original drawing for this page, not a College mark.</p>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="../components/flow.js"></script>
+<script type="module" src="../data.js"></script>
+<script type="module" src="../components/core.js"></script>
+<script type="module" src="../components/map.js"></script>
+<script type="module" src="../components/seats.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@
   var TERMS = [];
   [1, 2, 3, 4].forEach(function (y) {
     TERMS.push({ key: 'y' + y + 'f', year: y, label: 'Fall', long: 'Year ' + y + ' fall' });
-    TERMS.push({ key: 'y' + y + 'j', year: y, label: 'Jan',  long: 'Year ' + y + ' JanPlan', jan: true });
+    TERMS.push({ key: 'y' + y + 'j', year: y, label: 'JanPlan', long: 'Year ' + y + ' JanPlan', jan: true });
     TERMS.push({ key: 'y' + y + 's', year: y, label: 'Spring', long: 'Year ' + y + ' spring' });
   });
 
@@ -52,7 +52,7 @@
       var v = raw[t.key];
       if (!Array.isArray(v)) return;
       terms[t.key] = v.filter(function (c) {
-        return typeof c === 'string' && API.coursesOf && ALL[c];
+        return typeof c === 'string' && (ALL[c] || isFiller(c));
       });
       if (terms[t.key].length) got = true;
     });
@@ -67,6 +67,23 @@
     });
   });
   var ALL_CODES = Object.keys(ALL).sort();
+
+  /* ---- fillers: a placeholder for an open requirement ("one Colby computer science
+     course") until a real course is picked. Stored as "slot|program|slot index|unit". */
+  function fillerOf(code) {
+    var m = /^slot\|([\w-]+)\|(\d+)\|(\d+)$/.exec(code);
+    if (!m || !API.byId[m[1]]) return null;
+    var sl = API.slotsOf(m[1])[+m[2]];
+    return sl && +m[3] < sl.n ? { pid: m[1], i: +m[2], k: +m[3], slot: sl } : null;
+  }
+  function isFiller(code) { return !!fillerOf(code); }
+  function fillerLabel(f) {
+    var lv = f.slot.min ? (f.slot.max < 999 ? ' at the ' + f.slot.min + ' level' : ' numbered ' + f.slot.min + '+') : '';
+    return f.slot.list ? 'One ' + f.slot.prefixes[0] + ' course from a list' : 'Any ' + f.slot.prefixes.join('/') + ' course' + lv;
+  }
+  function display(code) { var f = fillerOf(code); return f ? fillerLabel(f) : code; }
+  /* the earliest year a course (or a filler's level) normally opens */
+  function levelYear(lv) { return lv >= 400 ? 4 : lv >= 300 ? 3 : lv >= 200 ? 2 : 1; }
 
   try { load(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) {}
 
@@ -107,7 +124,7 @@
   }
 
   function add(code, key) {
-    if (!ALL[code]) return;
+    if (!ALL[code] && !isFiller(code)) return;
     var was = placedIn(code);
     if (was) terms[was.key].splice(terms[was.key].indexOf(code), 1);   /* a move, not a copy */
     terms[key].push(code);
@@ -125,6 +142,12 @@
   /* A course you have already finished is not a problem with the plan, so it must
      not look like one. Only the level clash is a warning; the rest is news. */
   function notesFor(code, term) {
+    var f = fillerOf(code);
+    if (f) {
+      var ok = levelYear(f.slot.min) <= term.year;
+      var w = ok ? null : (f.slot.min >= 400 ? 'seniors only' : f.slot.min >= 300 ? 'opens to juniors' : 'opens to sophomores');
+      return { warn: w, done: false, label: w };
+    }
     var warn = null, done = API.isTaken(code);
     if (!openInYear(code, term.year)) {
       var lv = levelOf(code);
@@ -142,7 +165,12 @@
 
   function courseChip(code, key) {
     var term = TERMS.filter(function (t) { return t.key === key; })[0];
-    var n = notesFor(code, term);
+    var n = notesFor(code, term), f = fillerOf(code);
+    if (f) {
+      return '<li><button type="button" class="pchip pchip--fill" data-code="' + esc(code) + '" data-term="' + esc(key) + '"' +
+        (n.warn ? ' data-warn="yes"' : '') + ' title="' + esc(f.slot.label + ' (' + plain(API.byId[f.pid].short || API.byId[f.pid].name) + '). Click to remove.') + '">' +
+        esc(fillerLabel(f)) + (n.label ? '<i>' + esc(n.label) + '</i>' : '') + '</button></li>';
+    }
     var owners = (ALL[code] || []).length;
     return '<li><button type="button" class="pchip" data-code="' + esc(code) + '" data-term="' + esc(key) + '"' +
       (n.warn ? ' data-warn="yes"' : '') + (n.done ? ' data-done="yes"' : '') +
@@ -152,15 +180,41 @@
       esc(code) + (n.label ? '<i>' + esc(n.label) + '</i>' : '') + '</button></li>';
   }
 
+  /* The first term you can still plan. A transcript says exactly which terms are
+     behind you (the in-progress one included); without one, your class year does. */
+  function firstOpen() {
+    var hist = API.history(), last = -1;
+    TERMS.forEach(function (t, i) { if (hist[t.key] && hist[t.key].length) last = i; });
+    if (last >= 0) return last + 1;
+    var yrIdx = PLAN.yearIndex();
+    return yrIdx > 0 ? yrIdx * 3 : 0;
+  }
+
   function draw() {
     var host = el('planner-grid');
     var h = '';
-    var byYear = {};
+    var byYear = {}, open = firstOpen(), hist = API.history();
     TERMS.forEach(function (t) { (byYear[t.year] || (byYear[t.year] = [])).push(t); });
 
     Object.keys(byYear).forEach(function (y) {
+      var ts = byYear[y];
+      /* a year that is all behind you folds to one line of what you took */
+      if (TERMS.indexOf(ts[ts.length - 1]) < open) {
+        var took = [];
+        ts.forEach(function (t) { took = took.concat(hist[t.key] || []); });
+        h += '<section class="pyear pyear--done"><h4>Year ' + y + ' &middot; done</h4>' +
+             (took.length ? '<p class="pyear__took">' + took.map(esc).join(', ') + '</p>' : '') + '</section>';
+        return;
+      }
       h += '<section class="pyear"><h4>Year ' + y + '</h4><div class="pterms">';
-      byYear[y].forEach(function (t) {
+      ts.forEach(function (t) {
+        if (TERMS.indexOf(t) < open) {
+          var past = hist[t.key] || [];
+          h += '<div class="pterm pterm--past' + (t.jan ? ' pterm--jan' : '') + '">' +
+               '<header><span class="pterm__name">' + t.label + '</span><span class="pterm__n">done</span></header>' +
+               '<p class="pyear__took">' + (past.length ? past.map(esc).join(', ') : '&nbsp;') + '</p></div>';
+          return;
+        }
         var list = terms[t.key];
         h += '<div class="pterm' + (t.jan ? ' pterm--jan' : '') + '" data-term="' + t.key + '">';
         h += '<header><span class="pterm__name">' + t.label + '</span>' +
@@ -174,6 +228,7 @@
       h += '</div></section>';
     });
     host.innerHTML = h;
+    drawBank();
 
     /* the running total, and how the plan lands against what is declared */
     var planned = allPlanned();
@@ -202,6 +257,92 @@
                     : '<p class="planner__hint">Declare a major above and this will tell you how much of it the plan covers.</p>');
   }
 
+
+  /* --------------------------------------------------------------- the bank
+     Everything your declared programs still need and the plan does not hold yet:
+     the courses they name, and a filler for each open requirement. Drag one into a
+     term, or click it and then click the term. */
+  var armed = null;
+
+  function altGroups(p) { return API.altGroups(p); }
+
+  function bankItems() {
+    var placed = Object.create(null), seen = Object.create(null), out = [];
+    allPlanned().forEach(function (c) { placed[c] = true; });
+    var yrIdx = PLAN.yearIndex(), now = yrIdx >= 0 ? yrIdx + 1 : 1;
+    var underway = Object.create(null), hist = API.history();
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (c) { underway[c] = true; }); });
+    PLAN.declared().forEach(function (pid) {
+      var p = API.byId[pid]; if (!p) return;
+      var items = [];
+      /* done, already planned, or sitting in a term the transcript says is underway */
+      function settled(c) { return API.isTaken(c) || placed[c] || underway[c]; }
+      /* only what the program requires: each choice once, honours and options left out */
+      API.requiredUnits(pid).forEach(function (u) {
+        var g = Array.isArray(u) ? u : null, c = g ? g[0] : u;
+        if ((g || [c]).some(function (x) { return settled(x) || seen[x]; })) return;
+        (g || [c]).forEach(function (x) { seen[x] = true; });
+        items.push({ code: c, alts: g, year: Math.max(now, stageYearOf(pid, c) || 1, levelYear(levelOf(c))) });
+      });
+      var fills = API.progressOf(pid).fills;
+      API.slotsOf(pid).forEach(function (sl, i) {
+        var got = fills.filter(function (f) { return f.slot === sl.label && f.status === 'done'; }).length;
+        for (var k = got; k < sl.n; k++) {
+          var code = 'slot|' + pid + '|' + i + '|' + k;
+          if (!placed[code]) items.push({ code: code, year: Math.max(now, levelYear(sl.min), 2) });
+        }
+      });
+      if (items.length) out.push({ p: p, items: items });
+    });
+    return out;
+  }
+
+  function drawBank() {
+    var host = el('planner-bank');
+    if (!host) return;
+    var groups = bankItems();
+    if (!PLAN.declared().length) {
+      host.innerHTML = '<p class="planner__hint">Declare a program above and its required courses land here, ready to drop into a term.</p>';
+      return;
+    }
+    if (!groups.length) {
+      host.innerHTML = '<p class="planner__hint">Everything your declared programs ask for is done or placed.</p>';
+      return;
+    }
+    var h = '<div class="pbank__bar"><b>Still to place</b><span>Drag into a term, or click one and then a term</span>' +
+            '<button type="button" class="planner__btn" id="planner-draft">Lay out a draft</button></div>';
+    groups.forEach(function (g) {
+      h += '<div class="pbank__group"><span class="pbank__name">' + g.p.name + '</span><ul class="pchips">';
+      g.items.forEach(function (it) {
+        var f = fillerOf(it.code);
+        h += '<li><button type="button" class="pchip' + (f ? ' pchip--fill' : '') + '" draggable="true" data-bank="' + esc(it.code) + '"' +
+             (armed === it.code ? ' aria-pressed="true"' : '') +
+             (f ? ' title="' + esc(f.slot.label) + '"' : it.alts ? ' title="Any one of ' + esc(it.alts.join(', ')) + '. Placed as ' + esc(it.code) + '; swap it in the term if you pick another."' : '') + '>' +
+             esc(it.alts ? API.orList(it.alts) : display(it.code)) + '</button></li>';
+      });
+      h += '</ul></div>';
+    });
+    host.innerHTML = h;
+    el('planner-grid').classList.toggle('is-armed', !!armed);
+  }
+
+  /* a first draft: each item into the first fall or spring at or after the year its
+     route and level allow, four courses a term at most. Nothing already placed moves. */
+  function draft() {
+    var items = [], open = firstOpen();
+    bankItems().forEach(function (g) { items = items.concat(g.items); });
+    items.sort(function (a, b) { return a.year - b.year || (isFiller(a.code) ? 1 : 0) - (isFiller(b.code) ? 1 : 0); });
+    items.forEach(function (it) {
+      for (var i = 0; i < TERMS.length; i++) {
+        var t = TERMS[i];
+        if (i < open || t.jan || t.year < it.year || terms[t.key].length >= 4) continue;
+        terms[t.key].push(it.code);
+        return;
+      }
+    });
+    persist();
+    draw();
+  }
 
   /* ------------------------------------------------------- what to take next
 
@@ -410,8 +551,50 @@
 
   /* ------------------------------------------------------------- events */
 
+  el('planner-bank').addEventListener('click', function (ev) {
+    if (ev.target.closest('#planner-draft')) { armed = null; draft(); return; }
+    var b = ev.target.closest('[data-bank]');
+    if (!b) return;
+    armed = armed === b.dataset.bank ? null : b.dataset.bank;
+    drawBank();
+  });
+  el('planner-bank').addEventListener('dragstart', function (ev) {
+    var b = ev.target.closest('[data-bank]');
+    if (!b) return;
+    ev.dataTransfer.setData('text/plain', b.dataset.bank);
+    ev.dataTransfer.effectAllowed = 'move';
+  });
+  el('planner-grid').addEventListener('dragover', function (ev) {
+    var t = ev.target.closest('.pterm');
+    if (!t) return;
+    ev.preventDefault();
+    t.classList.add('is-target');
+  });
+  el('planner-grid').addEventListener('dragleave', function (ev) {
+    var t = ev.target.closest('.pterm');
+    if (t && !t.contains(ev.relatedTarget)) t.classList.remove('is-target');
+  });
+  el('planner-grid').addEventListener('drop', function (ev) {
+    var t = ev.target.closest('.pterm');
+    if (!t) return;
+    ev.preventDefault();
+    armed = null;
+    add(ev.dataTransfer.getData('text/plain'), t.dataset.term);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && armed) { armed = null; drawBank(); }
+  });
+
   el('planner-grid').addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
+    /* a bank item is waiting: this click says which term it goes in */
+    var into = ev.target.closest('.pterm');
+    if (armed && into && !ev.target.closest('[data-code]')) {
+      var code = armed;
+      armed = null;
+      add(code, into.dataset.term);
+      return;
+    }
     var t = ev.target.closest('[data-code],[data-add]');
     if (!t) return;
     if (t.dataset.add) openPicker(t.dataset.add);
@@ -493,7 +676,7 @@
       return TERMS.map(function (t) {
         return {
           key: t.key, year: t.year, label: t.label, long: t.long,
-          jan: !!t.jan, courses: terms[t.key].slice()
+          jan: !!t.jan, courses: terms[t.key].map(display)
         };
       });
     },

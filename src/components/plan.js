@@ -36,13 +36,12 @@
     { key: 'L',    kind: 'check', label: 'L &middot; Literature',            how: 'One course on literary works and the methods for analysing them' },
     { key: 'Q',    kind: 'check', label: 'Q &middot; Quantitative Reasoning',how: 'One course reasoning about formally defined abstract structures' },
     { key: 'N',    kind: 'count', need: 2, label: 'N &middot; Natural Sciences', how: 'Two courses' },
-    { key: 'Nlab', kind: 'check', label: 'One of those N courses carried a lab', how: 'Lb, or OptLb taken with the laboratory' },
+    { key: 'Nlab', kind: 'check', label: 'One of those N courses had a lab', how: 'A course marked Lb, or OptLb if you took the lab' },
     { key: 'S',    kind: 'check', label: 'S &middot; Social Sciences',       how: 'One course of methodical inquiry into human behaviour and interaction' },
-    { key: 'W1',   kind: 'check', label: 'W1 writing course',                how: 'During the first year. The only exemption is a transfer student who completed an equivalent before arriving' },
+    { key: 'W1',   kind: 'check', label: 'W1 &middot; First-year writing',                how: 'During the first year. The only exemption is a transfer student who completed an equivalent before arriving' },
     { key: 'lang', kind: 'check', label: 'Foreign language',                 how: 'Three semesters of a single language, or placed out by exam, or the Salamanca or Dijon program' },
-    { key: 'divU', kind: 'check', label: 'Diversity, United States (U)',     how: 'One course centrally concerned with prejudice, privilege, oppression, inequality and injustice as they concern the United States' },
-    { key: 'divI', kind: 'check', label: 'Diversity, international (I)',     how: 'One more, in a context other than the United States' },
-    { key: 'well', kind: 'count', need: 3, label: 'Wellness',                how: 'The eCheckup, the two-session sexual violence prevention training, and the First-Year Journey' },
+    { key: 'divU', kind: 'check', label: 'U &middot; Diversity, United States',     how: 'One course centrally concerned with prejudice, privilege, oppression, inequality and injustice as they concern the United States' },
+    { key: 'divI', kind: 'check', label: 'I &middot; Diversity, international',     how: 'One more, in a context other than the United States' },
     { key: 'jan',  kind: 'count', need: 3, label: 'January Programs',        how: 'Three if you are in residence seven semesters or more, two if six or fewer' },
     { key: 'cr',   kind: 'num',   need: 128, label: 'Credits earned',        how: '128 minimum, across at least seven full-time semesters. At most 16 may be satisfactory/unsatisfactory' }
   ];
@@ -242,59 +241,28 @@
     var done = courses.filter(function (c) { return API.isTaken(c.code); });
     var left = courses.filter(function (c) { return !API.isTaken(c.code); });
     var reachable = left.filter(function (c) { return openNow(c.code, yr); });
-    var pct = courses.length ? Math.round(done.length / courses.length * 100) : 0;
+    /* named courses plus the open requirements ("one Colby computer science course") */
+    var slots = API.slotsOf(id), pr = API.progressOf(id);
+    var pct = pr.total ? Math.round(pr.done / pr.total * 100) : 0;
 
     var h = '';
     h += '<article class="pcard" data-div="' + esc(p.div) + '">';
     h += '<header class="pcard__head">';
     h += '<button type="button" class="pcard__name" data-focus="' + esc(p.id) + '">' + p.name + '</button>';
     h += '<span class="pcard__kind">' + esc(KIND_WORD[p.kind] || p.kind) + '</span>';
-    h += '<button type="button" class="pcard__drop" data-drop="' + esc(p.id) + '" aria-label="Remove ' + esc(plain(p.name)) + '">Remove</button>';
     h += '</header>';
 
-    if (!courses.length) {
-      h += '<p class="pcard__none">This route names no specific course numbers, so there is nothing here to tick off. Open it on the chart for the requirements in full.</p>';
+    if (!courses.length && !slots.length) {
+      h += '<p class="pcard__none">This major&rsquo;s requirements aren&rsquo;t specific courses. See them in full on the map.</p>';
     } else {
       h += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
-      h += '<p class="pcard__tally"><b>' + done.length + ' of ' + courses.length + '</b> named ' +
-           plural(courses.length, 'course') + ' done';
-      if (left.length) {
-        h += ', <b>' + left.length + '</b> left';
-        if (yr) {
-          h += reachable.length === left.length
-            ? ', all normally open to you as a ' + yr.label.toLowerCase()
-            : ', ' + reachable.length + ' of them normally open to you as a ' + yr.label.toLowerCase();
-        }
-      }
-      h += '.</p>';
-
-      h += '<ol class="stages">';
-      API.stageCodes(p).forEach(function (row, i) {
-        var codes = [], seen = {};
-        row.forEach(function (cs) {
-          if (!cs) return;
-          cs.forEach(function (c) { if (!seen[c]) { seen[c] = true; codes.push(c); } });
-        });
-        if (!codes.length) return;
-        h += '<li class="stage"><span class="stage__when">' + esc(p.path[i].when) + '</span>';
-        h += '<span class="stage__codes">';
-        codes.forEach(function (c) {
-          var t = API.isTaken(c);
-          var shut = !t && yr && !openNow(c, yr);
-          h += '<button type="button" class="tick" data-code="' + esc(c) + '"' +
-               (t ? ' data-done="yes"' : '') + (shut ? ' data-shut="yes"' : '') +
-               ' aria-pressed="' + (t ? 'true' : 'false') + '"' +
-               ' title="' + (t ? 'Taken. Click to remove.' : 'Click to mark as taken.') +
-               (shut ? ' Normally opens above your class year.' : '') + '">' + esc(c) + '</button>';
-        });
-        h += '</span></li>';
-      });
-      h += '</ol>';
+      h += '<p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> done</p>';
+      /* what is left is listed once, in the planner's bank below */
     }
 
     if ((p.rules || []).length) {
-      h += '<details class="pcard__rules"><summary>' + p.rules.length + ' ' +
-           plural(p.rules.length, 'rule') + ' no course list can check</summary><ul>';
+      h += '<details class="pcard__rules"><summary>' + p.rules.length + ' more ' +
+           plural(p.rules.length, 'rule') + '</summary><ul>';
       p.rules.forEach(function (r) { h += '<li>' + r + '</li>'; });
       h += '</ul></details>';
     }
@@ -304,18 +272,31 @@
 
   /* ------------------------------------------------- all-College section */
 
+  /* what your course list settles by itself, from the catalogue's designations */
+  var AUTO = { reqs: {}, from: {} };
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
   function reqValue(r) {
-    var v = plan.reqs[r.key];
-    if (r.kind === 'check') return v ? 1 : 0;
-    return typeof v === 'number' && isFinite(v) ? v : 0;
+    var v = plan.reqs[r.key], a = AUTO.reqs[r.key];
+    if (r.kind === 'check') return (v || a) ? 1 : 0;
+    return Math.max(num(v), num(a));
   }
   function reqNeed(r) { return r.kind === 'check' ? 1 : r.need; }
   function reqMet(r) { return reqValue(r) >= reqNeed(r); }
 
   function renderReqs() {
     var host = el('plan-reqs');
-    var h = '';
+    var h = '', done = '';
     REQS.forEach(function (r) {
+      var out = reqHtml(r);
+      if (reqMet(r)) done += out; else h += out;
+    });
+    var nDone = REQS.filter(reqMet).length;
+    host.innerHTML = h + (nDone ? '<li class="reqs__done"><details><summary>Show the ones you&rsquo;ve done</summary><ul class="reqs__list">' + done + '</ul></details></li>' : '');
+  }
+
+  function reqHtml(r) {
+    var h = '';
+    (function () {
       var met = reqMet(r), v = reqValue(r);
       h += '<li class="req"' + (met ? ' data-met="yes"' : '') + '>';
       if (r.kind === 'check') {
@@ -332,9 +313,10 @@
         h += '<span class="step"><input type="number" min="0" max="200" step="1" value="' + v +
              '" data-num="' + r.key + '" aria-label="' + stripTags(r.label) + '"><b>/ ' + r.need + '</b></span>';
       }
-      h += '<span class="req__how">' + r.how + '</span></li>';
-    });
-    host.innerHTML = h;
+      var from = AUTO.from[r.key];
+      h += '<span class="req__how">' + (from ? '<span class="req__from">From ' + from.map(esc).join(', ') + '</span>' : r.how) + '</span></li>';
+    })();
+    return h;
   }
 
   /* ------------------------------------------------------------- render */
@@ -359,8 +341,60 @@
     if (n && typeof n.focus === 'function') n.focus();
   }
 
+  /* The page reveals itself as it is filled in: courses first, then year and
+     programs, then what is left, so nobody meets every panel at once. */
+  var root = document.getElementById('plan'), skipped = false;
+  function step() {
+    if (plan.programs.length) return 3;
+    return (skipped || plan.year || API.takenCount()) ? 2 : 1;
+  }
+  var skipBtn = document.getElementById('plan-skip');
+  if (skipBtn) skipBtn.addEventListener('click', function () {
+    skipped = true; render();
+    var setup = root.querySelector('.setup');
+    if (setup) setup.querySelector('button, input').focus();
+  });
+
+  var TAG_NAME = { A: 'Arts', H: 'Historical Studies', L: 'Literature', Q: 'Quantitative Reasoning', N: 'Natural Sciences',
+    S: 'Social Sciences', U: 'Diversity, United States', I: 'Diversity, international', W1: 'First-year writing',
+    W2: 'Writing-intensive', W3: 'Writing-intensive', Lb: 'Has a lab', OptLb: 'Optional lab' };
+
+  /* every course on your list: what it carries, and what it counts toward */
+  function renderCourses() {
+    var host = el('plan-courses');
+    if (!host) return;
+    var codes = API.taken();
+    if (!codes.length) { host.innerHTML = ''; return; }
+    var h = '<ul class="mycourses">';
+    codes.forEach(function (c) {
+      var tags = API.tagsOf(c), placedIt = API.isPlaced(c);
+      var counts = plan.programs.filter(function (id) {
+        var pr = API.progressOf(id);
+        return API.coursesOf(id).indexOf(c) !== -1 || API.coursesOf(id).indexOf(c.replace(/[A-Z]+$/, '')) !== -1 ||
+               pr.fills.some(function (f) { return f.code === c; });
+      }).map(function (id) { return plain(API.byId[id].short || API.byId[id].name); });
+      h += '<li><span class="mycourse__code">' + esc(c) + '</span>' +
+        '<span class="mycourse__tags">' + (placedIt ? '<i class="tag tag--ap">AP / exam</i>' : '') +
+        (placedIt ? '' : tags.map(function (t) { return '<i class="tag" title="' + esc(TAG_NAME[t] || t) + '">' + esc(t) + '</i>'; }).join('')) + '</span>' +
+        '<span class="mycourse__for">' + (counts.length ? esc(counts.join(', ')) : '') + '</span>' +
+        '<button type="button" class="mycourse__drop" data-uncourse="' + esc(c) + '" aria-label="Remove ' + esc(c) + '">&times;</button></li>';
+    });
+    host.innerHTML = '<h4 class="mycourses__head">Your courses <span>' + codes.length + '</span></h4>' +
+      '<p class="mycourses__hint">Letters show which College requirement a course counts toward.</p>' + h + '</ul>';
+  }
+
   function render() {
     var keep = focusKey();
+    AUTO = API.autoReqs();
+    var add = el('add-major');
+    if (add && !plan.programs.length) add.open = true;
+    renderCourses();
+    if (root) {
+      var n = step();
+      root.dataset.step = n;
+      var planner = document.getElementById('planner');
+      if (planner) planner.hidden = n < 3;
+    }
     Array.prototype.forEach.call(yearWrap.querySelectorAll('.yr'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.year === plan.year ? 'true' : 'false');
     });
@@ -369,7 +403,7 @@
     if (!plan.programs.length) {
       var li = document.createElement('li');
       li.className = 'chips__empty';
-      li.textContent = 'Nothing declared yet.';
+      li.textContent = 'None yet.';
       pChosen.appendChild(li);
     } else {
       plan.programs.forEach(function (id) { pChosen.appendChild(programChip(API.byId[id], true)); });
@@ -396,22 +430,13 @@
         bad.forEach(function (w) { h += '<li>' + esc(w) + '</li>'; });
         h += '</ul>';
       }
-      if (plan.programs.length > 1 && totalAll) {
-        h += '<p class="plan__total">Across everything you have declared: <b>' + totalDone +
-             ' of ' + totalAll + '</b> named courses done. Programs that share a course only ' +
-             'count it once each, so the total runs ahead of the real number of classes.</p>';
-      }
-      h += '<p class="plan__legend">Every course number below is a button: click one to mark it done, ' +
-           'click it again to undo. ' + (yearOf(plan.year)
-             ? 'A dashed outline means the course sits at a level that normally opens above your year.'
-             : 'Pick a class year above and the ones you cannot register for yet get marked.') + '</p>';
       plan.programs.forEach(function (id) { h += programCard(id); });
       out.innerHTML = h;
     }
 
     renderReqs();
     var metCount = REQS.filter(reqMet).length;
-    el('plan-reqs-tally').innerHTML = '<b>' + metCount + ' of ' + REQS.length + '</b> settled';
+    el('plan-reqs-tally').innerHTML = '<b>' + metCount + ' of ' + REQS.length + '</b> done';
     restoreFocus(keep);
   }
 
@@ -430,6 +455,11 @@
     } else if (t.dataset.drop) {
       drop(t.dataset.drop);
     }
+  });
+
+  if (el('plan-courses')) el('plan-courses').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-uncourse]');
+    if (b) API.remove(b.dataset.uncourse);
   });
 
   el('plan-reqs').addEventListener('click', function (ev) {
@@ -470,6 +500,23 @@
   var watchers = [];
   window.CMGPlan = {
     declared: function () { return plan.programs.slice(); },
+    /* a transcript's reading: class year, declared programs, and the all-College
+       requirements it can settle. Only raises what is there, never clears a tick. */
+    apply: function (st) {
+      if (st.year) plan.year = st.year;
+      Object.keys(st.reqs || {}).forEach(function (k) {
+        var r = REQS.find(function (x) { return x.key === k; });
+        if (!r) return;
+        var v = st.reqs[k];
+        if (r.kind === 'check') { if (v) plan.reqs[k] = true; }
+        else plan.reqs[k] = Math.max(typeof plan.reqs[k] === 'number' ? plan.reqs[k] : 0, Math.min(r.kind === 'num' ? 200 : r.need, v));
+      });
+      (st.programs || []).forEach(function (pid) {
+        if (API.byId[pid] && plan.programs.indexOf(pid) < 0) plan.programs.push(pid);
+      });
+      persist(); render();
+    },
+    pick: function (id) { if (API.byId[id]) pick(id); },
     year: function () { return plan.year; },
     yearIndex: function () {
       for (var i = 0; i < YEARS.length; i++) if (YEARS[i].key === plan.year) return i;

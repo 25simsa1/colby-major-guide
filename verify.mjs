@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
 const ctx = createContext({});
-const src = readFileSync(new URL('./data.js', import.meta.url), 'utf8');
+const src = readFileSync(new URL('./src/data.js', import.meta.url), 'utf8');
 runInContext(src + ';globalThis.__X={PROGRAMS,CLUSTERS,BANDS,EXCL_GROUPS};', ctx);
 const { PROGRAMS, CLUSTERS, BANDS, EXCL_GROUPS } = ctx.__X;
 

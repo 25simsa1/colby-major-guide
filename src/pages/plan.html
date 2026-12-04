@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Your plan · ColbyMajorGuide</title>
+<meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#002169">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ColbyMajorGuide: the Colby program chart">
+<meta property="og:description" content="All 101 Colby College programs charted as one network: shared gateway courses, joint degrees, the rules that lock majors out of each other, and everything every student owes whichever major they pick.">
+<meta property="og:image" content="https://colbymajorguide.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements.">
+<meta property="og:url" content="https://colbymajorguide.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="preload" href="/fonts/archivo-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/azeret-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles/site.css">
+</head>
+<body>
+
+<div class="masthead">
+<canvas id="flow" aria-hidden="true"></canvas>
+<header class="head">
+  <a class="head__brand" href="./">
+    <img class="head__logo" src="/colby-wordmark.png" width="480" height="238"
+         alt="Colby" fetchpriority="high">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" hidden><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+    <span class="head__mark"><b>Major</b>Guide</span>
+  </a>
+  <div class="head__meta">
+  <div class="head__meta">
+    <span class="tag-unofficial" title="Not a Colby College publication">Unofficial</span>
+    <nav class="head__nav" aria-label="Pages"><a href="./">Map</a><a href="plan.html" aria-current="page">Your plan</a><a href="programs.html">Programs</a><a href="requirements.html">Requirements</a></nav>
+  </div>
+</header>
+  <section class="shell title">
+    <h1 class="lift" style="--i:0">Your plan</h1>
+    <p class="title__lede lift" style="--i:1">Let&rsquo;s see where you are and what&rsquo;s next. Four quick steps, and nothing ever leaves your browser.</p>
+  </section>
+</div>
+
+<main id="top">
+
+  <section class="shell datum plan" id="plan">
+    <h2 class="sr-only">Where you stand</h2>
+
+    <h3 class="phase"><span>1</span>Add your courses</h3>
+    <div class="tx">
+      <div class="tx__in">
+        <label class="tx__drop">
+          <input type="file" id="tx-file" accept="application/pdf,.pdf,text/plain,.txt">
+          <span class="tx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
+          <b>Drop your transcript here</b>
+          <span>The unofficial transcript PDF from Workday.</span>
+          <span class="tx__cta">Choose a PDF</span>
+        </label>
+      </div>
+      <div id="tx-out" aria-live="polite"></div>
+    </div>
+    <details class="tx-other">
+      <summary>Other ways to add courses</summary>
+      <div class="tx__paste">
+        <p class="tx-other__label">Paste your transcript text</p>
+          <label class="sr-only" for="tx-text">Transcript text</label>
+          <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
+          <button type="button" class="planner__btn" id="tx-read">Read it</button>
+      </div>
+    <div class="taken" id="taken">
+      <div class="taken__panel" id="taken-panel">
+        <div class="taken__col">
+          <label class="taken__label" for="course-find">Add a course by number</label>
+          <input class="find taken__find" id="course-find" type="search" autocomplete="off"
+                 placeholder="e.g. CS 231, MA 253, BI 163">
+          <ul class="chips" id="course-results" aria-label="Matching courses"></ul>
+        </div>
+      </div>
+    </div>
+    </details>
+    <div id="plan-courses" data-reveal="2"></div>
+
+    <p class="step__skip" data-reveal-only="1"><button type="button" class="linkish" id="plan-skip">No transcript handy? Skip ahead &rarr;</button></p>
+
+    <h3 class="phase" data-reveal="2"><span>2</span>Your year and majors</h3>
+    <div class="setup" data-reveal="2">
+      <div class="setup__row">
+        <span class="setup__label" id="yr-label">Class year</span>
+        <div class="yrs" id="plan-year" role="group" aria-labelledby="yr-label"></div>
+        <button type="button" class="setup__clear" id="plan-clear" hidden>Start over</button>
+      </div>
+      <div class="setup__row">
+        <span class="setup__label">Your majors</span>
+        <div>
+          <ul class="chips chips--chosen" id="plan-chosen" aria-label="Your majors and minors"></ul>
+          <details class="add-major" id="add-major">
+            <summary>+ Add another major or minor</summary>
+            <div class="setup__find">
+              <label class="sr-only" for="plan-find">Search majors and minors</label>
+              <input class="find" id="plan-find" type="search" autocomplete="off" placeholder="Search, e.g. Economics">
+              <ul class="chips" id="plan-results" aria-label="Matching programs"></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="phase" data-reveal="3"><span>3</span>What&rsquo;s left</h3>
+    <p class="step__wait" data-reveal-only="2">Add a major above, even one you&rsquo;re only thinking about, and what&rsquo;s left shows up here.</p>
+    <div id="plan-out" data-reveal="3"></div>
+
+    <div class="reqs" data-reveal="3">
+      <h3 class="datum__sub">College-wide requirements <span class="reqs__tally" id="plan-reqs-tally"></span></h3>
+      <p class="reqs__note">We ticked what your courses already cover. Tick the rest as you finish them. <a href="requirements.html">What each one means</a></p>
+      <ul class="reqs__list" id="plan-reqs"></ul>
+    </div>
+
+  </section>
+
+
+  <section class="shell planner" id="planner" hidden>
+    <h3 class="phase"><span>4</span>Plan your four years</h3>
+
+    <input class="planner__link" id="planner-share-out" hidden readonly aria-label="A link containing your plan">
+
+    <div class="pbank" id="planner-bank"></div>
+    <div id="planner-grid"></div>
+    <div id="planner-sum"></div>
+
+    <div class="rec" hidden>
+      <button type="button" class="rec__go" id="rec-go">Recommend next courses</button>
+      <p class="rec__lede">Not sure what to take next? Get suggestions from your routes, soonest first.</p>
+      <div id="rec-out" hidden></div>
+    </div>
+
+
+    <div class="planner__bar planner__bar--quiet">
+      <button type="button" class="planner__btn" id="planner-share">Copy a link to this plan</button>
+      <button type="button" class="planner__btn planner__btn--quiet" id="planner-clear">Empty the grid</button>
+      <span class="planner__note" id="planner-share-note"></span>
+    </div>
+    <p class="phase__hint">Saved in this browser, no account needed. Check with your advisor and register in Workday.</p>
+
+    <div class="pickwrap" id="picker" hidden>
+      <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pick-title">
+        <header class="pick__head">
+          <h3 id="pick-title">Add to <span id="pick-where"></span></h3>
+          <button type="button" class="pick__close" id="pick-close" aria-label="Close">&times;</button>
+        </header>
+        <input class="find pick__find" id="pick-find" type="search" autocomplete="off"
+               placeholder="Type a course code, e.g. CS 231">
+        <ul class="pick__list" id="pick-list" aria-label="Courses you can add"></ul>
+      </div>
+    </div>
+  </section>
+
+
+
+</main>
+
+  <footer class="shell colophon">
+    <div>
+      <div class="colophon__brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+        <p class="colophon__mark">Colby<b>Major</b>Guide</p>
+      </div>
+      <p class="spec" style="margin-top:var(--space-xs)">Waterville, Maine</p>
+    </div>
+    <div>
+      <p>Charted from the Colby College course catalogue, department and program requirements, read on 27&nbsp;August&nbsp;2026. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping the requirements into four-year stages is this chart&rsquo;s reading of them, not the registrar&rsquo;s.</p>
+      <p>Requirements change between catalogue years, and several programs are mid-transition by class year. Confirm anything you are about to register for against <a href="https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/">the catalogue</a> and your advisor.</p>
+      <div class="disclaimer">
+        <p><b>This is an unofficial student project.</b> It is not affiliated with, endorsed by, or produced by Colby College, and it is not an authoritative source for degree requirements. <b>The Colby wordmark and Colby Blue are the College&rsquo;s trademarks</b>, used here to identify the subject of the guide, not to suggest the College made or approved it. The compass mark beside this notice is an original drawing for this page, not a College mark.</p>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="../components/flow.js"></script>
+<script type="module" src="../data.js"></script>
+<script type="module" src="../components/core.js"></script>
+<script type="module" src="../components/plan.js"></script>
+<script type="module" src="../components/planner.js"></script>
+<script type="module" src="../components/seats.js"></script>
+<script type="module" src="../components/report.js"></script>
+<script type="module" src="../components/transcript.js"></script>
+</body>
+</html>
