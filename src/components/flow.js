@@ -13,8 +13,8 @@
 (function () {
   'use strict';
 
-  var canvas = document.getElementById('flow');
-  if (!canvas) return;
+  /* the same field runs behind the hero and, darker, behind the map's stars */
+  function field(canvas, map) {
 
   var gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false,
                                         powerPreference: 'low-power' }) ||
@@ -26,7 +26,7 @@
     'void main(){ gl_Position = vec4(a, 0.0, 1.0); }'
   ].join('\n');
 
-  var FRAG = [
+  var FRAG = (map ? '#define MAP\n' : '') + [
     'precision highp float;',
     'uniform vec2 u_res;',
     'uniform float u_t;',
@@ -74,7 +74,11 @@
 
     /* fade the whole field toward the ground at the bottom so the band meets the
        white page below it without a hard seam */
+    '#ifdef MAP',
+    '  col *= 0.45;',                              /* as dark as the hero under its scrim, so the stars carry the light */
+    '#else',
     '  col *= smoothstep(-0.35, 0.30, uv.y);',
+    '#endif',
 
     /* a little grain kills the banding that smooth gradients show on wide screens */
     '  col += (hash(gl_FragCoord.xy) - 0.5) * 0.014;',
@@ -183,4 +187,10 @@
     clearTimeout(rt);
     rt = setTimeout(function () { resize(); if (!running) still(); }, 150);
   });
+  }
+
+  var hero = document.getElementById('flow');
+  if (hero) field(hero, false);
+  var sky = document.getElementById('map-flow');
+  if (sky) field(sky, true);
 })();

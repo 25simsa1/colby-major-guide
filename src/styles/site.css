@@ -872,121 +872,16 @@ p { margin: 0; text-wrap: pretty; }
 .planner .pick[data-wanted="yes"] { font-weight: 700; }
 .planner .pick__none { font-size: var(--text-sm); color: var(--ink-3); padding: 0.4rem; }
 
-/* ======================= the week =======================
- * Scoped under .timetable throughout. */
-.timetable .tt-tabs { display: flex; gap: 2px; margin: var(--space-lg) 0 var(--space-md); border-bottom: 1px solid var(--rule); }
-.timetable .tt-tab {
-  font: 600 var(--text-sm)/1 var(--font-sign); cursor: pointer; padding: 0.6rem 1rem;
-  background: transparent; border: 1px solid transparent; border-bottom: 0; color: var(--ink-3);
-  border-radius: 2px 2px 0 0; margin-bottom: -1px;
-}
-.timetable .tt-tab:hover { color: var(--ink); }
-.timetable .tt-tab[aria-selected="true"] { color: var(--colby); border-color: var(--rule); background: var(--ground); }
-
-.timetable .tt-layout { display: grid; grid-template-columns: minmax(0,1fr) 20rem; gap: var(--space-lg); align-items: start; }
-@media (max-width: 940px) { .timetable .tt-layout { grid-template-columns: minmax(0,1fr); } }
-.timetable .tt-main { min-width: 0; }
-
-.timetable .tt-searchbar { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs); }
-.timetable .tt-find { flex: 1; min-width: 0; }
-.timetable .tt-count { font-size: var(--text-xs); color: var(--ink-3); white-space: nowrap; }
-.timetable .tt-results { list-style: none; margin: 0; padding: 0; max-height: 30rem; overflow-y: auto; display: grid; gap: 2px; }
-.timetable .tt-row {
-  width: 100%; text-align: left; cursor: pointer; display: grid;
-  grid-template-columns: 6.5rem minmax(0,1fr) 9rem 4.6rem 3.4rem 1.2rem;
-  align-items: center; gap: var(--space-xs);
-  font: 500 var(--text-sm)/1.2 var(--font-sign); padding: 0.45rem 0.55rem; border-radius: 2px;
-  border: 1px solid var(--rule); background: var(--ground-2); color: var(--ink);
-  border-left: 3px solid oklch(52% 0.13 var(--hue));
-}
-.timetable .tt-row:hover { border-color: var(--colby); }
-.timetable .tt-row[data-on="yes"] { background: oklch(94% 0.05 var(--hue)); border-color: oklch(52% 0.13 var(--hue)); }
-.timetable .tt-row__code { font-family: var(--font-code); font-weight: 600; }
-.timetable .tt-row__title { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.timetable .tt-row__when { font: 400 var(--text-xs)/1.2 var(--font-code); color: var(--ink-3); white-space: nowrap; }
-.timetable .tt-row__st { font: 700 0.62rem/1 var(--font-sign); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; padding: 0.22rem 0.3rem; border-radius: 2px; }
-.timetable .tt-row__st[data-st="open"] { background: oklch(92% 0.07 150); color: oklch(35% 0.10 150); }
-.timetable .tt-row__st[data-st="closed"] { background: oklch(92% 0.07 25); color: oklch(40% 0.13 25); }
-.timetable .tt-row__st[data-st="reopened"] { background: oklch(93% 0.07 75); color: oklch(40% 0.11 75); }
-.timetable .tt-row__st[data-st="unknown"] { background: var(--ground-3); color: var(--ink-3); }
-.timetable .tt-row__seats { font: 500 var(--text-xs)/1 var(--font-code); color: var(--ink-2); text-align: right; }
-.timetable .tt-row__pm { font: 600 1rem/1 var(--font-code); color: var(--ink-3); text-align: center; }
-.timetable .tt-none { font-size: var(--text-sm); color: var(--ink-3); padding: 0.5rem 0; }
-@media (max-width: 720px) {
-  .timetable .tt-row { grid-template-columns: 6rem minmax(0,1fr) 4.4rem 1.2rem; }
-  .timetable .tt-row__when, .timetable .tt-row__seats { display: none; }
-}
-
-.timetable .tt-weekwrap { overflow-x: auto; }
-.timetable .tt-grid { display: grid; grid-template-columns: 3.4rem repeat(5, minmax(6.2rem, 1fr)); gap: 1px; min-width: 40rem; }
-.timetable .tt-hours { display: grid; grid-template-rows: repeat(var(--rows), 1fr); padding-top: 1.7rem; }
-.timetable .tt-hours span { font: 400 var(--text-xs)/1 var(--font-code); color: var(--ink-3); text-align: right; padding-right: 0.4rem; transform: translateY(-0.4em); }
-.timetable .tt-day h4 { font-size: var(--text-xs); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); text-align: center; height: 1.7rem; line-height: 1.7rem; font-weight: 600; }
-.timetable .tt-col { position: relative; height: calc(var(--rows) * 3.1rem); background: var(--ground-2); border: 1px solid var(--rule); border-radius: 2px;
-  background-image: repeating-linear-gradient(to bottom, transparent, transparent calc(3.1rem - 1px), var(--rule) calc(3.1rem - 1px), var(--rule) 3.1rem); }
-.timetable .tt-blk {
-  position: absolute; overflow: hidden; border-radius: 2px; padding: 0.22rem 0.3rem;
-  background: oklch(92% 0.06 var(--hue)); border: 1px solid oklch(52% 0.13 var(--hue));
-  border-left-width: 3px; color: oklch(30% 0.09 var(--hue)); display: flex; flex-direction: column; gap: 0.05rem;
-}
-.timetable .tt-blk[data-clash="yes"] { outline: 1px dashed var(--terr-hum); outline-offset: -3px; }
-.timetable .tt-blk b { font: 700 var(--text-xs)/1.1 var(--font-code); }
-.timetable .tt-blk span { font: 500 0.66rem/1.15 var(--font-sign); overflow: hidden; }
-.timetable .tt-blk em { font: 400 0.62rem/1.1 var(--font-code); font-style: normal; opacity: 0.85; margin-top: auto; }
-
-.timetable .tt-side { min-width: 0; display: grid; gap: var(--space-md); }
-.timetable .tt-credits { font-size: var(--text-sm); color: var(--ink-2); }
-.timetable .tt-credits b { color: var(--ink); font-weight: 700; }
-.timetable .tt-clashes { list-style: none; margin: var(--space-xs) 0; padding: 0; display: grid; gap: 2px; }
-.timetable .tt-clashes li { font-size: var(--text-xs); line-height: 1.5; color: var(--ink); border: 1px solid var(--terr-hum); background: var(--terr-hum-wash); border-radius: 2px; padding: 0.3rem 0.45rem; }
-.timetable .tt-basket { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: grid; gap: 2px; }
-.timetable .tt-pick { display: grid; grid-template-columns: minmax(0,1fr) auto auto; grid-template-areas: "code st drop" "title seats drop";
-  gap: 0.1rem 0.4rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 2px;
-  border: 1px solid var(--rule); background: var(--ground-2); border-left: 3px solid oklch(52% 0.13 var(--hue)); }
-.timetable .tt-pick[data-clash="yes"] { border-color: var(--terr-hum); }
-.timetable .tt-pick b { grid-area: code; font: 700 var(--text-xs)/1.1 var(--font-code); color: var(--ink); }
-.timetable .tt-pick > span { grid-area: title; font: 400 0.66rem/1.2 var(--font-sign); color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.timetable .tt-pick em { grid-area: st; font: 700 0.58rem/1 var(--font-sign); font-style: normal; text-transform: uppercase; padding: 0.18rem 0.28rem; border-radius: 2px; }
-.timetable .tt-pick em[data-st="open"] { background: oklch(92% 0.07 150); color: oklch(35% 0.10 150); }
-.timetable .tt-pick em[data-st="closed"] { background: oklch(92% 0.07 25); color: oklch(40% 0.13 25); }
-.timetable .tt-pick em[data-st="reopened"] { background: oklch(93% 0.07 75); color: oklch(40% 0.11 75); }
-.timetable .tt-pick em[data-st="unknown"] { background: var(--ground-3); color: var(--ink-3); }
-.timetable .tt-pick i { grid-area: seats; font: 500 0.62rem/1 var(--font-code); font-style: normal; color: var(--ink-2); text-align: right; }
-.timetable .tt-drop { grid-area: drop; font-size: 1.05rem; line-height: 1; cursor: pointer; background: transparent; border: 0; color: var(--ink-3); padding: 0 0.15rem; }
-.timetable .tt-drop:hover { color: var(--terr-hum); }
-
-.timetable .tt-out { border-top: 1px solid var(--rule); padding-top: var(--space-md); }
-.timetable .tt-out h4 { font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
-.timetable .tt-out__why { font-size: var(--text-xs); color: var(--ink-3); line-height: 1.6; margin: var(--space-2xs) 0 var(--space-xs); }
-.timetable .tt-dates { display: grid; gap: 0.3rem; margin-bottom: var(--space-xs); }
-.timetable .tt-dates label { font-size: var(--text-xs); color: var(--ink-3); display: flex; align-items: center; gap: 0.4rem; justify-content: space-between; }
-.timetable .tt-dates input { font: 400 var(--text-xs)/1 var(--font-code); padding: 0.32rem 0.4rem; border: 1px solid var(--rule-2); border-radius: 2px; background: var(--ground); color: var(--ink); }
-.timetable .tt-outbtns { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-.timetable .tt-btn { font: 600 var(--text-xs)/1 var(--font-sign); cursor: pointer; padding: 0.5rem 0.7rem; border-radius: 2px; border: 1px solid var(--colby); background: var(--colby); color: var(--ground); }
-.timetable .tt-btn:hover { opacity: 0.88; }
-.timetable .tt-btn--quiet { background: transparent; color: var(--ink-2); border-color: var(--rule-2); }
-.timetable .tt-btn--quiet:hover { color: var(--colby); border-color: var(--colby); opacity: 1; }
-.timetable .tt-out__note { font-size: var(--text-xs); color: var(--colby); line-height: 1.5; margin-top: var(--space-xs); }
-.timetable .tt-sample { color: var(--terr-hum); font-weight: 700; }
-.timetable .tt-snap { color: var(--terr-soc); font-weight: 700; }
-
 /* ======================= print =======================
  * A schedule that cannot leave the browser is not much of a schedule, and there is
- * no account here to keep one. So the page prints: the week, what is on it, and the
+ * no account here to keep one. So the page prints the
  * four-year plan. Everything that is navigation on screen is noise on paper. */
 @media print {
   .masthead, .flowcanvas, .controls, .taken, .chart, .index, .plan, .colophon,
-  .timetable .tt-tabs, .timetable .tt-searchbar, .timetable .tt-results,
-  .timetable .tt-out, .planner__bar, .planner__link, .pterm__add { display: none !important; }
+  .planner__bar, .planner__link, .pterm__add { display: none !important; }
   body { background: #fff; color: #000; }
   .shell { padding: 0; max-width: none; }
-  .timetable, .planner { break-inside: avoid; padding-block: 0 1rem; border: 0; }
-  .timetable [data-paneof="week"] { display: block !important; }
-  .timetable [data-paneof="week"][hidden] { display: block !important; }
-  .timetable .tt-layout { grid-template-columns: 1fr; }
-  .timetable .tt-grid { min-width: 0; }
-  .timetable .tt-col { background: #fff; }
-  .timetable .tt-blk { box-shadow: none; }
+  .planner { break-inside: avoid; padding-block: 0 1rem; border: 0; }
   .planner .pterms { grid-template-columns: 1fr 0.6fr 1fr; }
   .datum__lede, .datum__note { font-size: 9pt; }
   a[href]::after { content: ""; }
@@ -1321,7 +1216,10 @@ p { margin: 0; text-wrap: pretty; }
   user-select: none; -webkit-user-select: none;
 }
 .map.is-panning { cursor: grabbing; }
-#map-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#map-gl { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+/* the sky under the stars is the hero's own moving field (flow.js), darkened */
+#map-flow { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+
 
 /* the glass: same recipe as the design peek, tinted with the page's own ground */
 .map__ui {
@@ -1334,33 +1232,50 @@ p { margin: 0; text-wrap: pretty; }
   cursor: auto; user-select: text; -webkit-user-select: text; touch-action: auto;
 }
 
-.map__controls {
-  top: var(--space-md); left: var(--space-md); right: var(--space-md);
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
+.map__search {
+  top: var(--space-md); right: var(--space-md);
+  width: min(27rem, calc(100% - 2 * var(--space-md)));     /* the program card's width */
+  border-radius: 999px; padding: 0;
 }
-.map__controls .find { flex: 1 1 14rem; max-width: 22rem; }
-.map__controls .controls__set { flex-wrap: wrap; }
-.map__taken { text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; }
-.terr-btn__key--ring { border-radius: 50%; background: transparent !important; box-shadow: inset 0 0 0 2px currentColor; }
+.map__find {
+  width: 100%; border: 0; border-radius: 999px;
+  padding: 0.85rem 1.25rem 0.85rem 2.75rem;
+  font: 500 var(--text-md)/1.2 var(--font-sign); color: var(--ink);
+  background-color: transparent;
+  background-image: radial-gradient(circle at 50% 50%, transparent 5px, var(--ink-3) 5.5px, var(--ink-3) 7px, transparent 7.5px),
+                    linear-gradient(var(--ink-3), var(--ink-3));
+  background-size: 18px 18px, 2px 6px; background-repeat: no-repeat;
+  background-position: 1.1rem 50%, 2.05rem calc(50% + 7px);
+}
+.map__find::placeholder { color: var(--ink-3); }
+.map__find:focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+.find-list {
+  list-style: none; margin: 0; padding: 0.35rem;
+  border-top: 1px solid var(--rule); max-height: min(22rem, 50svh); overflow-y: auto;
+}
+.map__search:has(.find-list:not([hidden])) { border-radius: 18px; }
+.find-list[hidden] { display: none; }
+.find-list li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; align-items: center;
+  padding: 0.5rem 0.75rem; border-radius: 10px; cursor: pointer;
+  font-weight: 600; color: var(--ink);
+}
+.find-list li small { grid-column: 2; font-weight: 400; font-size: var(--text-xs); color: var(--ink-3); }
+.find-list li[aria-selected="true"], .find-list li:hover { background: var(--signal-wash); }
+.find-list__key { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); }
+.find-list li[data-div="sci"] .find-list__key { background: var(--terr-sci); }
+.find-list li[data-div="soc"] .find-list__key { background: var(--terr-soc); }
+.find-list li[data-div="hum"] .find-list__key { background: var(--terr-hum); }
+.find-list .find-list__none { display: block; font-weight: 400; color: var(--ink-3); cursor: default; }
 
-.map__key {
-  left: var(--space-md); bottom: var(--space-md);
-  display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); max-width: min(46rem, calc(100% - 7rem));
-  padding: var(--space-xs) var(--space-md);
-  font-family: var(--font-code); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--ink-3);
-  pointer-events: none;
+.map__hint {
+  position: absolute; z-index: 3; left: 50%; bottom: var(--space-md); transform: translateX(-50%);
+  margin: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-code); font-size: var(--text-xs); letter-spacing: 0.04em;
+  color: color-mix(in oklch, var(--flow-ink) 60%, transparent);
+  transition: opacity 600ms var(--ease-out);
 }
-.map__key div { display: flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
-.map__hint { flex-basis: 100%; margin: 0; color: var(--ink-3); opacity: 0.85; }
-#zoom-note { color: var(--signal); font-weight: 500; }
-#zoom-note[hidden] { display: none; }
-.key-line { width: 20px; height: 0; border-top: 1px solid var(--edge); flex: none; }
-.key-line--dash { border-top-style: dashed; }
-.key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
-.key-dot--lg { width: 15px; height: 15px; }
-.key-ring { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--ink-3); box-shadow: 0 0 0 2px var(--ground), 0 0 0 3px var(--ink-3); flex: none; }
-.key-hollow { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; }
+.map.is-panning .map__hint, .map:has(.readout:not([hidden])) .map__hint { opacity: 0; }
 
 .map__zoom {
   right: var(--space-md); bottom: var(--space-md);
@@ -1413,7 +1328,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* the program card: an overlay over the map, not a column beside it */
 .readout {
-  top: calc(var(--space-md) + 4.2rem); right: var(--space-md); bottom: var(--space-md);
+  top: calc(var(--space-md) + 4.4rem); right: var(--space-md); bottom: var(--space-md);
   width: min(27rem, calc(100% - 2 * var(--space-md)));
   display: flex; flex-direction: column;
   background: color-mix(in oklch, var(--ground) 92%, transparent);
@@ -1434,13 +1349,11 @@ p { margin: 0; text-wrap: pretty; }
   display: block; position: absolute; inset: 40% 0 auto; text-align: center;
   color: var(--flow-ink); padding: 0 var(--gutter);
 }
-.map.no-gl .map__labels, .map.no-gl .map__key, .map.no-gl .map__zoom { display: none; }
+.map.no-gl .map__labels, .map.no-gl .map__search, .map.no-gl .map__zoom, .map.no-gl .map__hint { display: none; }
 
 @media (max-width: 780px) {
-  .map__controls { left: var(--space-xs); right: var(--space-xs); top: var(--space-xs); }
-  .map__controls .controls__set { order: 2; }
-  .map__key { display: none; }
-  .map__taken { margin-left: 0; }
+  .map__search { top: var(--space-xs); right: var(--space-xs); width: calc(100% - 2 * var(--space-xs)); }
+  .map__hint { display: none; }
   /* a bottom sheet on phones */
   .readout { top: auto; left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); width: auto; max-height: 62%; }
 }

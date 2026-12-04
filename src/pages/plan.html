@@ -44,7 +44,7 @@
 </header>
   <section class="shell title">
     <h1 class="lift" style="--i:0">Your plan</h1>
-    <p class="title__lede lift" style="--i:1">Where you stand, the four years ahead, and the week you are about to register for. Everything stays in this browser.</p>
+    <p class="title__lede lift" style="--i:1">Where you stand and the four years ahead. Everything stays in this browser.</p>
   </section>
 </div>
 
@@ -174,52 +174,6 @@
   </section>
 
 
-  <section class="shell datum timetable" id="timetable" hidden>
-    <div class="datum__head">
-      <h2>Build the week</h2>
-      <p class="spec" id="tt-term"></p>
-    </div>
-    <p class="datum__lede">Pick sections and watch them land on the week. Clashes are drawn where they happen rather than hidden, because two courses at the same hour is a decision you have to make, not an error to suppress. Nothing here holds a seat: <b>a course is only yours once it is registered in Workday</b>.</p>
-
-    <div class="tt-tabs" role="tablist">
-      <button type="button" class="tt-tab" role="tab" data-pane="search" aria-selected="true">Course search</button>
-      <button type="button" class="tt-tab" role="tab" data-pane="week" aria-selected="false">The week</button>
-    </div>
-
-    <div class="tt-layout">
-      <div class="tt-main">
-        <div data-paneof="search">
-          <div class="tt-searchbar">
-            <input class="find tt-find" id="tt-find" type="search" autocomplete="off"
-                   placeholder="Search a code or a title">
-            <span class="tt-count" id="tt-count"></span>
-          </div>
-          <ul class="tt-results" id="tt-results"></ul>
-        </div>
-        <div data-paneof="week" hidden>
-          <div class="tt-weekwrap" id="tt-week"></div>
-        </div>
-      </div>
-
-      <aside class="tt-side">
-        <div id="tt-basket"></div>
-        <div class="tt-out">
-          <h4>Take it with you</h4>
-          <p class="tt-out__why">There is no account here, so the way to keep a schedule is to move it somewhere that will still have it tomorrow.</p>
-          <div class="tt-dates">
-            <label>Term starts <input type="date" id="tt-from"></label>
-            <label>and ends <input type="date" id="tt-to"></label>
-          </div>
-          <div class="tt-outbtns">
-            <button type="button" class="tt-btn" id="tt-ics">Calendar file</button>
-            <button type="button" class="tt-btn tt-btn--quiet" id="tt-print">Print or save a PDF</button>
-            <button type="button" class="tt-btn tt-btn--quiet" id="tt-clear">Clear</button>
-          </div>
-          <p class="tt-out__note" id="tt-export-note"></p>
-        </div>
-      </aside>
-    </div>
-  </section>
 
 </main>
 
@@ -246,7 +200,6 @@
 <script type="module" src="../components/plan.js"></script>
 <script type="module" src="../components/planner.js"></script>
 <script type="module" src="../components/seats.js"></script>
-<script type="module" src="../components/timetable.js"></script>
 <script type="module" src="../components/report.js"></script>
 <script type="module" src="../components/transcript.js"></script>
 </body>

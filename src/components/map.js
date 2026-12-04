@@ -345,7 +345,8 @@ import * as THREE from 'three';
    * y is height above the table. */
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);   /* clear, so the drifting sky in CSS shows through */
   } catch (e) {
     stage.classList.add('no-gl');     /* the index of programs carries everything */
     return;
@@ -371,7 +372,6 @@ import * as THREE from 'three';
   };
 
   var scene = new THREE.Scene();
-  scene.background = COL.sky;
   scene.fog = new THREE.Fog(COL.sky, 3200, 9000);   /* the far field fades into the dark */
   var camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
 
@@ -566,7 +566,7 @@ import * as THREE from 'three';
     dirty = true;
   }
   function clampCam() {
-    cam.dist = Math.min(dFit * 1.6, Math.max(dFit * 0.16, cam.dist));
+    cam.dist = Math.min(Math.max(dFit * 1.6, restD * 1.4), Math.max(dFit * 0.16, cam.dist));
     cam.x = Math.min(VW / 2, Math.max(-VW / 2, cam.x));
     cam.z = Math.min(VH / 2, Math.max(-VH / 2, cam.z));
   }
@@ -606,8 +606,46 @@ import * as THREE from 'three';
   }
   /* the resting view fills the window with the plate, edge to edge, rather than
      framing all of it: the map is for flying over, and the corners are a drag away */
-  function restDist() { return Math.max(dFit * 0.6, VW * 0.96 / (2 * TAN * camera.aspect)); }
-  function overview(ms) { flyTo({ x: 0, z: 0, dist: restDist(), pitch: REST_PITCH, yaw: 0 }, ms); }
+  /* The resting view shows every program at once, names included, below the search
+     bar. The tilt makes the plate a trapezoid, so this is measured, not formula'd:
+     step the camera back until every star and its name land inside the window,
+     then slide it so the whole cloud sits in the middle of what is left. */
+  var FIT = { top: 96, left: 20, right: 84, bottom: 40 };   /* clear of the search bar and zoom buttons */
+  function fits() {
+    var ok = true;
+    nodes.forEach(function (n) {
+      if (!ok || !onChart(n)) return;
+      project(n.cx, n.cy, 0, pa);
+      project(n.cx + 10, n.cy, 0, pb);
+      var s = Math.hypot(pb.x - pa.x, pb.y - pa.y) / 10;
+      /* the name as placeLabels will draw it: same font size, same side of the star */
+      var fs = Math.max(10, Math.min(22, FS * s * 0.84)), w = n.tw / FS * fs;
+      var lx = pa.x + (n.lx - n.cx) * s;
+      var x0 = n.anchor === 'start' ? lx : n.anchor === 'end' ? lx - w : lx - w / 2;
+      var y = pa.y + (n.ly - n.cy) * s;
+      if (pa.z > 1 || Math.min(x0, pa.x - n.r * s) < FIT.left || Math.max(x0 + w, pa.x + n.r * s) > W - FIT.right ||
+          Math.min(pa.y, y - fs) < FIT.top || Math.max(pa.y, y) > H - FIT.bottom) ok = false;
+    });
+    return ok;
+  }
+  function fitView() {
+    var save = Object.assign({}, cam), d, z = 0, pass, k;
+    for (pass = 0; pass < 2; pass++) {
+      cam.x = 0; cam.z = z; cam.pitch = REST_PITCH; cam.yaw = 0;
+      for (d = dFit * 0.3, k = 0; k < 90; k++, d *= 1.04) { cam.dist = d; place(); if (fits()) break; }
+      /* centre the cloud vertically in the space under the search bar */
+      var lo = Infinity, hi = -Infinity;
+      nodes.forEach(function (n) { project(n.cx, n.cy, 0, pa); lo = Math.min(lo, pa.y); hi = Math.max(hi, pa.y); });
+      var want = (FIT.top + H - FIT.bottom) / 2, perPx = 2 * d * TAN / H;
+      z += ((lo + hi) / 2 - want) * perPx * 1.3;
+    }
+    var out = { x: 0, z: cam.z, dist: d, pitch: REST_PITCH, yaw: 0 };
+    Object.assign(cam, save); place();
+    restD = d;
+    return out;
+  }
+  var restD = 2000;
+  function overview(ms) { flyTo(fitView(), ms); }
 
   /* bring a program to the middle of what the panel leaves visible */
   function flyToNode(id) {
@@ -631,7 +669,7 @@ import * as THREE from 'three';
   var ANCHOR = { start: '0%', middle: '-50%', end: '-100%' };
   var LABEL_ZOOM = 1.45;     /* below this, 39 minor names are just noise */
   function placeLabels() {
-    var k = dFit / cam.dist;
+    var k = restD / cam.dist;
     stage.classList.toggle('is-close', k >= LABEL_ZOOM);
     stage.classList.toggle('is-far', k < 0.62);
     if (zoomNote) zoomNote.hidden = k >= LABEL_ZOOM;
@@ -968,19 +1006,81 @@ import * as THREE from 'three';
     });
   });
 
+  /* ---------- find your major: type, pick, fly there ---------- */
+  var findList = document.getElementById('find-list');
+  var hits = [], active = -1;
+  function rank(p, q) {
+    var name = plainText(p.name).toLowerCase(), short = plainText(p.short).toLowerCase();
+    if (name.indexOf(q) === 0 || short.indexOf(q) === 0) return 0;
+    if ((' ' + name).indexOf(' ' + q) !== -1) return 1;
+    if (name.indexOf(q) !== -1 || short.indexOf(q) !== -1) return 2;
+    if (plainText(p.dept).toLowerCase().indexOf(q) !== -1) return 3;
+    return matches(p) ? 4 : -1;                  /* course codes and route text */
+  }
+  function KIND_ORDER(p) { return { major: 0, joint: 1, conc: 2, minor: 3 }[p.kind]; }
+  function openList(open) {
+    findList.hidden = !open;
+    find.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) { active = -1; find.removeAttribute('aria-activedescendant'); }
+  }
+  function renderList() {
+    var q = find.value.trim().toLowerCase();
+    if (!q) { hits = []; openList(false); return; }
+    hits = PROGRAMS.map(function (p) { return { p: p, r: rank(p, q) }; })
+      .filter(function (o) { return o.r >= 0; })
+      .sort(function (a, b) { return a.r - b.r || KIND_ORDER(a.p) - KIND_ORDER(b.p) || plainText(a.p.name).localeCompare(plainText(b.p.name)); })
+      .slice(0, 8).map(function (o) { return o.p; });
+    active = hits.length ? 0 : -1;
+    findList.innerHTML = hits.length ? hits.map(function (p, i) {
+      return '<li role="option" id="find-opt-' + i + '" data-id="' + p.id + '" data-div="' + p.div + '"' +
+        (i === active ? ' aria-selected="true"' : '') + '><span class="find-list__key"></span>' + p.name +
+        '<small>' + KIND_WORD[p.kind] + ' &middot; ' + DIV_WORD[p.div] + '</small></li>';
+    }).join('') : '<li class="find-list__none">No program matches that</li>';
+    if (active >= 0) find.setAttribute('aria-activedescendant', 'find-opt-' + active);
+    openList(true);
+  }
+  function setActive(i) {
+    if (!hits.length) return;
+    active = (i + hits.length) % hits.length;
+    Array.prototype.forEach.call(findList.children, function (li, j) {
+      if (j === active) li.setAttribute('aria-selected', 'true'); else li.removeAttribute('aria-selected');
+    });
+    find.setAttribute('aria-activedescendant', 'find-opt-' + active);
+  }
+  function choose(id) {
+    var p = byId[id];
+    find.value = '';
+    query = '';
+    openList(false);
+    if (!live[p.div] || (p.kind === 'minor' && !showMinors)) { live[p.div] = true; showMinors = true; }
+    select(id);
+  }
   var findTimer = null;
   find.addEventListener('input', function () {
+    renderList();
     clearTimeout(findTimer);
-    findTimer = setTimeout(function () {
+    findTimer = setTimeout(function () {         /* everything that does not match dims */
       query = find.value.trim().toLowerCase();
       paint();
     }, 110);
+  });
+  find.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); setActive(active - 1); }
+    else if (ev.key === 'Enter' && hits[active]) { ev.preventDefault(); choose(hits[active].id); }
+    else if (ev.key === 'Escape') { openList(false); }
+  });
+  find.addEventListener('focus', function () { if (find.value.trim()) renderList(); });
+  find.addEventListener('blur', function () { setTimeout(function () { openList(false); }, 150); });
+  findList.addEventListener('pointerdown', function (ev) {
+    var li = ev.target.closest('[data-id]');
+    if (li) { ev.preventDefault(); choose(li.dataset.id); }
   });
 
   document.getElementById('zoom-in').addEventListener('click', function () { tween = null; zoomCentre(1.5); });
   document.getElementById('zoom-out').addEventListener('click', function () { tween = null; zoomCentre(1 / 1.5); });
 
-  resetBtn.addEventListener('click', function () {
+  if (resetBtn) resetBtn.addEventListener('click', function () {
     selected = null; hovered = null; query = '';
     find.value = '';
     live = { sci: true, soc: true, hum: true };
@@ -1016,7 +1116,7 @@ import * as THREE from 'three';
     overview(2600);
     if (want) setTimeout(function () { select(want); }, reduceMotion.matches ? 0 : 2000);
   }
-  if (reduceMotion.matches) { cam.pitch = REST_PITCH; cam.yaw = 0; cam.dist = restDist(); cam.z = 0; place(); }
+  if (reduceMotion.matches) { Object.assign(cam, fitView()); place(); }
   else { cam.dist = dFit * 3.4; place(); }
   if (want) { panel.hidden = false; renderReadout(want); selected = want; paint(); }
   if ('IntersectionObserver' in window) {
