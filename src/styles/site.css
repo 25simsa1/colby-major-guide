@@ -1661,4 +1661,5 @@ p { margin: 0; text-wrap: pretty; }
   .map__zoom { bottom: var(--space-xs); right: var(--space-xs); }
 }
 /* labels on the gradient: plain bright white, no halo */
-#chart .dot__name { fill: var(--flow-ink); stroke: none; }
+#chart .dot__name { fill: var(--flow-ink); stroke: none; font-size: 22px; font-weight: 600; }
+#chart .dot[data-kind="minor"] .dot__name { font-size: 19px; font-weight: 500; }
