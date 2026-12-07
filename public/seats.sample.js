@@ -6,8 +6,7 @@
  * so on screen. Load it with #seats=sample; nothing loads it by default.
  *
  * Meeting times and credits are invented too, on the same terms as the counts.
- * The real file is seats.data.js, same shape, written by build-seats.mjs from a
- * seats.json that Colby publishes. See SEATS.md.
+ * The real file is seats.data.js, same shape, written by build-colby.mjs.
  */
 window.CMG_SEATS = {
  "term": "FA2026",

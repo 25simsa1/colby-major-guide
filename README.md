@@ -118,7 +118,7 @@ The Colby College course catalogue's department and program requirements, read 2
 - **Add or change a program** in the `PROGRAMS` array in `src/data.js`. Each entry needs `id`, `name`, `short`, `div`, `cluster`, `kind`, `dept`, `size`, `blurb`, `path`, `rules` and `links`; minors also take a `parent`.
 - **Links are evidence.** Only connect two programs when they share a required course, form a joint degree, or one is a named substitute for the other.
 - **Run `npm run verify` after any data edit.** The whole worth of the chart is that its numbers are real.
-- **Live seat counts**: see [`SEATS.md`](SEATS.md).
+- **Seat counts**: save Colby's course search to a text file and run `node build-colby.mjs colby-fall2026.txt YYYY-MM-DD` to regenerate `public/seats.data.js`.
 
 </details>
 

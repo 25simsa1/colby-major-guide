@@ -19,8 +19,7 @@
  *
  * So this file is the whole client half of the feature, written against a contract
  * Colby can satisfy without doing anything clever: a static seats.json, refreshed on
- * whatever cadence they are willing to give. See SEATS.md for the contract and for
- * the request that has to be granted before real numbers exist.
+ * whatever cadence they are willing to give.
  *
  * Until that file is present the feature stays dark. It does not guess, it does not
  * interpolate from last year, and it never renders a number Colby did not publish.
@@ -75,8 +74,8 @@
      otherwise default-src 'none' so that one file can be read is a poor trade. And
      the README promises the page runs from a file:// copy with no server, which no
      fetch of a sibling file can do. A same-origin script tag satisfies script-src
-     'self' and works in both places. SEATS.md carries the JSON contract itself;
-     seats.data.js is only that JSON with an assignment in front of it. */
+     'self' and works in both places. seats.data.js is only the JSON with an
+     assignment in front of it. */
   function load() {
     var s = document.createElement('script');
     s.src = sourceUrl();
