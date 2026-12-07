@@ -8,11 +8,18 @@
 (function () {
   'use strict';
 
-  var VW = 1600, VH = 1150;
+  var VH = 1150;
+  /* on a wide window the plate widens to the space fitView leaves it, so the chart fills
+     the screen; phones keep 1600. shortcut: set once at load, a later resize only rescales */
+  var VW = (function (el) {
+    var w = el.clientWidth, h = el.clientHeight;
+    if (w <= 780 || !h) return 1600;
+    return Math.round(Math.min(2400, Math.max(1600, VH * (w - 152) / Math.max(1, h - 148))));
+  })(document.getElementById('map'));
   var PAD_X = 74, PAD_Y = 78;
   var Y_SPREAD = 1.10;
-  var FS = 19;                 /* label size in plate units */
-  var CHAR_W = FS * 0.46;      /* Archivo at wdth 84 */
+  var FS = 22;                 /* label size in plate units */
+  var CHAR_W = FS * 0.48;      /* Archivo at wdth 84, weight 600 */
   var GOLDEN = 2.399963229728653;
 
   var API = window.CMG;
