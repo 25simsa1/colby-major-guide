@@ -16,7 +16,7 @@
  *
  * This is a SNAPSHOT, not a feed. It is true as of the day it was captured and
  * goes stale the moment anyone adds or drops. The page prints its date and says
- * so. SEATS.md still describes the standing feed worth asking the registrar for.
+ * so.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
