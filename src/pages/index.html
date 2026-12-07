@@ -73,9 +73,8 @@
     <h2 id="map-h" class="sr-only">Map of Colby programs</h2>
     <p id="map-note" class="sr-only">Each division is a tinted region and every program a dot in it, larger the more programs it shares requirements with. Lines run between two programs that share a required course, dashed where that crosses a division boundary; shorter coloured lines tether each minor to the major it lives inside. Tab moves between programs, Enter opens one, arrow keys pan, plus and minus zoom, Escape closes the card.</p>
 
-    <canvas id="map-gl" aria-hidden="true"></canvas>
-    <div class="map__labels" id="map-labels"></div>
-    <p class="map__nogl">This map needs WebGL, which this browser has switched off. <a href="programs.html">Every program is in the index</a>.</p>
+    <canvas class="flow-bg" aria-hidden="true"></canvas>
+    <svg id="chart" role="application" aria-label="Network chart of Colby College programs. Tab moves between programs, Enter opens one."></svg>
 
     <div class="map__ui map__search" role="search">
       <label class="sr-only" for="find">Find your major</label>
@@ -84,16 +83,15 @@
       <ul class="find-list" id="find-list" role="listbox" aria-label="Matching programs" hidden></ul>
     </div>
 
-    <p class="map__hint" aria-hidden="true">Drag to explore &middot; click a program to open it</p>
+    <p class="map__hint" aria-hidden="true">Drag to pan &middot; pinch or ctrl-scroll to zoom &middot; click a program for its route</p>
 
     <div class="map__ui map__key" aria-hidden="true">
-      <div><span class="key-star"></span>A program, larger when more connected</div>
-      <div><span class="key-div" data-div="sci"></span>Natural sciences</div>
-      <div><span class="key-line"></span>Shares a required course</div>
-      <div><span class="key-div" data-div="soc"></span>Social sciences</div>
+      <div><span class="key-line"></span>Shared requirement</div>
       <div><span class="key-line key-line--dash"></span>Crosses a division</div>
-      <div><span class="key-div" data-div="hum"></span>Humanities</div>
-      <div><span class="key-ring"></span>Minor or concentration</div>
+      <div><span class="key-dot"></span><span class="key-dot key-dot--lg"></span>Sized by connections</div>
+      <div><span class="key-ring"></span>Concentration inside a major</div>
+      <div><span class="key-hollow"></span>Minor, tethered to its major</div>
+      <div id="zoom-note">Zoom in for minor names</div>
     </div>
 
     <div class="map__ui map__zoom" role="group" aria-label="Zoom">

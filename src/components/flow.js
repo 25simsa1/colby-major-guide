@@ -10,8 +10,8 @@
  * Bails out to a static CSS gradient when WebGL is unavailable, renders a single
  * frame under prefers-reduced-motion, and stops the loop when scrolled out of view.
  */
-/* The field itself, shared: the hero draws it flat behind the title, and map.js
-   used to lay it under the chart; the chart now sits on plain paper instead. */
+/* The field itself. The hero draws it behind the title, and the map section draws
+   the same field behind the chart plate, so the two read as one surface. */
 export var FLOW_GLSL = [
   'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
   'float noise(vec2 p){',
@@ -182,6 +182,5 @@ export var FLOW_GLSL = [
   });
   }
 
-  var hero = document.getElementById('flow');
-  if (hero) field(hero);
+  Array.prototype.forEach.call(document.querySelectorAll('#flow, .flow-bg'), field);
 })();
