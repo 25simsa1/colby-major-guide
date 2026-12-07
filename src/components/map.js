@@ -1,12 +1,9 @@
 /* ColbyMajorGuide: the map. Layout, a three.js world, and interaction.
  * Layout is deterministic: no Math.random anywhere, so the chart is identical on
  * every load and the composition can be judged rather than re-rolled. The layout
- * is worked out on a flat 1600 x 1150 plate exactly as before; three.js then draws
- * that plate flat, seen from straight above, and handles pan and zoom. Names and
- * hit targets stay real HTML buttons pinned to the projected positions, so text is
- * crisp and Tab, Enter and screen readers keep working. */
-
-import * as THREE from 'three';
+ * is worked out on a flat 1600 x 1150 plate and drawn as one SVG, so every mark is
+ * a crisp vector at any zoom. Each program is a focusable SVG button, so Tab, Enter
+ * and screen readers keep working. */
 
 (function () {
   'use strict';
@@ -21,8 +18,7 @@ import * as THREE from 'three';
   var API = window.CMG;
   var byId = API.byId;
   var stage = document.getElementById('map');
-  var canvas = document.getElementById('map-gl');
-  var labelsEl = document.getElementById('map-labels');
+  var svg = document.getElementById('chart');
   var panel = document.getElementById('readout-panel');
   var readout = document.getElementById('readout');
   var find = document.getElementById('find');
@@ -340,174 +336,117 @@ import * as THREE from 'three';
   countUp(document.getElementById('n-cross'), links.filter(function (e) { return e.cross; }).length);
   countUp(document.getElementById('n-minors'), PROGRAMS.filter(function (p) { return p.kind === 'minor'; }).length);
 
-  /* ================= the world =================
-   * One plate unit is one world unit. x runs east, z runs south (the plate's y),
-   * y is height above the table. */
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.setClearColor(0x000000, 0);   /* clear, so the paper ground in CSS shows through */
-  } catch (e) {
-    stage.classList.add('no-gl');     /* the index of programs carries everything */
-    return;
-  }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-
-  /* the palette lives in CSS as oklch; let the browser resolve it to sRGB */
-  var probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  function css(name) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    probe.clearRect(0, 0, 1, 1);
-    probe.fillStyle = '#000';
-    probe.fillStyle = v;
-    probe.fillRect(0, 0, 1, 1);
-    var d = probe.getImageData(0, 0, 1, 1).data;
-    return new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace);
-  }
-  /* A plain chart on paper: each division keeps its own colour, lines are a quiet
-     grey, and Colby Blue is saved for the one program you picked. */
-  var COL = {
-    paper: css('--ground'), edge: css('--rule-2'), accent: css('--colby'),
-    sci: css('--terr-sci'), soc: css('--terr-soc'), hum: css('--terr-hum')
-  };
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
-
-  function flat(geo, y) { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; }
-  function P(x, y, h) { return new THREE.Vector3(x - VW / 2, h || 0, y - VH / 2); }
-
-  /* Everything lies flat on the plate, so depth cannot order it. Each layer gets an
-     explicit draw order instead: regions, lines, dots, then the selection ring. */
-  var ORDER = { wash: 0, edge: 1, edgeLit: 2, collar: 3, body: 4, inner: 5, ring: 6 };
-  function ink(color, opacity) {
-    return new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: opacity == null ? 1 : opacity,
-      side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+  /* ================= the plate: one SVG =================
+   * The chart is drawn as vector marks, so every line, dot and name stays sharp at
+   * any zoom. Everything hangs off one group; panning and zooming only rewrite that
+   * group's transform. */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+    return e;
   }
 
-  /* each division is a soft tinted region: the same smoothed hull the layout already
-     proved holds every one of its programs */
-  var TD = 0;
-  var terrObjs = {};
+  var root = el('g');
+  svg.appendChild(root);
+  var gPlate = el('g'), gTerr = el('g'), gLinks = el('g'), gDots = el('g');
+  root.appendChild(gPlate); root.appendChild(gTerr); root.appendChild(gLinks); root.appendChild(gDots);
+
+  /* graticule + plate border with tick marks */
+  var M = FRAME_M, G = 100;
+  gPlate.appendChild(el('rect', { 'class': 'plate', x: M, y: M, width: VW - M * 2, height: VH - M * 2 }));
+  for (var gx = M + G; gx < VW - M; gx += G) {
+    gPlate.appendChild(el('line', { 'class': 'graticule', x1: gx, y1: M, x2: gx, y2: VH - M }));
+  }
+  for (var gy = M + G; gy < VH - M; gy += G) {
+    gPlate.appendChild(el('line', { 'class': 'graticule', x1: M, y1: gy, x2: VW - M, y2: gy }));
+  }
+  gPlate.appendChild(el('rect', { 'class': 'frame', x: M, y: M, width: VW - M * 2, height: VH - M * 2 }));
+  for (var tx = M; tx <= VW - M; tx += 50) {
+    var long = (tx - M) % G === 0 ? 9 : 5;
+    gPlate.appendChild(el('line', { 'class': 'frame-tick', x1: tx, y1: M, x2: tx, y2: M + long }));
+    gPlate.appendChild(el('line', { 'class': 'frame-tick', x1: tx, y1: VH - M, x2: tx, y2: VH - M - long }));
+  }
+  for (var ty = M; ty <= VH - M; ty += 50) {
+    var longY = (ty - M) % G === 0 ? 9 : 5;
+    gPlate.appendChild(el('line', { 'class': 'frame-tick', x1: M, y1: ty, x2: M + longY, y2: ty }));
+    gPlate.appendChild(el('line', { 'class': 'frame-tick', x1: VW - M, y1: ty, x2: VW - M - longY, y2: ty }));
+  }
+
+  /* territories */
+  var terrEls = {};
   territories.forEach(function (t) {
-    var h = t.h, n = h.length, c = COL[t.div], i;
-    /* flat() turns the shape's y into the plate's -z, so y goes in negated */
-    function X(p) { return p.x - VW / 2; }
-    function Y(p) { return -(p.y - VH / 2); }
-    function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
-    var shape = new THREE.Shape(), start = mid(h[n - 1], h[0]);
-    shape.moveTo(X(start), Y(start));
-    for (i = 0; i < n; i++) {
-      var cur = h[i], m = mid(cur, h[(i + 1) % n]);
-      shape.quadraticCurveTo(X(cur), Y(cur), X(m), Y(m));
-    }
-    var wash = new THREE.Mesh(flat(new THREE.ShapeGeometry(shape, 20), 0), ink(c, 0.075));
-    wash.renderOrder = ORDER.wash;
-    var rim = new THREE.LineLoop(
-      new THREE.BufferGeometry().setFromPoints(shape.getPoints(20).map(function (p) { return new THREE.Vector3(p.x, 0, -p.y); })),
-      new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false }));
-    rim.renderOrder = ORDER.wash;
-    var grp = new THREE.Group();
-    grp.add(wash, rim);
-    scene.add(grp);
-    terrObjs[t.div] = grp;
+    var path = el('path', { 'class': 'territory', 'data-div': t.div, d: t.d });
+    gTerr.appendChild(path);
+    var name = el('text', { 'class': 'terr-name', 'data-div': t.div, x: t.lx, y: t.ly,
+                            'font-size': t.size.toFixed(1) });
+    name.textContent = t.label;
+    gTerr.appendChild(name);
+    terrEls[t.div] = [path, name];
   });
 
-  /* programs: flat dots, larger the more programs they share requirements with.
-     Majors are solid; minors, concentrations and joint majors are open rings. */
-  nodes.forEach(function (n) {
-    var c = COL[n.div], grp = new THREE.Group(), mats = [];
-    function track(m) { mats.push({ m: m, base: m.opacity }); return m; }
-    function disc(r, mat, order) {
-      var mesh = new THREE.Mesh(flat(new THREE.CircleGeometry(r, 48), 0), mat);
-      mesh.renderOrder = order;
-      grp.add(mesh);
-      return mesh;
-    }
-    var open = n.kind === 'minor' || n.kind === 'conc' || n.kind === 'joint';
-    n.top = 0;
-    disc(n.r + 2.4, track(ink(COL.paper)), ORDER.collar);     /* a paper collar, so lines stop short of the dot */
-    var body = disc(n.r, track(ink(c)), ORDER.body);
-    if (open) disc(n.r - Math.max(2.4, n.r * 0.3), track(ink(COL.paper)), ORDER.inner);
-    n.paint = { body: body.material, col: c };
-    n.halo = new THREE.Mesh(flat(new THREE.RingGeometry(n.r + 5, n.r + 7.2, 64), 0), ink(COL.accent, 0.95));
-    n.halo.renderOrder = ORDER.ring;
-    n.halo.visible = false;
-    grp.add(n.halo);
-    grp.position.set(n.cx - VW / 2, 0, n.cy - VH / 2);
-    n.color = c;
-    n.mats = mats;
-    n.obj = grp;
-    scene.add(grp);
-  });
-
-  /* links: thin lines with a slight bow, so two links between neighbours do not
-     lie on top of each other */
+  /* links: a slight bow, so two links between neighbours do not lie on each other */
   links.forEach(function (e) {
     var n = nodeById[e.a], m = nodeById[e.b];
-    var a = P(n.cx, n.cy, 0), b = P(m.cx, m.cy, 0);
-    var mid = a.clone().add(b).multiplyScalar(0.5);
-    mid.x += (m.cy - n.cy) * 0.09;
-    var pts = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(28);
-    var geo = new THREE.BufferGeometry().setFromPoints(pts);
-    var color = e.tether ? COL[byId[e.a].div] : COL.edge;
-    var base = e.tether ? 0.7 : e.cross ? 0.3 : 0.4;
-    var opts = { color: color, transparent: true, opacity: base, depthTest: false, depthWrite: false };
-    var matl = e.cross
-      ? new THREE.LineDashedMaterial(Object.assign({ dashSize: 6, gapSize: 5 }, opts))
-      : new THREE.LineBasicMaterial(opts);
-    e.obj = e.cross ? new THREE.Line(geo, matl).computeLineDistances() : new THREE.Line(geo, matl);
-    e.obj.renderOrder = ORDER.edge;
-    e.color = color;
-    e.base = base;
-    scene.add(e.obj);
+    var mx = (n.cx + m.cx) / 2, my = (n.cy + m.cy) / 2;
+    var bow = (m.cy - n.cy) * 0.09;
+    e.el = el('path', {
+      'class': 'link' + (e.cross ? ' link--cross' : '') + (e.tether ? ' link--tether' : ''),
+      'data-div': e.tether ? byId[e.a].div : undefined,
+      d: 'M' + n.cx.toFixed(1) + ' ' + n.cy.toFixed(1) +
+         ' Q' + (mx + bow).toFixed(1) + ' ' + my.toFixed(1) +
+         ' ' + m.cx.toFixed(1) + ' ' + m.cy.toFixed(1)
+    });
+    gLinks.appendChild(e.el);
   });
 
-  /* ---------- labels and hit targets: real buttons over the canvas ---------- */
+  /* dots: each one is a focusable button with its name beside it */
   nodes.forEach(function (n) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dot';
-    b.dataset.id = n.id; b.dataset.div = n.div; b.dataset.kind = n.kind;
-    b.setAttribute('aria-label', plainText(n.prog.name) + ', ' + KIND_WORD[n.kind] + ', ' + DIV_WORD[n.div] +
-                   '. ' + n.deg + ' connected programs.');
-    var s = document.createElement('span');
-    s.className = 'dot__name';
-    s.textContent = n.text;
-    s.dataset.anchor = n.anchor;
-    b.appendChild(s);
-    labelsEl.appendChild(b);
-    n.btn = b; n.label = s;
+    var g = el('g', {
+      'class': 'dot', 'data-div': n.div, 'data-id': n.id, 'data-kind': n.kind,
+      tabindex: '0', role: 'button',
+      'aria-label': plainText(n.prog.name) + ', ' + KIND_WORD[n.kind] + ', ' + DIV_WORD[n.div] +
+                    '. ' + n.deg + ' connected programs.'
+    });
+    var cx = n.cx.toFixed(1), cy = n.cy.toFixed(1);
+    /* an invisible pad, so small dots are still easy to hit */
+    g.appendChild(el('circle', { 'class': 'dot__pad', cx: cx, cy: cy, r: Math.max(n.r + 6, 16).toFixed(1) }));
+    g.appendChild(el('circle', { 'class': 'dot__halo', cx: cx, cy: cy, r: (n.r + 7).toFixed(1) }));
+    n.arc = el('circle', {
+      'class': 'dot__prog', cx: cx, cy: cy, r: (n.r + 4).toFixed(1),
+      'stroke-dasharray': '0 9999',
+      transform: 'rotate(-90 ' + cx + ' ' + cy + ')'
+    });
+    g.appendChild(n.arc);
+    if (n.kind === 'conc' || n.kind === 'joint') {
+      g.appendChild(el('circle', { 'class': 'dot__disc', cx: cx, cy: cy, r: (n.r + 3.6).toFixed(1), 'fill-opacity': '0', 'stroke-opacity': '0.75' }));
+    }
+    g.appendChild(el('circle', { 'class': 'dot__disc', cx: cx, cy: cy, r: n.r.toFixed(1) }));
+    if (n.kind !== 'minor') {
+      g.appendChild(el('circle', { 'class': 'dot__core', cx: cx, cy: cy, r: (n.r * 0.3).toFixed(1) }));
+    }
+    var label = el('text', { 'class': 'dot__name', x: n.lx.toFixed(1), y: n.ly.toFixed(1), 'text-anchor': n.anchor });
+    label.textContent = n.text;
+    g.appendChild(label);
+    n.el = g;
   });
   /* hubs first in tab order: the same order they claimed their label slots */
-  byDegree.forEach(function (n) { labelsEl.appendChild(n.btn); });
-  var terrLabels = territories.map(function (t) {
-    var s = document.createElement('span');
-    s.className = 'terr-name';
-    s.dataset.div = t.div;
-    s.textContent = t.label;
-    s.setAttribute('aria-hidden', 'true');
-    labelsEl.insertBefore(s, labelsEl.firstChild);
-    return { t: t, el: s };
-  });
+  byDegree.forEach(function (n) { gDots.appendChild(n.el); });
 
-  /* ================= camera =================
-   * A target on the plate, a distance, a pitch away from straight down and a yaw.
-   * The view is straight down, so the chart reads as a flat diagram. The pitch is a
-   * hair off zero only because a camera looking exactly along its own up axis has
-   * no defined roll. */
-  var FOV = 32, TAN = Math.tan(FOV * Math.PI / 360);
-  var REST_PITCH = 0.002;
-  var cam = { x: 0, z: 0, dist: 4000, pitch: REST_PITCH, yaw: 0 };
-  var W = 1, H = 1, dFit = 2000;
+  /* ================= view =================
+   * A point of the plate held at the middle of the window, and a distance. The
+   * distance is kept from the earlier camera so zoom limits and flights read the
+   * same: the window shows 2 * dist * TAN plate units from top to bottom. */
+  var TAN = Math.tan(32 * Math.PI / 360);
+  var cam = { x: 0, z: 0, dist: 4000 };
+  var view = { k: 1, tx: 0, ty: 0 };
+  var W = 1, H = 1, dFit = 2000, restD = 2000;
   var dirty = true, entered = false, tween = null;
 
   function place() {
-    var s = Math.sin(cam.pitch);
-    camera.position.set(cam.x + cam.dist * s * Math.sin(cam.yaw), cam.dist * Math.cos(cam.pitch),
-                        cam.z + cam.dist * s * Math.cos(cam.yaw));
-    camera.lookAt(cam.x, 0, cam.z);
-    camera.updateMatrixWorld();
+    view.k = H / (2 * cam.dist * TAN);
+    view.tx = W / 2 - (cam.x + VW / 2) * view.k;
+    view.ty = H / 2 - (cam.z + VH / 2) * view.k;
     dirty = true;
   }
   function clampCam() {
@@ -518,29 +457,21 @@ import * as THREE from 'three';
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     if (!W || !H) return;
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
-    /* fit the plate under the glass bars at the top and bottom of the window */
-    var usable = Math.max(0.4, (H - 170) / H);
-    dFit = Math.max(VH * 1.04 / (2 * TAN * usable), VW * 1.04 / (2 * TAN * camera.aspect));
+    dFit = Math.max(VH * 1.04 / (2 * TAN), VW * 1.04 / (2 * TAN * (W / H)));
     if (entered && !tween) clampCam();
     place();
   }
 
-  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  var groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  /* the spot of the plate under a point of the window, in the camera's units */
   function groundAt(clientX, clientY) {
-    var r = canvas.getBoundingClientRect(), hit = new THREE.Vector3();
-    ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ndc, camera);
-    return ray.ray.intersectPlane(groundPlane, hit) ? hit : null;
+    var r = svg.getBoundingClientRect();
+    return { x: (clientX - r.left - view.tx) / view.k - VW / 2, z: (clientY - r.top - view.ty) / view.k - VH / 2 };
   }
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function flyTo(goal, ms) {
     if (reduceMotion.matches || !ms) { Object.assign(cam, goal); clampCam(); place(); tween = null; return; }
-    var from = { x: cam.x, z: cam.z, dist: cam.dist, pitch: cam.pitch, yaw: cam.yaw };
+    var from = { x: cam.x, z: cam.z, dist: cam.dist };
     tween = { from: from, goal: Object.assign({}, from, goal), t0: performance.now(), ms: ms };
   }
   function stepTween(now) {
@@ -549,47 +480,17 @@ import * as THREE from 'three';
     place();
     if (t >= 1) tween = null;
   }
-  /* the resting view fills the window with the plate, edge to edge, rather than
-     framing all of it: the map is for flying over, and the corners are a drag away */
-  /* The resting view shows every program at once, names included, below the search
-     bar. Names hang off their dots by different amounts, so this is measured:
-     step the camera back until every star and its name land inside the window,
-     then slide it so the whole cloud sits in the middle of what is left. */
-  var FIT = { top: 96, left: 20, right: 84, bottom: 150 };  /* clear of the search bar, key and zoom buttons */
-  function fits() {
-    var ok = true;
-    nodes.forEach(function (n) {
-      if (!ok || !onChart(n)) return;
-      project(n.cx, n.cy, 0, pa);
-      project(n.cx + 10, n.cy, 0, pb);
-      var s = Math.hypot(pb.x - pa.x, pb.y - pa.y) / 10;
-      /* the name as placeLabels will draw it: same font size, same side of the star */
-      var fs = Math.max(10, Math.min(22, FS * s * 0.84)), w = n.tw / FS * fs;
-      var lx = pa.x + (n.lx - n.cx) * s;
-      var x0 = n.anchor === 'start' ? lx : n.anchor === 'end' ? lx - w : lx - w / 2;
-      var y = pa.y + (n.ly - n.cy) * s;
-      if (pa.z > 1 || Math.min(x0, pa.x - n.r * s) < FIT.left || Math.max(x0 + w, pa.x + n.r * s) > W - FIT.right ||
-          Math.min(pa.y, y - fs) < FIT.top || Math.max(pa.y, y) > H - FIT.bottom) ok = false;
-    });
-    return ok;
-  }
+
+  /* The resting view shows the whole framed plate, in the space the search bar, the
+     key and the zoom buttons leave free. */
   function fitView() {
-    var save = Object.assign({}, cam), d, z = 0, pass, k;
-    for (pass = 0; pass < 2; pass++) {
-      cam.x = 0; cam.z = z; cam.pitch = REST_PITCH; cam.yaw = 0;
-      for (d = dFit * 0.3, k = 0; k < 90; k++, d *= 1.04) { cam.dist = d; place(); if (fits()) break; }
-      /* centre the cloud vertically in the space under the search bar */
-      var lo = Infinity, hi = -Infinity;
-      nodes.forEach(function (n) { project(n.cx, n.cy, 0, pa); lo = Math.min(lo, pa.y); hi = Math.max(hi, pa.y); });
-      var want = (FIT.top + H - FIT.bottom) / 2, perPx = 2 * d * TAN / H;
-      z += ((lo + hi) / 2 - want) * perPx * 1.3;
-    }
-    var out = { x: 0, z: cam.z, dist: d, pitch: REST_PITCH, yaw: 0 };
-    Object.assign(cam, save); place();
-    restD = d;
-    return out;
+    var wide = W > 780;
+    var top = wide ? 80 : 64, bottom = wide ? 68 : 12, side = wide ? 76 : 8;
+    var aw = Math.max(120, W - side * 2), ah = Math.max(120, H - top - bottom);
+    var k = Math.min(aw / VW, ah / VH);
+    restD = H / (2 * TAN * k);
+    return { x: 0, z: (H / 2 - (top + ah / 2)) / k, dist: restD };
   }
-  var restD = 2000;
   function overview(ms) { flyTo(fitView(), ms); }
 
   /* bring a program to the middle of what the panel leaves visible */
@@ -600,57 +501,21 @@ import * as THREE from 'three';
     var open = panel && !panel.hidden ? panel.getBoundingClientRect().width : 0;
     var shift = W > 780 ? open / 2 * perPx : 0;
     var down = W > 780 ? 0 : H * 0.22 * perPx;        /* bottom sheet on phones */
-    flyTo({ x: n.cx - VW / 2 + shift, z: n.cy - VH / 2 + down, dist: dist, pitch: REST_PITCH, yaw: 0 }, 1100);
+    flyTo({ x: n.cx - VW / 2 + shift, z: n.cy - VH / 2 + down, dist: dist }, 900);
   }
 
-  /* ---------- projection of labels ---------- */
-  var v3 = new THREE.Vector3();
-  function project(x, y, h, out) {
-    v3.set(x - VW / 2, h, y - VH / 2).project(camera);
-    out.x = (v3.x + 1) / 2 * W; out.y = (1 - v3.y) / 2 * H; out.z = v3.z;
-    return out;
-  }
-  var pa = {}, pb = {};
-  var ANCHOR = { start: '0%', middle: '-50%', end: '-100%' };
   var LABEL_ZOOM = 1.45;     /* below this, 39 minor names are just noise */
-  function placeLabels() {
-    var k = restD / cam.dist;
-    stage.classList.toggle('is-close', k >= LABEL_ZOOM);
-    stage.classList.toggle('is-far', k < 0.62);
-    if (zoomNote) zoomNote.hidden = k >= LABEL_ZOOM;
-    nodes.forEach(function (n) {
-      if (n.btn.hidden) return;
-      project(n.cx, n.cy, n.top, pa);
-      project(n.cx + 10, n.cy, n.top, pb);
-      var s = Math.hypot(pb.x - pa.x, pb.y - pa.y) / 10;
-      var size = Math.max(24, 2 * (n.r + 5) * s);
-      var b = n.btn.style;
-      b.transform = 'translate(' + (pa.x - size / 2).toFixed(1) + 'px,' + (pa.y - size / 2).toFixed(1) + 'px)';
-      b.width = b.height = size.toFixed(1) + 'px';
-      b.visibility = pa.z > 1 ? 'hidden' : '';
-      var fs = Math.max(10, Math.min(22, FS * s * 0.84));
-      n.label.style.fontSize = fs.toFixed(1) + 'px';
-      /* (lx, ly) is the text baseline at its anchor, as the layout placed it */
-      n.label.style.transform = 'translate(' + ((n.lx - n.cx) * s).toFixed(1) + 'px,' +
-                                 ((n.ly - n.cy) * s).toFixed(1) + 'px) translate(' + ANCHOR[n.anchor] + ',-80%)';
-    });
-    terrLabels.forEach(function (o) {
-      project(o.t.lx, o.t.ly, TD, pa);
-      project(o.t.lx + 10, o.t.ly, TD, pb);
-      var s = Math.hypot(pb.x - pa.x, pb.y - pa.y) / 10;
-      o.el.style.transform = 'translate(' + pa.x.toFixed(1) + 'px,' + pa.y.toFixed(1) + 'px)';
-      o.el.style.fontSize = Math.max(11, o.t.size * s).toFixed(1) + 'px';
-    });
-  }
-
   /* nothing on the chart moves by itself, so a frame is only drawn when something changed */
   function frame(now) {
     requestAnimationFrame(frame);
     if (tween) stepTween(now);
     if (!dirty) return;
     dirty = false;
-    renderer.render(scene, camera);
-    placeLabels();
+    root.setAttribute('transform', 'translate(' + view.tx.toFixed(2) + ' ' + view.ty.toFixed(2) + ') scale(' + view.k.toFixed(5) + ')');
+    var z = restD / cam.dist;
+    stage.classList.toggle('is-close', z >= LABEL_ZOOM);
+    stage.classList.toggle('is-far', z < 0.62);
+    if (zoomNote) zoomNote.hidden = z >= LABEL_ZOOM;
   }
 
   /* ================= state ================= */
@@ -671,48 +536,35 @@ import * as THREE from 'three';
   function paint() {
     var focus = selected || hovered;
     nodes.forEach(function (n) {
-      var on = onChart(n);
-      var isLive = focus === n.id;
-      var near = !!(focus && !isLive && neighbours[focus][n.id]);
-      var mute = (focus ? (!isLive && !near) : false) || (!!query && !visible(n));
-      n.obj.visible = on;
-      n.btn.hidden = !on;
-      n.btn.classList.toggle('is-live', isLive);
-      n.btn.classList.toggle('is-near', near);
-      n.btn.classList.toggle('is-mute', mute);
-      n.halo.visible = isLive;
-      /* the chosen program turns Colby Blue */
-      n.paint.body.color.copy(isLive ? COL.accent : n.paint.col);
-      n.mats.forEach(function (o) { o.m.opacity = o.base * (mute ? 0.2 : 1); });
+      var e = n.el;
+      e.style.display = onChart(n) ? '' : 'none';
+      e.classList.toggle('is-live', focus === n.id);
+      e.classList.toggle('is-near', !!(focus && focus !== n.id && neighbours[focus][n.id]));
+      e.classList.toggle('is-mute',
+        (focus ? (focus !== n.id && !neighbours[focus][n.id]) : false) || (!!query && !visible(n)));
     });
     links.forEach(function (e) {
       var na = nodeById[e.a], nb = nodeById[e.b];
-      e.obj.visible = onChart(na) && onChart(nb);
+      e.el.style.display = (onChart(na) && onChart(nb)) ? '' : 'none';
       var lit = !!focus && (e.a === focus || e.b === focus);
-      var mute = (!!focus && !lit) || (!!query && !(visible(na) && visible(nb)));
-      e.obj.material.color.copy(lit ? COL.accent : e.color);
-      e.obj.material.opacity = lit ? 1 : mute ? 0.07 : e.base;
-      e.obj.renderOrder = lit ? ORDER.edgeLit : ORDER.edge;
+      e.el.classList.toggle('is-live', lit);
+      e.el.classList.toggle('is-mute', (!!focus && !lit) || (!!query && !(visible(na) && visible(nb))));
     });
-    BANDS.forEach(function (b) { terrObjs[b.div].visible = live[b.div]; });
-    terrLabels.forEach(function (o) { o.el.hidden = !live[o.t.div]; });
-    dirty = true;
+    BANDS.forEach(function (b) {
+      terrEls[b.div].forEach(function (e) { e.style.display = live[b.div] ? '' : 'none'; });
+    });
   }
 
-  /* progress: a ring around each pillar top, as far round as the route is done */
+  /* progress: an arc around each dot, as far round as the route is done */
   function paintProgress() {
     nodes.forEach(function (n) {
       var pr = API.progressOf(n.id);
-      if (n.prog3) { n.obj.remove(n.prog3); n.prog3.geometry.dispose(); n.prog3 = null; }
-      if (!pr.total || !pr.done) return;
+      if (!pr.total || !pr.done) { n.arc.setAttribute('stroke-dasharray', '0 9999'); return; }
+      var C = 2 * Math.PI * (n.r + 4);
       var frac = Math.min(1, pr.done / pr.total);
-      var geo = flat(new THREE.RingGeometry(n.r + 3, n.r + 5.6, 64, 1,
-        Math.PI / 2 - frac * Math.PI * 2, frac * Math.PI * 2), n.top + 0.25);
-      n.prog3 = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: COL.accent, side: THREE.DoubleSide, transparent: true, depthWrite: false }));
-      n.obj.add(n.prog3);
+      n.arc.setAttribute('stroke-dasharray', (C * frac).toFixed(1) + ' ' + C.toFixed(1));
     });
     if (takenN) { takenN.textContent = API.takenCount(); takenN.dataset.any = API.takenCount() ? 'yes' : 'no'; }
-    dirty = true;
   }
 
   /* ---------- readout: an overlay card over the map ---------- */
@@ -788,7 +640,7 @@ import * as THREE from 'three';
     readout.innerHTML = '';
     paint();
     writeUrl(null);
-    if (was && nodeById[was].btn && panel.contains(document.activeElement)) nodeById[was].btn.focus({ preventScroll: true });
+    if (was && nodeById[was].el && panel.contains(document.activeElement)) nodeById[was].el.focus({ preventScroll: true });
   }
 
   /* ---------- pointer: drag pans, pinch and ctrl-scroll zoom, a tap selects ---------- */
@@ -804,7 +656,7 @@ import * as THREE from 'three';
     clampCam(); place();
   }
   function zoomCentre(factor) {
-    var r = canvas.getBoundingClientRect();
+    var r = svg.getBoundingClientRect();
     zoomAt(r.left + r.width / 2, r.top + r.height / 2, factor);
   }
 
@@ -887,12 +739,12 @@ import * as THREE from 'three';
   }, { passive: false });
 
   /* ---------- keyboard ---------- */
-  labelsEl.addEventListener('focusin', function (ev) {
+  svg.addEventListener('focusin', function (ev) {
     var g = ev.target.closest('.dot');
     if (!g || selected || hovered === g.dataset.id) return;
     hovered = g.dataset.id; paint();
   });
-  labelsEl.addEventListener('keydown', function (ev) {
+  svg.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
     var g = ev.target.closest('.dot');
     if (!g) return;
