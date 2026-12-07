@@ -11,7 +11,7 @@
  * frame under prefers-reduced-motion, and stops the loop when scrolled out of view.
  */
 /* The field itself, shared: the hero draws it flat behind the title, and map.js
-   lays it on the ground under the galaxies so it tilts and pans with the map. */
+   used to lay it under the chart; the chart now sits on plain paper instead. */
 export var FLOW_GLSL = [
   'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
   'float noise(vec2 p){',

@@ -1,13 +1,12 @@
 /* ColbyMajorGuide: the map. Layout, a three.js world, and interaction.
  * Layout is deterministic: no Math.random anywhere, so the chart is identical on
  * every load and the composition can be judged rather than re-rolled. The layout
- * is worked out on a flat 1600 x 1150 plate exactly as before; three.js then lays
- * that plate on a table and hangs a camera over it. Names and hit targets stay
- * real HTML buttons pinned to the projected positions, so text is crisp and Tab,
- * Enter and screen readers keep working. */
+ * is worked out on a flat 1600 x 1150 plate exactly as before; three.js then draws
+ * that plate flat, seen from straight above, and handles pan and zoom. Names and
+ * hit targets stay real HTML buttons pinned to the projected positions, so text is
+ * crisp and Tab, Enter and screen readers keep working. */
 
 import * as THREE from 'three';
-import { FLOW_GLSL } from './flow.js';
 
 (function () {
   'use strict';
@@ -347,7 +346,7 @@ import { FLOW_GLSL } from './flow.js';
   var renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.setClearColor(0x000000, 0);   /* clear, so the drifting sky in CSS shows through */
+    renderer.setClearColor(0x000000, 0);   /* clear, so the paper ground in CSS shows through */
   } catch (e) {
     stage.classList.add('no-gl');     /* the index of programs carries everything */
     return;
@@ -365,154 +364,74 @@ import { FLOW_GLSL } from './flow.js';
     var d = probe.getImageData(0, 0, 1, 1).data;
     return new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace);
   }
-  var WHITE = new THREE.Color(1, 1, 1);
-  /* the ground is flow.js's Colby Blue ink, so the galaxies borrow its crest blue:
-     each division keeps its own hue, pulled a third of the way into the same family */
-  function srgb(r, g, b) { return new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace); }
-  var CREST = srgb(0.235, 0.529, 0.937), DEEP = srgb(0.020, 0.043, 0.098);
-  function bright(c) { return c.clone().lerp(CREST, 0.34).lerp(WHITE, 0.16).multiplyScalar(1.3); }
+  /* A plain chart on paper: each division keeps its own colour, lines are a quiet
+     grey, and Colby Blue is saved for the one program you picked. */
   var COL = {
-    sky: DEEP, edge: css('--edge').lerp(CREST, 0.45), accent: css('--flow-accent'),
-    sci: bright(css('--terr-sci')), soc: bright(css('--terr-soc')), hum: bright(css('--terr-hum'))
+    paper: css('--ground'), edge: css('--rule-2'), accent: css('--colby'),
+    sci: css('--terr-sci'), soc: css('--terr-soc'), hum: css('--terr-hum')
   };
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(COL.sky, 3200, 9000);   /* the far field fades into the dark */
   var camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
 
   function flat(geo, y) { geo.rotateX(-Math.PI / 2); geo.translate(0, y, 0); return geo; }
   function P(x, y, h) { return new THREE.Vector3(x - VW / 2, h || 0, y - VH / 2); }
 
-  /* Still no Math.random: a seeded generator, so the sky is the same on every load. */
-  var seed = 0x5eed;
-  function rnd() {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  }
-  function gauss() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
-
-  /* one soft round glow, reused by every star, dust grain and galaxy core */
-  var glowTex = (function () {
-    var c = document.createElement('canvas'); c.width = c.height = 128;
-    var g = c.getContext('2d'), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.18, 'rgba(255,255,255,0.75)');
-    grad.addColorStop(0.45, 'rgba(255,255,255,0.18)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
-    var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  })();
-  function glow(color, opacity) {
-    return new THREE.SpriteMaterial({ map: glowTex, color: color, transparent: true, opacity: opacity,
-      blending: THREE.AdditiveBlending, depthWrite: false });
-  }
-  function dust(positions, colors, size, opacity) {
-    var g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    return new THREE.Points(g, new THREE.PointsMaterial({ size: size, map: glowTex, vertexColors: true,
-      transparent: true, opacity: opacity, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+  /* Everything lies flat on the plate, so depth cannot order it. Each layer gets an
+     explicit draw order instead: regions, lines, dots, then the selection ring. */
+  var ORDER = { wash: 0, edge: 1, edgeLit: 2, collar: 3, body: 4, inner: 5, ring: 6 };
+  function ink(color, opacity) {
+    return new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: opacity == null ? 1 : opacity,
+      side: THREE.DoubleSide, depthTest: false, depthWrite: false });
   }
 
-  /* the ground: the hero's moving ink field, laid flat under the galaxies so it sits
-     in the same perspective as the map and tilts, pans and zooms with it */
-  var SKY = 6;                                   /* plate widths across */
-  var skyMat = new THREE.ShaderMaterial({
-    uniforms: { uT: { value: 12 } },
-    vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: ['precision highp float;', 'uniform float uT;', 'varying vec2 vUv;', FLOW_GLSL,
-      'void main(){',
-      /* about the hero's grain: one plate height spans roughly what the hero shows */
-      '  vec2 p = vec2(vUv.x * ' + (VW / VH).toFixed(4) + ', vUv.y) * ' + (SKY * 3.0).toFixed(1) + ';',
-      '  vec3 col = flowColour(p, uT * 0.055) * 0.5;',        /* darker, so the stars carry the light */
-      '  col *= smoothstep(0.5, 0.22, length(vUv - 0.5));',  /* fades out before its edges */
-      '  gl_FragColor = vec4(col, 1.0);',
-      '}'].join('\n'),
-    depthWrite: false
-  });
-  var sky = new THREE.Mesh(flat(new THREE.PlaneGeometry(VW * SKY, VH * SKY), -60), skyMat);
-  sky.renderOrder = -1;
-  scene.add(sky);
-
-  /* the far field: faint stars scattered just above the ground, for depth as you fly */
-  (function () {
-    var pos = [], col = [];
-    for (var i = 0; i < 4200; i++) {
-      pos.push((rnd() - 0.5) * VW * 5, -20 - rnd() * 34, (rnd() - 0.5) * VH * 5);
-      var b = 0.35 + rnd() * 0.65, tint = rnd();
-      col.push(b * (tint > 0.8 ? 0.8 : 1), b * 0.92, b * (tint < 0.3 ? 0.8 : 1));
-    }
-    scene.add(dust(pos, col, 4, 0.8));
-  })();
-
-  /* each division is a small galaxy: a bright core, two spiral arms of dust swept
-     through its programs, and a haze of stars clinging to every program */
+  /* each division is a soft tinted region: the same smoothed hull the layout already
+     proved holds every one of its programs */
   var TD = 0;
   var terrObjs = {};
-  territories.forEach(function (t, ti) {
-    var members = nodes.filter(function (n) { return n.div === t.div; });
-    var cx = 0, cz = 0;
-    members.forEach(function (n) { cx += n.cx; cz += n.cy; });
-    cx /= members.length; cz /= members.length;
-    var sx = 0, sz = 0;
-    members.forEach(function (n) { sx = Math.max(sx, Math.abs(n.cx - cx)); sz = Math.max(sz, Math.abs(n.cy - cz)); });
-    sx *= 1.3; sz *= 1.18;
-
-    var c = COL[t.div], pos = [], col = [], i, k;
-    var spin = ti % 2 ? -1 : 1;
-    for (i = 0; i < 9000; i++) {
-      var u = rnd(), r = Math.pow(u, 0.75);
-      var arm = rnd() < 0.5 ? 0 : Math.PI;
-      var th = spin * (arm + r * 4.2) + gauss() * (0.25 + 0.35 * (1 - r));
-      pos.push(cx - VW / 2 + Math.cos(th) * r * sx, gauss() * 14 * (1 - r) - 2, cz - VH / 2 + Math.sin(th) * r * sz);
-      var b = (0.35 + rnd() * 0.65) * (1 - r * 0.55);
-      var w = rnd() * 0.5 * (1 - r);                   /* whiter toward the core */
-      col.push((c.r * (1 - w) + w) * b, (c.g * (1 - w) + w) * b, (c.b * (1 - w) + w) * b);
+  territories.forEach(function (t) {
+    var h = t.h, n = h.length, c = COL[t.div], i;
+    /* flat() turns the shape's y into the plate's -z, so y goes in negated */
+    function X(p) { return p.x - VW / 2; }
+    function Y(p) { return -(p.y - VH / 2); }
+    function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+    var shape = new THREE.Shape(), start = mid(h[n - 1], h[0]);
+    shape.moveTo(X(start), Y(start));
+    for (i = 0; i < n; i++) {
+      var cur = h[i], m = mid(cur, h[(i + 1) % n]);
+      shape.quadraticCurveTo(X(cur), Y(cur), X(m), Y(m));
     }
-    members.forEach(function (n) {
-      for (k = 0; k < 70; k++) {
-        pos.push(n.cx - VW / 2 + gauss() * n.r * 3.4, gauss() * 6, n.cy - VH / 2 + gauss() * n.r * 3.4);
-        var bb = 0.4 + rnd() * 0.6;
-        col.push(c.r * bb, c.g * bb, c.b * bb);
-      }
-    });
+    var wash = new THREE.Mesh(flat(new THREE.ShapeGeometry(shape, 20), 0), ink(c, 0.075));
+    wash.renderOrder = ORDER.wash;
+    var rim = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(shape.getPoints(20).map(function (p) { return new THREE.Vector3(p.x, 0, -p.y); })),
+      new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false }));
+    rim.renderOrder = ORDER.wash;
     var grp = new THREE.Group();
-    grp.add(dust(pos, col, 11, 0.85));
-    var core = new THREE.Sprite(glow(c.clone().lerp(WHITE, 0.25), 0.4));
-    core.scale.set(Math.min(sx, sz) * 1.6, Math.min(sx, sz) * 1.6, 1);
-    core.position.set(cx - VW / 2, -4, cz - VH / 2);
-    var haze = new THREE.Sprite(glow(c, 0.16));
-    haze.scale.set(Math.max(sx, sz) * 2.6, Math.max(sx, sz) * 2.6, 1);
-    haze.position.copy(core.position);
-    grp.add(haze, core);
+    grp.add(wash, rim);
     scene.add(grp);
     terrObjs[t.div] = grp;
   });
 
-  /* programs: stars, brighter and larger the more programs they share requirements with */
+  /* programs: flat dots, larger the more programs they share requirements with.
+     Majors are solid; minors, concentrations and joint majors are open rings. */
   nodes.forEach(function (n) {
     var c = COL[n.div], grp = new THREE.Group(), mats = [];
     function track(m) { mats.push({ m: m, base: m.opacity }); return m; }
-    var minor = n.kind === 'minor';
-    n.top = 0;
-    var halo = new THREE.Sprite(track(glow(c, minor ? 0.45 : 0.7)));
-    halo.scale.set(n.r * (minor ? 4.5 : 6.5), n.r * (minor ? 4.5 : 6.5), 1);
-    var core = new THREE.Sprite(track(glow(minor ? c : c.clone().lerp(WHITE, 0.4), 1)));
-    core.scale.set(n.r * (minor ? 1.4 : 2.2), n.r * (minor ? 1.4 : 2.2), 1);
-    grp.add(halo, core);
-    n.paint = { halo: halo.material, core: core.material, haloCol: c, coreCol: core.material.color.clone() };
-    if (minor || n.kind === 'conc' || n.kind === 'joint') {
-      /* an orbit ring: minors and concentrations circle the programs they belong to */
-      var ring = new THREE.Mesh(flat(new THREE.RingGeometry(n.r + 2.4, n.r + 3.4, 64), 0),
-        track(new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55, side: THREE.DoubleSide,
-          blending: THREE.AdditiveBlending, depthWrite: false })));
-      grp.add(ring);
+    function disc(r, mat, order) {
+      var mesh = new THREE.Mesh(flat(new THREE.CircleGeometry(r, 48), 0), mat);
+      mesh.renderOrder = order;
+      grp.add(mesh);
+      return mesh;
     }
-    n.halo = new THREE.Mesh(flat(new THREE.RingGeometry(n.r + 7, n.r + 8.6, 64), 0.2),
-      new THREE.MeshBasicMaterial({ color: COL.accent, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }));
+    var open = n.kind === 'minor' || n.kind === 'conc' || n.kind === 'joint';
+    n.top = 0;
+    disc(n.r + 2.4, track(ink(COL.paper)), ORDER.collar);     /* a paper collar, so lines stop short of the dot */
+    var body = disc(n.r, track(ink(c)), ORDER.body);
+    if (open) disc(n.r - Math.max(2.4, n.r * 0.3), track(ink(COL.paper)), ORDER.inner);
+    n.paint = { body: body.material, col: c };
+    n.halo = new THREE.Mesh(flat(new THREE.RingGeometry(n.r + 5, n.r + 7.2, 64), 0), ink(COL.accent, 0.95));
+    n.halo.renderOrder = ORDER.ring;
     n.halo.visible = false;
     grp.add(n.halo);
     grp.position.set(n.cx - VW / 2, 0, n.cy - VH / 2);
@@ -522,23 +441,23 @@ import { FLOW_GLSL } from './flow.js';
     scene.add(grp);
   });
 
-  /* links: faint light-paths arcing between stars; longer ones arc higher */
+  /* links: thin lines with a slight bow, so two links between neighbours do not
+     lie on top of each other */
   links.forEach(function (e) {
     var n = nodeById[e.a], m = nodeById[e.b];
     var a = P(n.cx, n.cy, 0), b = P(m.cx, m.cy, 0);
-    var len = a.distanceTo(b);
     var mid = a.clone().add(b).multiplyScalar(0.5);
     mid.x += (m.cy - n.cy) * 0.09;
-    mid.y = len * (e.tether ? 0.06 : 0.16);
     var pts = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(28);
     var geo = new THREE.BufferGeometry().setFromPoints(pts);
     var color = e.tether ? COL[byId[e.a].div] : COL.edge;
-    var base = e.tether ? 0.5 : e.cross ? 0.16 : 0.22;
-    var opts = { color: color, transparent: true, opacity: base, blending: THREE.AdditiveBlending, depthWrite: false };
+    var base = e.tether ? 0.7 : e.cross ? 0.3 : 0.4;
+    var opts = { color: color, transparent: true, opacity: base, depthTest: false, depthWrite: false };
     var matl = e.cross
       ? new THREE.LineDashedMaterial(Object.assign({ dashSize: 6, gapSize: 5 }, opts))
       : new THREE.LineBasicMaterial(opts);
     e.obj = e.cross ? new THREE.Line(geo, matl).computeLineDistances() : new THREE.Line(geo, matl);
+    e.obj.renderOrder = ORDER.edge;
     e.color = color;
     e.base = base;
     scene.add(e.obj);
@@ -574,11 +493,12 @@ import { FLOW_GLSL } from './flow.js';
 
   /* ================= camera =================
    * A target on the plate, a distance, a pitch away from straight down and a yaw.
-   * The resting view is nearly overhead with a slight tilt, like looking down from
-   * a plane; the entrance starts high and banked and settles into it. */
+   * The view is straight down, so the chart reads as a flat diagram. The pitch is a
+   * hair off zero only because a camera looking exactly along its own up axis has
+   * no defined roll. */
   var FOV = 32, TAN = Math.tan(FOV * Math.PI / 360);
-  var REST_PITCH = Math.PI / 4;           /* 45 degrees off straight down */
-  var cam = { x: 0, z: 40, dist: 4000, pitch: 0.08, yaw: 0.9 };   /* the descent starts overhead and banks in */
+  var REST_PITCH = 0.002;
+  var cam = { x: 0, z: 0, dist: 4000, pitch: REST_PITCH, yaw: 0 };
   var W = 1, H = 1, dFit = 2000;
   var dirty = true, entered = false, tween = null;
 
@@ -632,7 +552,7 @@ import { FLOW_GLSL } from './flow.js';
   /* the resting view fills the window with the plate, edge to edge, rather than
      framing all of it: the map is for flying over, and the corners are a drag away */
   /* The resting view shows every program at once, names included, below the search
-     bar. The tilt makes the plate a trapezoid, so this is measured, not formula'd:
+     bar. Names hang off their dots by different amounts, so this is measured:
      step the camera back until every star and its name land inside the window,
      then slide it so the whole cloud sits in the middle of what is left. */
   var FIT = { top: 96, left: 20, right: 84, bottom: 150 };  /* clear of the search bar, key and zoom buttons */
@@ -723,17 +643,10 @@ import { FLOW_GLSL } from './flow.js';
     });
   }
 
-  var skyOn = false, skyT0 = 0, skyLast = 0;      /* skyOn: the map is on screen */
+  /* nothing on the chart moves by itself, so a frame is only drawn when something changed */
   function frame(now) {
     requestAnimationFrame(frame);
     if (tween) stepTween(now);
-    /* 30fps is plenty for something this slow, and only while the map is in view */
-    if (skyOn && !document.hidden && !reduceMotion.matches && now - skyLast > 33) {
-      if (!skyT0) skyT0 = now - 12000;
-      skyMat.uniforms.uT.value = (now - skyT0) / 1000;
-      skyLast = now;
-      dirty = true;
-    }
     if (!dirty) return;
     dirty = false;
     renderer.render(scene, camera);
@@ -768,10 +681,9 @@ import { FLOW_GLSL } from './flow.js';
       n.btn.classList.toggle('is-near', near);
       n.btn.classList.toggle('is-mute', mute);
       n.halo.visible = isLive;
-      /* the chosen program burns in the accent colour */
-      n.paint.halo.color.copy(isLive ? COL.accent : n.paint.haloCol);
-      n.paint.core.color.copy(isLive ? WHITE : n.paint.coreCol);
-      n.mats.forEach(function (o) { o.m.opacity = o.base * (mute ? 0.22 : 1); });
+      /* the chosen program turns Colby Blue */
+      n.paint.body.color.copy(isLive ? COL.accent : n.paint.col);
+      n.mats.forEach(function (o) { o.m.opacity = o.base * (mute ? 0.2 : 1); });
     });
     links.forEach(function (e) {
       var na = nodeById[e.a], nb = nodeById[e.b];
@@ -779,7 +691,8 @@ import { FLOW_GLSL } from './flow.js';
       var lit = !!focus && (e.a === focus || e.b === focus);
       var mute = (!!focus && !lit) || (!!query && !(visible(na) && visible(nb)));
       e.obj.material.color.copy(lit ? COL.accent : e.color);
-      e.obj.material.opacity = lit ? 1 : mute ? 0.04 : e.base;
+      e.obj.material.opacity = lit ? 1 : mute ? 0.07 : e.base;
+      e.obj.renderOrder = lit ? ORDER.edgeLit : ORDER.edge;
     });
     BANDS.forEach(function (b) { terrObjs[b.div].visible = live[b.div]; });
     terrLabels.forEach(function (o) { o.el.hidden = !live[o.t.div]; });
@@ -1140,17 +1053,18 @@ import { FLOW_GLSL } from './flow.js';
   try { want = new URLSearchParams(location.search).get('p'); } catch (e) {}
   if (want && !byId[want]) { writeUrl(null); want = null; }
 
-  /* The descent: the first time the map is properly in view, drop from altitude
-     onto the plate, or onto the program the link named. */
+  /* The arrival: the first time the map is properly in view it eases in a little
+     closer, onto the whole chart or onto the program the link named. */
   function enter() {
     if (entered) return;
     entered = true;
     stage.classList.add('entered');
-    overview(2600);
-    if (want) setTimeout(function () { select(want); }, reduceMotion.matches ? 0 : 2000);
+    overview(900);
+    if (want) setTimeout(function () { select(want); }, reduceMotion.matches ? 0 : 700);
   }
-  if (reduceMotion.matches) { Object.assign(cam, fitView()); place(); }
-  else { cam.dist = dFit * 3.4; place(); }
+  Object.assign(cam, fitView());
+  if (!reduceMotion.matches) cam.dist *= 1.12;
+  place();
   if (want) { panel.hidden = false; renderReadout(want); selected = want; paint(); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es, obs) {
@@ -1159,10 +1073,6 @@ import { FLOW_GLSL } from './flow.js';
   } else enter();
   /* a background tab never intersects; the map must still arrive */
   if (document.hidden) enter();
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { skyOn = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
-  } else skyOn = true;
 
   requestAnimationFrame(frame);
 })();
