@@ -1663,3 +1663,27 @@ p { margin: 0; text-wrap: pretty; }
 /* labels on the gradient: plain bright white, no halo */
 #chart .dot__name { fill: var(--flow-ink); stroke: none; font-size: 22px; font-weight: 600; }
 #chart .dot[data-kind="minor"] .dot__name { font-size: 19px; font-weight: 500; }
+
+/* ======================= privacy page ======================= */
+.privacy > p, .privacy__list { max-width: 70ch; margin-top: var(--space-sm); color: var(--ink-2); line-height: 1.65; }
+.privacy__list { padding-left: 1.2rem; }
+.privacy a, .cta__note a { color: inherit; text-underline-offset: 3px; }
+.privacy a { color: var(--colby); }
+.privacy code { font-family: var(--font-code); font-size: 0.9em; }
+.privacy__wipe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.privacy__btn { border: 0; cursor: pointer; background: var(--colby); color: var(--ground); box-shadow: none; }
+.privacy__btn:hover { background: var(--ink); }
+
+/* ======================= hero layout ======================= */
+/* numbers sit level with the copy, not pinned to its foot, and the fade below no longer eats the last row */
+.masthead .title { padding-block: clamp(var(--space-xl), 4vw, var(--space-2xl)) clamp(var(--space-2xl), 7vw, 7rem); }
+.masthead .title__grid { align-items: center; gap: var(--space-xl) clamp(var(--space-xl), 6vw, 7rem); }
+.masthead .title__lede { max-width: 58ch; margin-top: var(--space-md); }
+.masthead .cta { margin-top: var(--space-lg); gap: var(--space-xs) var(--space-lg); }
+.masthead .cta__note { margin-top: var(--space-2xs); }
+.masthead .reading { grid-template-columns: 4.2rem minmax(0, 1fr); padding-block: var(--space-md); }
+@media (max-width: 940px) {
+  .masthead .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  .masthead .reading { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); align-content: start; }
+  .masthead .reading:nth-last-child(2) { border-bottom: 1px solid color-mix(in srgb, var(--flow-ink) 20%, transparent); }
+}

@@ -31,6 +31,7 @@ export default defineConfig({
         plan: resolve(pages, 'plan.html'),
         programs: resolve(pages, 'programs.html'),
         requirements: resolve(pages, 'requirements.html'),
+        privacy: resolve(pages, 'privacy.html'),
       },
     },
   },

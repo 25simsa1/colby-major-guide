@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy · ColbyMajorGuide</title>
+<meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#002169">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ColbyMajorGuide: the Colby program chart">
+<meta property="og:description" content="All 101 Colby College programs charted as one network: shared gateway courses, joint degrees, the rules that lock majors out of each other, and everything every student owes whichever major they pick.">
+<meta property="og:image" content="https://colbymajorguide.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements.">
+<meta property="og:url" content="https://colbymajorguide.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="preload" href="/fonts/archivo-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/azeret-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles/site.css">
+</head>
+<body>
+
+<div class="masthead">
+<canvas id="flow" aria-hidden="true"></canvas>
+<header class="head">
+  <a class="head__brand" href="./">
+    <img class="head__logo" src="/colby-wordmark.png" width="480" height="238"
+         alt="Colby" fetchpriority="high">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" hidden><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+    <span class="head__mark"><b>Major</b>Guide</span>
+  </a>
+  <div class="head__meta">
+    <span class="tag-unofficial" title="Not a Colby College publication">Unofficial</span>
+    <nav class="head__nav" aria-label="Pages"><a href="./">Map</a><a href="plan.html">Your plan</a><a href="programs.html">Programs</a><a href="requirements.html">Requirements</a></nav>
+  </div>
+</header>
+  <section class="shell title">
+    <h1 class="lift" style="--i:0">Privacy</h1>
+    <p class="title__lede lift" style="--i:1">Your transcript never leaves your computer. This site has no server that could receive it, no accounts, no cookies and no analytics.</p>
+  </section>
+</div>
+
+<main id="top">
+  <section class="shell datum privacy" id="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h" class="sr-only">Privacy policy</h2>
+    <p class="spec">Last updated 7&nbsp;December&nbsp;2026</p>
+
+    <h3 class="datum__sub">Your transcript is never uploaded</h3>
+    <p>When you pick a transcript PDF or paste its text on <a href="plan.html">Your plan</a>, it is read by code running in your own browser. The file and its text are never sent to this site or to anyone else. Each page of this site carries a rule (a Content Security Policy, <code>connect-src 'none'</code>) that stops the page from making network requests at all, so it could not send your transcript even by mistake.</p>
+    <p>The file itself, your name, student ID, grades and GPA are never stored. Once you leave or reload the page, they are gone.</p>
+
+    <h3 class="datum__sub">What is saved, and where</h3>
+    <p>To keep your plan between visits, the site saves a few things in your browser&rsquo;s own storage (<code>localStorage</code>) on this device only:</p>
+    <ul class="privacy__list">
+      <li>the course codes you have added, such as <code>CS 231</code>, and which term you took each in;</li>
+      <li>which courses came from AP or exam credit;</li>
+      <li>your class year and the majors and minors you picked;</li>
+      <li>the courses you placed in the four-year grid.</li>
+    </ul>
+    <p>None of this is saved until you choose to add your courses. It is not sent anywhere, and this site cannot see it. Anyone who uses this browser on this device could see it, so on a shared or library computer, delete it when you are done.</p>
+
+    <h3 class="datum__sub">Delete everything</h3>
+    <p>This button removes everything this site has saved in this browser. You can also clear this site&rsquo;s data in your browser&rsquo;s settings.</p>
+    <p class="privacy__wipe"><button type="button" class="cta__btn privacy__btn" id="wipe">Delete my saved data</button> <span id="wipe-out" role="status"></span></p>
+
+    <h3 class="datum__sub">Links you share</h3>
+    <p>&ldquo;Copy a link to this plan&rdquo; puts the courses in your plan into the link itself. Whoever you send it to can see those courses. Nothing is stored on a server.</p>
+
+    <h3 class="datum__sub">Hosting</h3>
+    <p>The site is static files hosted on GitHub Pages. Like any web host, GitHub may log basic request details such as IP addresses, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>. Fonts and images are served from this site, not from third parties.</p>
+
+    <h3 class="datum__sub">Questions</h3>
+    <p>This is an unofficial student project, not a Colby College service. If anything here is unclear, open an issue on the project&rsquo;s GitHub page.</p>
+  </section>
+</main>
+
+  <footer class="shell colophon">
+    <div>
+      <div class="colophon__brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+        <p class="colophon__mark">Colby<b>Major</b>Guide</p>
+      </div>
+      <p class="spec" style="margin-top:var(--space-xs)">Waterville, Maine</p>
+    </div>
+    <div>
+      <p>Charted from the Colby College course catalogue, department and program requirements, read on 27&nbsp;August&nbsp;2026. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping the requirements into four-year stages is this chart&rsquo;s reading of them, not the registrar&rsquo;s.</p>
+      <p>Requirements change between catalogue years, and several programs are mid-transition by class year. Confirm anything you are about to register for against <a href="https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/">the catalogue</a> and your advisor.</p>
+      <p><a href="privacy.html">Privacy</a>: your transcript is read in your browser and never uploaded.</p>
+      <div class="disclaimer">
+        <p><b>This is an unofficial student project.</b> It is not affiliated with, endorsed by, or produced by Colby College, and it is not an authoritative source for degree requirements. <b>The Colby wordmark and Colby Blue are the College&rsquo;s trademarks</b>, used here to identify the subject of the guide, not to suggest the College made or approved it. The compass mark beside this notice is an original drawing for this page, not a College mark.</p>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="../components/flow.js"></script>
+<script type="module" src="../components/privacy.js"></script>
+</body>
+</html>
