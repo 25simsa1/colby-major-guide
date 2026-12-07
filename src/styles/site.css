@@ -1205,13 +1205,13 @@ p { margin: 0; text-wrap: pretty; }
 .taken-wrap .taken { margin-top: var(--space-lg); border: 1px solid var(--rule); }
 
 /* ======================= the map =======================
- * A window onto the sky, like the portfolio's design peek: one screen tall, the
- * three.js galaxies fill it, and the controls, key and program card float above on
- * frosted glass so the stars slide underneath them. */
+ * A flat chart on paper, one screen tall: tinted regions, dots and thin lines. The
+ * controls, key and program card float above it on frosted glass. */
 .map {
   position: relative; height: 100svh; min-height: 560px;
   overflow: hidden; isolation: isolate;
-  background: var(--flow-deep);              /* the same deep navy flow.js fades to */
+  background: var(--ground);
+  border-block: 1px solid var(--rule);
   touch-action: none; cursor: grab;
   user-select: none; -webkit-user-select: none;
 }
@@ -1224,9 +1224,9 @@ p { margin: 0; text-wrap: pretty; }
   position: absolute; z-index: 3;
   background: color-mix(in oklch, var(--ground) 80%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid color-mix(in oklch, var(--ground) 30%, transparent);
+  border: 1px solid var(--rule);
   border-radius: 14px;
-  box-shadow: 0 10px 40px -12px color-mix(in oklch, var(--ink) 28%, transparent);
+  box-shadow: 0 8px 28px -14px color-mix(in oklch, var(--ink) 30%, transparent);
   cursor: auto; user-select: text; -webkit-user-select: text; touch-action: auto;
 }
 
@@ -1246,7 +1246,7 @@ p { margin: 0; text-wrap: pretty; }
   background-position: 1.1rem 50%, 2.05rem calc(50% + 7px);
 }
 .map__find::placeholder { color: var(--ink-3); }
-.map__find:focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+.map__find:focus-visible { outline: 2px solid var(--colby); outline-offset: 2px; }
 .find-list {
   list-style: none; margin: 0; padding: 0.35rem;
   border-top: 1px solid var(--rule); max-height: min(22rem, 50svh); overflow-y: auto;
@@ -1270,7 +1270,7 @@ p { margin: 0; text-wrap: pretty; }
   position: absolute; z-index: 3; left: 50%; bottom: var(--space-md); transform: translateX(-50%);
   margin: 0; pointer-events: none; white-space: nowrap;
   font-family: var(--font-code); font-size: var(--text-xs); letter-spacing: 0.04em;
-  color: color-mix(in oklch, var(--flow-ink) 60%, transparent);
+  color: var(--ink-3);
   transition: opacity 600ms var(--ease-out);
 }
 .map.is-panning .map__hint, .map:has(.readout:not([hidden])) .map__hint { opacity: 0; }
@@ -1293,18 +1293,19 @@ p { margin: 0; text-wrap: pretty; }
   pointer-events: auto; cursor: pointer;
 }
 .map .dot[hidden] { display: none; }
-.map .dot:focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+.map .dot:focus-visible { outline: 2px solid var(--colby); outline-offset: 2px; }
 .dot__name {
   position: absolute; left: 50%; top: 50%; white-space: nowrap;
   font-family: var(--font-sign); font-weight: 500; font-variation-settings: "wdth" 84;
-  line-height: 1; color: oklch(90% 0.02 255); pointer-events: none;
-  text-shadow: 0 0 3px var(--flow-deep), 0 0 3px var(--flow-deep), 0 0 8px var(--flow-deep);
+  line-height: 1; color: var(--ink); pointer-events: none;
+  /* a paper halo, so a name stays readable where a line runs behind it */
+  text-shadow: 0 0 2px var(--ground), 0 0 2px var(--ground), 0 0 4px var(--ground), 0 0 6px var(--ground);
   transition: opacity var(--dur-short) var(--ease-out);
 }
-.map .dot.is-live .dot__name { color: #fff; font-weight: 700; font-variation-settings: "wdth" 96; }
-.map .dot.is-near .dot__name { color: #fff; }
+.map .dot.is-live .dot__name { color: var(--colby); font-weight: 700; font-variation-settings: "wdth" 96; }
+.map .dot.is-near .dot__name { color: var(--ink); font-weight: 600; }
 .map .dot.is-mute .dot__name { opacity: 0.3; }
-.map .dot[data-kind="minor"] .dot__name { color: oklch(76% 0.03 255); opacity: 0; }
+.map .dot[data-kind="minor"] .dot__name { color: var(--ink-2); opacity: 0; }
 .map.is-close .dot[data-kind="minor"] .dot__name,
 .map .dot[data-kind="minor"].is-live .dot__name,
 .map .dot[data-kind="minor"].is-near .dot__name,
@@ -1316,13 +1317,12 @@ p { margin: 0; text-wrap: pretty; }
 .terr-name {
   position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1;
   font-family: var(--font-sign); font-weight: 700; font-variation-settings: "wdth" 112;
-  letter-spacing: 0.11em; text-transform: uppercase; opacity: 0.75;
+  letter-spacing: 0.11em; text-transform: uppercase; opacity: 0.85;
   transform-origin: 0 100%; translate: 0 -100%;
 }
-.terr-name { --crest: oklch(62% 0.15 255); }
-.terr-name[data-div="sci"] { color: color-mix(in oklch, color-mix(in oklch, var(--terr-sci) 66%, var(--crest)) 60%, white); }
-.terr-name[data-div="soc"] { color: color-mix(in oklch, color-mix(in oklch, var(--terr-soc) 66%, var(--crest)) 60%, white); }
-.terr-name[data-div="hum"] { color: color-mix(in oklch, color-mix(in oklch, var(--terr-hum) 66%, var(--crest)) 60%, white); }
+.terr-name[data-div="sci"] { color: var(--terr-sci); }
+.terr-name[data-div="soc"] { color: var(--terr-soc); }
+.terr-name[data-div="hum"] { color: var(--terr-hum); }
 .terr-name[hidden] { display: none; }
 
 /* the program card: an overlay over the map, not a column beside it */
@@ -1346,7 +1346,7 @@ p { margin: 0; text-wrap: pretty; }
 .map__nogl { display: none; }
 .map.no-gl .map__nogl {
   display: block; position: absolute; inset: 40% 0 auto; text-align: center;
-  color: var(--flow-ink); padding: 0 var(--gutter);
+  color: var(--ink-2); padding: 0 var(--gutter);
 }
 .map.no-gl .map__labels, .map.no-gl .map__search, .map.no-gl .map__zoom, .map.no-gl .map__hint { display: none; }
 
@@ -1359,7 +1359,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .map .dot { transition: opacity 600ms var(--ease-out); }
   .map:not(.entered) .map__labels { opacity: 0; }
-  .map__labels { transition: opacity 1200ms var(--ease-out) 900ms; }
+  .map__labels { transition: opacity 500ms var(--ease-out) 150ms; }
 }
 
 /* ======================= transcript upload ======================= */
@@ -1444,15 +1444,14 @@ p { margin: 0; text-wrap: pretty; }
   font-size: var(--text-xs); color: var(--ink-2); pointer-events: none;
 }
 .map__key div { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-.key-star { width: 14px; height: 14px; border-radius: 50%; flex: none;
-  background: radial-gradient(circle, #fff 0 22%, var(--ink-3) 30%, transparent 70%); }
+.key-star { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--ink-3); }
 .key-line { width: 20px; height: 0; border-top: 1.5px solid var(--ink-3); flex: none; }
 .key-line--dash { border-top-style: dashed; }
 .key-ring { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-3); flex: none; }
 .key-div { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-.key-div[data-div="sci"] { background: color-mix(in oklch, var(--terr-sci) 66%, oklch(62% 0.15 255)); }
-.key-div[data-div="soc"] { background: color-mix(in oklch, var(--terr-soc) 66%, oklch(62% 0.15 255)); }
-.key-div[data-div="hum"] { background: color-mix(in oklch, var(--terr-hum) 66%, oklch(62% 0.15 255)); }
+.key-div[data-div="sci"] { background: var(--terr-sci); }
+.key-div[data-div="soc"] { background: var(--terr-soc); }
+.key-div[data-div="hum"] { background: var(--terr-hum); }
 @media (max-width: 1100px) { .map__hint { display: none; } }
 @media (max-width: 780px) { .map__key { display: none; } }
 .map.no-gl .map__key { display: none; }

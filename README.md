@@ -21,7 +21,7 @@ Colby Communications about the wordmark.
 ```
 src/
   pages/        index.html (hero, the map, footer), plan.html, programs.html, requirements.html
-  components/   core.js (shared data layer, window.CMG), map.js (three.js galaxy map),
+  components/   core.js (shared data layer, window.CMG), map.js (three.js program chart),
                 plan.js, planner.js, report.js, seats.js, programs.js, flow.js
   styles/       site.css (every page), tokens.css (design tokens, exported)
   data.js       every program: division, kind, department, four-year route, exclusion rules, links
