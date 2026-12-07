@@ -1298,7 +1298,7 @@ p { margin: 0; text-wrap: pretty; }
 .map__zoom button:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); color: var(--ink); }
 
 /* --- chart furniture --- */
-.plate { fill: var(--ground); }
+.plate { fill: transparent; }   /* the chart sits straight on the gradient; transparent keeps it a pan target */
 .graticule { stroke: var(--graticule); stroke-width: 1; opacity: 0.45; }
 .frame { fill: none; stroke: var(--rule-2); stroke-width: 1; opacity: 0.8; }
 .frame-tick { stroke: var(--rule-2); stroke-width: 1; opacity: 0.8; }
@@ -1608,3 +1608,57 @@ p { margin: 0; text-wrap: pretty; }
 .planner .pyear--done h4 { margin: 0; color: var(--ink-3); }
 .pyear__took { margin: 0; font: 500 var(--text-xs)/1.5 var(--font-code); color: var(--ink-3); }
 .planner .pterm--past { background: transparent; border-style: dashed; opacity: 0.75; }
+
+/* ======================= map on the gradient: chart marks re-inked light-on-dark ======================= */
+#chart {
+  --ground: oklch(24% 0.06 258);
+  --graticule: color-mix(in oklch, var(--flow-ink) 10%, transparent);
+  --rule-2: color-mix(in oklch, var(--flow-ink) 40%, transparent);
+  --edge: oklch(86% 0.03 255);
+  --ink: var(--flow-ink);
+  --ink-2: oklch(92% 0.015 255);
+  --ink-3: oklch(82% 0.025 255);
+  --colby: var(--flow-accent);
+  --signal: var(--flow-accent);
+  --signal-deep: oklch(30% 0.1 262);
+  --terr-sci: oklch(78% 0.11 228);
+  --terr-soc: oklch(82% 0.11 75);
+  --terr-hum: oklch(76% 0.13 25);
+  --terr-sci-wash: color-mix(in oklch, var(--terr-sci) 16%, transparent);
+  --terr-soc-wash: color-mix(in oklch, var(--terr-soc) 16%, transparent);
+  --terr-hum-wash: color-mix(in oklch, var(--terr-hum) 16%, transparent);
+}
+.map .territory { fill-opacity: 1; }
+.map .terr-name { opacity: 0.8; }
+.map .link { opacity: 0.4; }
+
+/* ======================= hero call to action: Your plan + transcript ======================= */
+.cta { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.cta__btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 1.4rem; border-radius: 999px; min-height: 44px;
+  background: var(--flow-ink); color: var(--colby);
+  font: 700 var(--text-md)/1 var(--font-sign); text-decoration: none;
+  box-shadow: 0 6px 24px color-mix(in oklch, var(--flow-accent) 35%, transparent);
+  transition: transform var(--dur-short) var(--ease-out), background var(--dur-short) var(--ease-out);
+}
+.cta__btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.cta__btn:hover { background: var(--flow-accent); transform: translateY(-1px); }
+.cta__link { color: var(--flow-ink); font-weight: 600; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.cta__link:hover { color: var(--flow-accent); }
+.cta__note { flex-basis: 100%; font-size: var(--text-sm); color: color-mix(in srgb, var(--flow-ink) 72%, transparent); max-width: 56ch; }
+
+/* ======================= phones ======================= */
+@media (max-width: 600px) {
+  .head { padding-block: var(--space-md) var(--space-sm); }
+  .head__nav { gap: var(--space-2xs) var(--space-sm); }
+  .title__lede { font-size: var(--text-md); }
+  .reading { grid-template-columns: 3.6rem minmax(0, 1fr); }
+  .reading b { font-size: var(--text-xl); }
+  .cta__btn { width: 100%; justify-content: center; }
+  .intro p { font-size: var(--text-md); }
+  .map { height: 85svh; min-height: 480px; }
+  .map__zoom { bottom: var(--space-xs); right: var(--space-xs); }
+}
+/* labels on the gradient: plain bright white, no halo */
+#chart .dot__name { fill: var(--flow-ink); stroke: none; }
