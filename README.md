@@ -1,160 +1,134 @@
-# ColbyMajorGuide
+<div align="center">
 
-**<https://colbymajorguide.com>**
+# 🧭 ColbyMajorGuide
 
-Every Colby College program charted as one network: 101 programs, 397 requirement links,
-86 of them crossing a division boundary, plus the all-College requirements every student
-owes whichever major they pick.
+### Every path through Colby College, on one interactive map.
 
-**This is an unofficial student project.** It is not affiliated with, endorsed by, or
-produced by Colby College, and it is not an authoritative source for degree requirements.
-The Colby wordmark and Colby Blue are the College's trademarks, used here to identify the
-subject of the guide, not to suggest the College made or approved it. The page carries an
-"Unofficial" tag in the header and a full notice in the colophon. **Keep both.** The compass
-mark in the colophon and the tab icon is an original drawing made for this page, not a College mark.
+**[colbymajorguide.com](https://colbymajorguide.com)**
 
-If this ever goes anywhere public-facing beyond a personal site, it is worth a note to
-Colby Communications about the wordmark.
+[![CI](https://github.com/25simsa1/colby-major-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/25simsa1/colby-major-guide/actions/workflows/ci.yml)
+[![Deploy](https://github.com/25simsa1/colby-major-guide/actions/workflows/deploy.yml/badge.svg)](https://github.com/25simsa1/colby-major-guide/actions/workflows/deploy.yml)
+![No backend](https://img.shields.io/badge/backend-none-002169)
+![Privacy](https://img.shields.io/badge/transcripts-never%20leave%20the%20browser-2e7d32)
 
-## What's here
+<img src="public/og.jpg" alt="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements" width="820">
+
+</div>
+
+---
+
+## The problem
+
+Colby's course catalogue lists 101 majors, minors and concentrations **alphabetically**, one page each. That hides the questions students actually ask:
+
+- *Which majors share a gateway course, so one first-year class opens three doors?*
+- *Which majors lock each other out?* (You can only hold one computing major, for example.)
+- *I've already taken six classes. How close am I to each program?*
+
+Answering those meant cross-reading dozens of department pages by hand.
+
+## What ColbyMajorGuide does
+
+| | Feature | What it does |
+|---|---|---|
+| 🗺️ | **The map** | All 101 programs as one network: three tinted divisions, a dot per program sized by how connected it is, and **397 requirement links** between programs that share a required course. 86 of those cross a division boundary. Pan, pinch-zoom, search, and open any program's four-year route. |
+| 📄 | **Transcript upload** | Drop in your Workday unofficial transcript (PDF). It's parsed **entirely in your browser**: the site finds the programs you've declared, how far along you are in each, and which other programs you're closest to. |
+| ✅ | **Requirement engine** | Turns catalogue prose like *"two 300-level biology electives from 320, 323, 345"* into slots that any matching course can fill, and ticks off the all-College requirements (Arts, Humanities, Quantitative, Writing…) using designations for **1,194 courses**. |
+| 🗓️ | **Four-year planner** | Drag the courses you still need into terms, see what's left, and share the plan as a link. Nothing is stored on a server. |
+| 🔒 | **Privacy by construction** | There's no backend. Every page ships a Content Security Policy with `connect-src 'none'`, so the browser *cannot* send your data anywhere, even by accident. A privacy page explains exactly what's saved on your device and deletes it in one click. |
+| 📱 | **Works on phones** | Responsive down to 375px, with a bottom-sheet program card, touch pan and zoom, and automated checks that no page scrolls sideways. |
+
+## Engineering highlights
+
+**Zero-backend architecture.** The whole product is static files on GitHub Pages. There are no accounts, no database and no API, which means no server to secure and no student data to leak. State lives in `localStorage` and in shareable URLs.
+
+**Client-side PDF parsing.** `pdf.js` is lazy-loaded only when someone picks a file, then the text layer is rebuilt into rows by baseline and read by a tested parser (`transcript-parse.js`). It handles AP credit, retakes, withdrawals, in-progress courses and lab sections.
+
+**Natural-language requirement slots.** `slots.js` reads free-text route descriptions and turns them into structured, testable slots (`{ n: 2, prefixes: ['BI'], min: 300, list: [...] }`). A phrase it can't read with confidence is left out rather than guessed at, so it never overstates a student's progress.
+
+**Deterministic graph layout.** There's no `Math.random` anywhere: a seeded golden-angle placement plus force relaxation puts every program in the same spot on every load, and label placement scores candidate positions to avoid collisions. On wide screens the plate stretches to the window's shape so the chart fills it. Everything is drawn as SVG, so it stays crisp at any zoom.
+
+**A live WebGL hero.** A fragment-shader flow field runs behind the title and the map. It's capped at 30fps, pauses when off-screen or in a background tab, renders a single still frame under `prefers-reduced-motion`, and falls back to a CSS gradient without WebGL.
+
+**Accessible by default.** Every program dot is a focusable button (Tab, Enter, arrow keys to pan, +/− to zoom, Escape to close). The search is an ARIA combobox, `forced-colors` mode is supported, and text contrast was measured against WCAG 2.1.
+
+**Data you can trust.** `verify.mjs` checks the catalogue data on every build: every link resolves, minors point at a real parent in the same division, nothing is orphaned. The build fails if the data doesn't add up.
+
+## Tested on every pull request
 
 ```
-src/
-  pages/        index.html (hero, the map, footer), plan.html, programs.html, requirements.html
-  components/   core.js (shared data layer, window.CMG), map.js (the SVG program chart),
-                plan.js, planner.js, report.js, seats.js, programs.js, flow.js
-  styles/       site.css (every page), tokens.css (design tokens, exported)
-  data.js       every program: division, kind, department, four-year route, exclusion rules, links
-public/         copied as-is: fonts/, colby-wordmark.png, og.jpg, CNAME, seats.data.js, seats.sample.js
+CI  ─►  unit tests  ─►  data verify + build  ─►  browser smoke tests  ─►  merge  ─►  deploy to Pages
 ```
 
-| File | What it is |
-| --- | --- |
-| `src/components/map.js` | Deterministic layout, then a three.js scene: each division a small galaxy, each program a star. Names are real buttons pinned over the canvas. |
-| `src/components/transcript.js` | Upload a Workday unofficial transcript (PDF or pasted text): declared programs, progress, closest programs. Read in the browser, never sent. Parser in `transcript-parse.js`, tested by `npm test`. |
-| `src/components/slots.js` | The requirement database: turns route prose ("one Colby computer science course", "two 300-level biology electives from ...") into slots any matching course can fill. Tested against the real data by `npm test`. |
-| `src/designations.js` | Generated by `build-designations.mjs` from the 2024-25 catalogue PDF: which all-College requirements (A, H, L, Q, N, S, Lb, U, I, W1...) each of 1,194 courses carries. `areas.js` turns a course list into ticked requirements. |
-| `src/components/core.js` | Course codes per route, the "courses I've taken" list and tray, and `window.CMG` for the other scripts. |
-| `verify.mjs` | Data integrity check. `npm run verify`, exits non-zero on any problem. |
-| `build-seats.mjs`, `build-colby.mjs` | Write `public/seats.data.js` from a seat feed. See `SEATS.md`. |
-| `public/fonts/` | Archivo and Azeret Mono, self-hosted. See `public/fonts/README.md` before touching them. |
-| `public/CNAME` | The custom domain. |
+- **Unit tests** (`node --test`): the transcript parser, the requirement-slot engine and all-College area matching, run against the real catalogue data.
+- **End-to-end tests** (Playwright): run against the *production* build with its real security policy, on a desktop **and** a phone screen. They cover every page loading with no console errors and no sideways scroll, the map drawing and search, a transcript being read and saved, and the privacy wipe. Any console error fails the run.
+- **Continuous deployment**: every merge to `main` builds and publishes to GitHub Pages automatically.
 
-## Running it
+## Tech stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| UI | Vanilla JavaScript, HTML, CSS | No framework needed for four pages; the whole site loads fast |
+| Chart | Hand-built SVG + a custom layout | Crisp at any zoom; every program is a real, focusable element |
+| Visuals | WebGL fragment shader | A living background for the cost of one full-screen quad |
+| PDF | `pdfjs-dist` (lazy-loaded) | Reads transcripts without a server |
+| Build | Vite | Multi-page static build with hashed assets |
+| Tests | `node:test`, Playwright | Fast unit tests, plus real-browser checks on desktop and phone |
+| Hosting | GitHub Pages + GitHub Actions | Free, versioned, deploys on merge |
+
+## Run it locally
 
 ```bash
 npm install
-npm run dev       # local server with reload
-npm run build     # verify.mjs, then a static build into dist/
+npm run dev          # local dev server with live reload
+npm test             # unit tests
+npm run build        # verify the data, then build to dist/
+npm run test:e2e     # browser smoke tests (needs a build first)
 ```
 
-`.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every push
-to `main`. Pages must be set to **Settings → Pages → Source: GitHub Actions**.
+## Project layout
 
-## Checking the data
-
-```bash
-node verify.mjs
+```
+src/
+  pages/          index.html (hero + map), plan.html, programs.html, requirements.html, privacy.html
+  components/
+    map.js          deterministic layout and the interactive SVG chart
+    transcript*.js  in-browser transcript reading and its parser
+    slots.js        catalogue prose → requirement slots
+    areas.js        courses → all-College requirements
+    plan.js         "Your plan": declared programs and progress
+    planner.js      the four-year grid
+    flow.js         the WebGL flow-field background
+    core.js         shared data layer (window.CMG)
+  data.js         all 101 programs: division, route, exclusion rules, links
+  designations.js 1,194 courses and the requirements each carries (generated)
+  styles/         site.css, tokens.css (design tokens)
+test/             unit tests
+e2e/              Playwright smoke tests
+verify.mjs        data integrity check, run on every build
 ```
 
-Confirms every link resolves to a real program, every required field is present, clusters
-match their division, minors point at a parent that exists in the same division (or declare
-`parent: null` if they are genuinely standalone), nothing is orphaned, and the
-`<span class="code">` markup around course numbers is intact. **Run it after any edit to
-`src/data.js`**. The whole worth of this chart is that its numbers are real.
+## Where the data comes from
 
-## Sharing a program
+The Colby College course catalogue's department and program requirements, read 27 August 2026, plus the College's academic requirements. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping requirements into four-year stages is this guide's reading of them, not the registrar's. Always confirm against [the catalogue](https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/) and your advisor before registering.
 
-The URL carries the selection: `?p=englit` opens straight to English. Selecting a program
-updates the address bar, so any route can be sent to someone.
+<details>
+<summary><b>Editing the data</b></summary>
 
-## "Courses I've taken"
+- **Add or change a program** in the `PROGRAMS` array in `src/data.js`. Each entry needs `id`, `name`, `short`, `div`, `cluster`, `kind`, `dept`, `size`, `blurb`, `path`, `rules` and `links`; minors also take a `parent`.
+- **Links are evidence.** Only connect two programs when they share a required course, form a joint degree, or one is a named substitute for the other.
+- **Run `npm run verify` after any data edit.** The whole worth of the chart is that its numbers are real.
+- **Live seat counts**: see [`SEATS.md`](SEATS.md).
 
-The tray above the chart lets a student search the 375 course codes named across all the
-routes and drag the ones they have finished into their list (clicking or pressing Enter does
-the same, since HTML5 drag-and-drop does not work on touch or by keyboard). The list is kept
-in `localStorage` on that device only, nothing is sent anywhere.
+</details>
 
-Programs then show progress: an arc on the node, a count in the index, a tick beside each
-finished course in the route. The wording is deliberately **"courses named on this route"**
-rather than "requirements": the routes name specific courses but also say things like "four
-electives at the 200 level", which no code list can capture.
+## Team
 
-## Running it locally
+Built by Colby students:
 
-Because the page loads `data.js` and `map.js` as separate scripts, some browsers block
-them over `file://`. Serve the folder instead:
+- **Simon** ([@25simsa1](https://github.com/25simsa1))
+- **Alexander Duan** ([@aduan48](https://github.com/aduan48))
 
-```bash
-python -m http.server 8000
-# then open http://localhost:8000
-```
+## Disclaimer
 
-## Putting it on the internet
-
-It's a static site, so anything that serves files will host it. Three options, easiest first.
-
-### Netlify Drop: fastest, no account setup
-
-1. Go to <https://app.netlify.com/drop>
-2. Drag the whole `ColbyMajorGuide` folder onto the page.
-3. It's live in about ten seconds at a random subdomain. Rename it under
-   Site configuration → Change site name.
-
-### GitHub Pages: free, versioned, good if you'll keep editing
-
-```bash
-git init
-git add .
-git commit -m "Chart every Colby program and the all-College requirements"
-git branch -M main
-git remote add origin https://github.com/<your-username>/colby-major-guide.git
-git push -u origin main
-```
-
-Then in the repo: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save.**
-Live at `https://<your-username>.github.io/colby-major-guide/` within a minute or two.
-
-### Cloudflare Pages or Vercel: if you want a custom domain later
-
-Connect the GitHub repo, leave the build command empty, set the output directory to `/`.
-Both give you free HTTPS and a one-click custom domain.
-
-### A custom domain
-
-Buy one (Namecheap, Cloudflare Registrar, Porkbun), then point it at your host:
-
-- **GitHub Pages**: add a `CNAME` file containing your domain, then set an `ALIAS`/`CNAME`
-  DNS record to `<your-username>.github.io`.
-- **Netlify / Cloudflare / Vercel**: add the domain in the dashboard and follow its DNS
-  instructions.
-
-## Where the data came from
-
-The Colby College course catalogue, department and program requirements, read 27 August 2026,
-plus `academic-program/academic-requirements` for the all-College rules. Course numbers,
-credit counts and exclusion rules are quoted from those pages. Grouping requirements into
-four-year stages is this chart's reading of them, not the registrar's.
-
-Requirements change between catalogue years and several programs are mid-transition by class
-year. Confirm anything you're about to register for against
-[the catalogue](https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/)
-and your advisor.
-
-## Editing it
-
-- **Add or change a program**: edit the `PROGRAMS` array in `data.js`. Every entry needs
-  `id`, `name`, `short`, `div`, `cluster`, `kind`, `dept`, `size`, `blurb`, `path`, `rules`,
-  `links`. Minors also take a `parent`.
-- **Links are evidence, not vibes.** Only connect two programs when they share a required
-  course, form a joint degree, or one is a named substitution for the other.
-- **Layout is deterministic**, with no `Math.random` anywhere, so the chart looks identical on
-  every load. Change `CLUSTERS` in `data.js` to move a group; the relaxation does the rest.
-- **Colours** live in `:root` in `index.html` (and mirrored in `tokens.css`). Colby Blue
-  doubles as the selection signal, so the three division hues are deliberately kept off its
-  hue angle.
-- **The masthead flow** is a fragment shader in `flow.js`, deliberately confined to the
-  title band. The chart below is hairlines and 101 labels and needs a still, light ground.
-  A scrim over the canvas keeps white text at 8.8:1 whatever the field is doing. It renders
-  a single frame under `prefers-reduced-motion`, caps at 30fps, drops to 0 when scrolled
-  past or the tab is hidden, and renders at 55% of a DPR-capped buffer.
+**This is an unofficial student project.** It is not affiliated with, endorsed by, or produced by Colby College, and it is not an authoritative source for degree requirements. The Colby wordmark and Colby Blue are the College's trademarks, used here to identify the subject of the guide, not to suggest the College made or approved it. The site carries an "Unofficial" tag in the header and a full notice in the footer; **keep both**. The compass mark is an original drawing made for this project, not a College mark.
