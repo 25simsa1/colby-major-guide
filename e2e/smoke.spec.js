@@ -66,3 +66,19 @@ test('privacy page deletes everything the site saved', async ({ page }) => {
   await expect(page.locator('#wipe-out')).toContainText('deleted');
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['other']);
 });
+
+test('search suggestions sit above an open program card', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  await page.locator('#find').fill('Economics');
+  await page.locator('#find-list [role="option"]').first().click();
+  await expect(page.locator('#readout-panel')).toBeVisible();
+  await page.locator('#find').fill('Biology');
+  const option = page.locator('#find-list [role="option"]').first();
+  await expect(option).toBeVisible();
+  const onTop = await option.evaluate((li) => {
+    const r = li.getBoundingClientRect();
+    return li.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  });
+  expect(onTop, 'suggestion covered by the program card').toBe(true);
+});
