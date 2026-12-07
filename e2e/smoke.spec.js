@@ -1,0 +1,68 @@
+import { test, expect } from '@playwright/test';
+
+const PAGES = ['/', '/plan.html', '/programs.html', '/requirements.html', '/privacy.html'];
+
+/* an invented student, in the shape of a Workday unofficial transcript */
+const TRANSCRIPT = `Unofficial Transcript
+Program of Study: Computer Science Major
+Period Start Date Sep 3, 2025 Fall 2025 Period End Date Dec 15, 2025
+Course Credits Grade Grade Points Quality Points Repeat
+CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00
+EC 133 - Principles of Microeconomics 4.00 B+ 3.30 13.20
+Cumulative GPA 3.900 Cumulative Credits Earned 8.00 Cumulative Quality Points Earned 29.20
+`;
+
+/* fail on any script error or blocked request, including CSP violations */
+test.beforeEach(async ({ page }, info) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  info.errors = errors;
+});
+test.afterEach(async ({}, info) => {
+  expect(info.errors, 'console errors').toEqual([]);
+});
+
+for (const path of PAGES) {
+  test(`${path} loads and fits the screen`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('h1')).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0);
+  });
+}
+
+test('hero points to the transcript upload and Your plan', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.cta__btn')).toHaveAttribute('href', /plan\.html/);
+  await page.locator('.cta__btn').click();
+  await expect(page).toHaveURL(/plan\.html/);
+  await expect(page.locator('#tx-file')).toBeAttached();
+});
+
+test('map draws every program and search opens one', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#map').scrollIntoViewIfNeeded();
+  expect(await page.locator('#chart .dot').count()).toBeGreaterThan(90);
+  await page.locator('#find').fill('Economics');
+  await page.locator('#find-list [role="option"]').first().click();
+  await expect(page.locator('#readout-panel')).toBeVisible();
+  await expect(page.locator('#readout')).toContainText('Economics');
+});
+
+test('a transcript is read in the browser and its courses are kept', async ({ page }) => {
+  await page.goto('/plan.html');
+  await page.locator('#tx-file').setInputFiles({ name: 'transcript.txt', mimeType: 'text/plain', buffer: Buffer.from(TRANSCRIPT) });
+  await expect(page.locator('#tx-out')).toContainText('Computer Science');
+  await page.locator('[data-tx="use"]').click();
+  const taken = await page.evaluate(() => JSON.parse(localStorage.getItem('colbymajorguide.taken') || '[]'));
+  expect(taken).toEqual(expect.arrayContaining(['CS 231', 'EC 133']));
+});
+
+test('privacy page deletes everything the site saved', async ({ page }) => {
+  await page.goto('/privacy.html');
+  await page.evaluate(() => { localStorage.setItem('colbymajorguide.taken', '["CS 231"]'); localStorage.setItem('other', 'keep'); });
+  await page.locator('#wipe').click();
+  await expect(page.locator('#wipe-out')).toContainText('deleted');
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['other']);
+});
