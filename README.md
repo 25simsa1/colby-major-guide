@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 ColbyMajorGuide
+# ColbyMajorGuide
 
 ### Every path through Colby College, on one interactive map.
 
@@ -29,14 +29,14 @@ Answering those meant cross-reading dozens of department pages by hand.
 
 ## What ColbyMajorGuide does
 
-| | Feature | What it does |
-|---|---|---|
-| 🗺️ | **The map** | All 101 programs as one network: three tinted divisions, a dot per program sized by how connected it is, and **397 requirement links** between programs that share a required course. 86 of those cross a division boundary. Pan, pinch-zoom, search, and open any program's four-year route. |
-| 📄 | **Transcript upload** | Drop in your Workday unofficial transcript (PDF). It's parsed **entirely in your browser**: the site finds the programs you've declared, how far along you are in each, and which other programs you're closest to. |
-| ✅ | **Requirement engine** | Turns catalogue prose like *"two 300-level biology electives from 320, 323, 345"* into slots that any matching course can fill, and ticks off the all-College requirements (Arts, Humanities, Quantitative, Writing…) using designations for **1,194 courses**. |
-| 🗓️ | **Four-year planner** | Drag the courses you still need into terms, see what's left, and share the plan as a link. Nothing is stored on a server. |
-| 🔒 | **Privacy by construction** | There's no backend. Every page ships a Content Security Policy with `connect-src 'none'`, so the browser *cannot* send your data anywhere, even by accident. A privacy page explains exactly what's saved on your device and deletes it in one click. |
-| 📱 | **Works on phones** | Responsive down to 375px, with a bottom-sheet program card, touch pan and zoom, and automated checks that no page scrolls sideways. |
+| Feature | What it does |
+|---|---|
+| **The map** | All 101 programs as one network: three tinted divisions, a dot per program sized by how connected it is, and **397 requirement links** between programs that share a required course. 86 of those cross a division boundary. Pan, pinch-zoom, search, and open any program's four-year route. |
+| **Transcript upload** | Drop in your Workday unofficial transcript (PDF). It's parsed **entirely in your browser**: the site finds the programs you've declared, how far along you are in each, and which other programs you're closest to. |
+| **Requirement engine** | Turns catalogue prose like *"two 300-level biology electives from 320, 323, 345"* into slots that any matching course can fill, and ticks off the all-College requirements (Arts, Humanities, Quantitative, Writing…) using designations for **1,194 courses**. |
+| **Four-year planner** | Drag the courses you still need into terms, see what's left, and share the plan as a link. Nothing is stored on a server. |
+| **Privacy by construction** | There's no backend. Every page ships a Content Security Policy with `connect-src 'none'`, so the browser *cannot* send your data anywhere, even by accident. A privacy page explains exactly what's saved on your device and deletes it in one click. |
+| **Works on phones** | Responsive down to 375px, with a bottom-sheet program card, touch pan and zoom, and automated checks that no page scrolls sideways. |
 
 ## Engineering highlights
 

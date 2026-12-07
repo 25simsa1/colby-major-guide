@@ -1245,6 +1245,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .map__search {
   top: var(--space-md); right: var(--space-md);
+  z-index: 4;   /* above the program card, so suggestions stay visible while one is open */
   width: min(27rem, calc(100% - 2 * var(--space-md)));     /* the program card's width */
   border-radius: 4px; padding: 0;
 }
@@ -1265,6 +1266,7 @@ p { margin: 0; text-wrap: pretty; }
   border-top: 1px solid var(--rule); max-height: min(22rem, 50svh); overflow-y: auto;
 }
 .find-list[hidden] { display: none; }
+.map__search:has(.find-list:not([hidden])) { background: var(--ground); }
 .find-list li {
   display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; align-items: center;
   padding: 0.5rem 0.75rem; border-radius: 10px; cursor: pointer;
