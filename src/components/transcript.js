@@ -90,7 +90,7 @@ import { parseTranscript, standing } from './transcript-parse.js';
   function show(text) {
     var r = parseTranscript(text);
     if (!r.courses.length && !r.declared.length) {
-      out.innerHTML = '<p class="tx-note">No courses found in that. It reads the unofficial transcript Workday gives you as a PDF, or its text pasted in.</p>';
+      out.innerHTML = '<p class="tx-note">No courses found in that. Only the <b>unofficial</b> transcript from Workday works, as its PDF or its text pasted in. Official transcripts can&rsquo;t be read.</p>';
       last = null;
       return;
     }

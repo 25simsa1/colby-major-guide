@@ -462,6 +462,16 @@ p { margin: 0; text-wrap: pretty; }
   text-transform: uppercase; color: var(--ink-3); text-align: right; white-space: nowrap;
   font-variation-settings: "wdth" 88;
 }
+/* a row's open card: the map's program card, set into the list */
+.entry[aria-expanded="true"] { background: var(--ground-2); border-bottom-color: transparent; }
+.entry__card {
+  background: var(--ground-2); border-bottom: 1px solid var(--rule);
+  padding: 0 var(--space-xs) var(--space-lg) calc(1.1rem + var(--space-md) + var(--space-xs));
+}
+.entry__card .pgm__tag, .entry__card .pgm > h2 { display: none; }   /* the row above already names it */
+.entry__card .pgm__dept { margin-top: 0; }
+.entry__card .pgm__note { max-width: 70ch; }
+.entry__map { margin-top: var(--space-lg); }
 @media (max-width: 1000px) {
   .entry { grid-template-columns: 1.1rem minmax(0, 1fr) 6.5rem; }
   .entry__cell { display: none; }
@@ -597,6 +607,29 @@ p { margin: 0; text-wrap: pretty; }
   background: var(--colby); color: var(--ground);
 }
 .code[data-done="yes"]::after { content: "\00a0\2713"; }
+/* a number with a course name behind it: dotted underline says "hover me" */
+.code[data-title] {
+  cursor: help;
+  text-decoration: underline dotted color-mix(in oklch, currentColor 55%, transparent);
+  text-underline-offset: 0.22em;
+  transition: background var(--dur-micro) var(--ease-out);
+}
+.code[data-title]:hover, .code[data-title]:focus-visible { background: var(--signal-wash); color: var(--ink); }
+.code[data-title]:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.code-tip {
+  position: fixed; z-index: calc(var(--z-nav) + 1); max-width: min(20rem, calc(100vw - 16px));
+  padding: var(--space-xs) var(--space-sm); border-radius: 6px;
+  background: var(--ink); color: var(--ground);
+  font-family: var(--font-sign); font-size: var(--text-sm); line-height: 1.4;
+  box-shadow: 0 6px 20px color-mix(in oklch, var(--ink) 30%, transparent);
+  pointer-events: none;
+}
+.code-tip[hidden] { display: none; }
+.code-tip p { margin: 0; }
+.code-tip p + p { margin-top: var(--space-2xs); }
+.code-tip__note { font-size: var(--text-xs); opacity: 0.8; }
+.code-tip b { font-family: var(--font-code); font-weight: 700; margin-right: 0.5em; color: var(--signal-deep); }
+@media (forced-colors: active) { .code-tip { border: 1px solid CanvasText; } }
 .pgm__progress {
   margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--colby); font-weight: 600;
 }
@@ -870,6 +903,12 @@ p { margin: 0; text-wrap: pretty; }
 .planner .pick i { font: 600 0.66rem/1 var(--font-sign); font-style: normal; color: var(--colby); }
 .planner .pick em { font: 400 0.66rem/1 var(--font-sign); font-style: normal; color: var(--ink-3); margin-left: auto; }
 .planner .pick[data-wanted="yes"] { font-weight: 700; }
+.planner .pick:disabled { cursor: not-allowed; opacity: 0.5; border-color: transparent; background: transparent; }
+.planner__msg:empty { display: none; }
+.planner__msg {
+  margin: 0 0 var(--space-sm); padding: var(--space-xs) var(--space-sm); border-left: 3px solid var(--terr-hum);
+  background: var(--terr-hum-wash); color: var(--ink); font-size: var(--text-sm);
+}
 .planner .pick__none { font-size: var(--text-sm); color: var(--ink-3); padding: 0.4rem; }
 
 /* ======================= print =======================
@@ -1563,6 +1602,13 @@ p { margin: 0; text-wrap: pretty; }
 .mycourse__for { font-size: var(--text-xs); color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mycourse__drop { border: 0; background: none; color: var(--ink-3); font-size: 1.1rem; cursor: pointer; line-height: 1; }
 .mycourse__drop:hover { color: var(--ink); }
+.mycourse__lock { display: grid; place-items: center; color: var(--ink-3); cursor: help; }
+.mycourse__lock svg { width: 0.85rem; height: 0.85rem; fill: currentColor; stroke: currentColor; stroke-width: 2.4; }
+.mycourse__lock svg path { fill: none; }
+/* plain-text codes in Your plan get the same "hover me" underline as the program card */
+.mycourse__code[data-title], .took[data-title] {
+  cursor: help; text-decoration: underline dotted color-mix(in oklch, currentColor 55%, transparent); text-underline-offset: 0.22em;
+}
 .req__from { color: var(--colby); font-weight: 600; }
 
 /* ======================= simpler plan page ======================= */
@@ -1570,6 +1616,13 @@ p { margin: 0; text-wrap: pretty; }
 .planner { padding-block: 0 var(--space-3xl); }
 .phase__hint { margin: calc(-1 * var(--space-xs)) 0 var(--space-md); font-size: var(--text-sm); color: var(--ink-3); }
 .tx__in { grid-template-columns: minmax(0, 40rem); }
+/* once a transcript is read, its result and "Use this transcript" sit beside the upload box */
+@media (min-width: 781px) {
+  .plan .tx:has(#tx-out:not(:empty)) { grid-template-columns: minmax(0, 32rem) minmax(0, 1fr); align-items: start; }
+  .plan .tx:has(#tx-out:not(:empty)) .tx__in { grid-template-columns: minmax(0, 1fr); }
+}
+.tx-actions [data-tx="use"] { font-size: var(--text-lg); padding: 0.95rem 1.6rem; border-radius: 6px; }
+.tx-actions [data-tx="use"]:hover { opacity: 0.88; }
 .tx-other { margin-top: var(--space-sm); }
 .tx-other > summary { cursor: pointer; font-size: var(--text-sm); color: var(--colby); text-decoration: underline; text-underline-offset: 3px; width: max-content; }
 .tx-other[open] > summary { margin-bottom: var(--space-sm); }
@@ -1577,6 +1630,19 @@ p { margin: 0; text-wrap: pretty; }
 .tx-other .taken { margin-top: var(--space-md); border: 1px solid var(--rule); border-radius: 10px; }
 .tx-other .taken__toggle { pointer-events: none; }
 .pcard__tally { font-size: var(--text-md); }
+.pcard__prog { display: flex; align-items: center; gap: var(--space-md); }
+.pcard__line { flex: 1; min-width: 0; display: grid; gap: var(--space-xs); }
+.ring { position: relative; width: 4.5rem; height: 4.5rem; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }   /* start the arc at twelve o'clock */
+.ring circle { fill: none; stroke-width: 3.5; }
+.ring__track { stroke: var(--ground-3); }
+.ring__fill { stroke: var(--colby); stroke-linecap: round; transition: stroke-dasharray var(--dur-long) var(--ease-out); }
+.ring__fill[stroke-dasharray^="0 "] { stroke: none; }   /* a round cap would draw a dot at 0% */
+.ring span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 var(--text-md)/1 var(--font-code); font-variant-numeric: tabular-nums; color: var(--ink);
+}
+@media (forced-colors: active) { .ring__fill { stroke: Highlight; } .ring__track { stroke: GrayText; } }
 .pcard__next { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--ink-2); }
 .pcard__next span { display: inline-block; margin-right: 0.5rem; font: 700 0.68rem/1 var(--font-code); letter-spacing: 0.06em; text-transform: uppercase; color: var(--colby); }
 .pcard__more { margin-top: var(--space-sm); }

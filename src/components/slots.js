@@ -91,17 +91,50 @@ function slotsIn(text, table, home) {
   return out;
 }
 
+/* "A 400-level senior seminar", "one economics senior seminar", "at least two 300-level
+   research seminars": a seminar the route asks for without naming its number. Becomes a
+   slot like any other, flagged seminar. A senior seminar with no level is 400-level. A
+   seminar the sentence names right after ("seminar (EN 493)") is already a course, and
+   "a single course may count for ... a seminar" is a rule, not a requirement. */
+var SEM = /\b(a|an|one|two|three|the)\b((?: (?:single|advanced|elective|research|senior|capstone|[1-4]00-level|[1-4]00- or [1-4]00-level|[\w-]+(?= senior| seminar| research| capstone)))*) (seminars?)\b([^.;]{0,60})/gi;
+function seminarsIn(text, table, home) {
+  var out = [], m;
+  SEM.lastIndex = 0;
+  while ((m = SEM.exec(text)) !== null) {
+    var words = m[2].toLowerCase(), tail = m[4];
+    if (/\bsingle\b/.test(words) || /^\s*(at once|requirement)/i.test(tail)) continue;
+    if (/^[^.]{0,30}\b[A-Z]{2} \d{3}/.test(tail)) continue;           /* named right after */
+    if (/\b[A-Z]{2} \d{3}[A-Z]?,?\s*$/.test(text.slice(0, m.index))) continue;   /* "EN 493, the senior seminar" */
+    if (/count for[^.]*$/i.test(text.slice(Math.max(0, m.index - 40), m.index))) continue;
+    var prefixes = [];
+    Object.keys(table).forEach(function (w) {
+      if (new RegExp('\\b' + w + '\\b').test(words) && prefixes.indexOf(table[w]) === -1) prefixes.push(table[w]);
+    });
+    if (!prefixes.length && home) prefixes.push(home);
+    var lv = levelOf(m[2] + ' ' + tail);
+    var span = /([1-4])00- or ([1-4])00-level/.exec(words);              /* "300- or 400-level" */
+    if (span) lv = { min: +span[1] * 100, max: +span[2] * 100 + 99 };
+    if (!lv.min && /senior/.test(words)) lv = { min: 400, max: 999 };
+    var n = NUM[m[1].toLowerCase()] || 1;
+    out.push({ label: m[0].replace(tail, '').trim(), n: n, prefixes: prefixes, min: lv.min, max: lv.max, seminar: true });
+  }
+  return out;
+}
+
 export function deriveSlots(programs) {
   var all = Object.create(null);
   programs.forEach(function (p) {
     var list = [], home = homePrefix(p);
-    p.path.forEach(function (s) { list = list.concat(slotsIn(strip(s.what), DEPTS, home)); });
+    p.path.forEach(function (s) {
+      var text = strip(s.what);
+      list = list.concat(slotsIn(text, DEPTS, home), seminarsIn(text, DEPTS, home));
+    });
     /* routes restate a requirement across years ("begin the four upper courses" ...
        "finish the four courses numbered 228 and above"): same count and department is
        one requirement, and the narrower wording is the precise one */
     var kept = [];
     list.forEach(function (sl) {
-      var twin = kept.find(function (k) { return k.n === sl.n && k.prefixes.join() === sl.prefixes.join() && !k.list && !sl.list; });
+      var twin = kept.find(function (k) { return k.n === sl.n && k.prefixes.join() === sl.prefixes.join() && !k.list && !sl.list && !k.seminar === !sl.seminar; });
       if (!twin) kept.push(sl);
       else if (sl.max - sl.min < twin.max - twin.min) kept[kept.indexOf(twin)] = sl;
     });
@@ -115,7 +148,8 @@ export function fits(slot, code) {
   if (!m) return false;
   if (slot.list) return slot.list.indexOf(m[1] + ' ' + m[2]) !== -1;
   if (slot.not && slot.not.indexOf(m[1] + ' ' + m[2]) !== -1) return false;
-  return slot.prefixes.indexOf(m[1]) !== -1 && +m[2] >= slot.min && +m[2] <= slot.max;
+  /* a seminar the route ties to no department takes one from any */
+  return (!slot.prefixes.length || slot.prefixes.indexOf(m[1]) !== -1) && +m[2] >= slot.min && +m[2] <= slot.max;
 }
 
 /* Count one program: named courses first, then the open slots, tightest slot
