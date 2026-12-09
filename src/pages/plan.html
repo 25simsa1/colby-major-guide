@@ -58,8 +58,8 @@
         <label class="tx__drop">
           <input type="file" id="tx-file" accept="application/pdf,.pdf,text/plain,.txt">
           <span class="tx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span>
-          <b>Drop your transcript here</b>
-          <span>The unofficial transcript PDF from Workday.</span>
+          <b>Drop your <u>unofficial</u> transcript here</b>
+          <span>Only the unofficial transcript PDF from Workday works. Official transcripts can&rsquo;t be read.</span>
           <span class="tx__cta">Choose a PDF</span>
         </label>
       </div>
@@ -68,7 +68,7 @@
     <details class="tx-other">
       <summary>Other ways to add courses</summary>
       <div class="tx__paste">
-        <p class="tx-other__label">Paste your transcript text</p>
+        <p class="tx-other__label">Paste your unofficial transcript text</p>
           <label class="sr-only" for="tx-text">Transcript text</label>
           <textarea id="tx-text" rows="6" placeholder="CS 231 - Data Structures and Algorithms 4.00 A 4.00 16.00"></textarea>
           <button type="button" class="planner__btn" id="tx-read">Read it</button>
@@ -111,8 +111,8 @@
       </div>
     </div>
 
-    <h3 class="phase" data-reveal="3"><span>3</span>What&rsquo;s left</h3>
-    <p class="step__wait" data-reveal-only="2">Add a major above, even one you&rsquo;re only thinking about, and what&rsquo;s left shows up here.</p>
+    <h3 class="phase" data-reveal="3"><span>3</span>Your progress</h3>
+    <p class="step__wait" data-reveal-only="2">Add a major above, even one you&rsquo;re only thinking about, and your progress shows up here.</p>
     <div id="plan-out" data-reveal="3"></div>
 
     <div class="reqs" data-reveal="3">
@@ -130,6 +130,7 @@
     <input class="planner__link" id="planner-share-out" hidden readonly aria-label="A link containing your plan">
 
     <div class="pbank" id="planner-bank"></div>
+    <p class="planner__msg" id="planner-msg" role="status"></p>
     <div id="planner-grid"></div>
     <div id="planner-sum"></div>
 

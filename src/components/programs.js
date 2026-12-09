@@ -1,5 +1,6 @@
 /* ColbyMajorGuide: the index of programs (programs.html). Every program by division,
- * filtered by the search box; a row opens that program on the map. */
+ * filtered by the search box; a row opens that program's card beneath it, and the
+ * card links on to the map. */
 
 (function () {
   'use strict';
@@ -9,6 +10,7 @@
   var KIND_WORD = { major: 'Major', conc: 'Concentration', joint: 'Joint major', minor: 'Minor' };
   var KIND_PLURAL = { major: 'majors', conc: 'concentrations', joint: 'joint majors', minor: 'minors' };
   var query = '';
+  var openId = null;      /* the one program whose card is open */
 
   function plainText(html) {
     var d = document.createElement('div');
@@ -84,7 +86,9 @@
       host.innerHTML = list.map(function (p) {
         var start = codeList(stageCodes(p, 0));
         var end = codeList(stageCodes(p, p.path.length - 1));
-        return '<button class="entry" type="button" data-div="' + p.div + '" data-goto="' + p.id + '">' +
+        var open = p.id === openId;
+        return '<button class="entry" type="button" data-div="' + p.div + '" data-open="' + p.id + '"' +
+          ' aria-expanded="' + open + '" aria-controls="card-' + p.id + '">' +
           '<span class="entry__key"></span>' +
           '<span class="entry__name">' + p.name + '<small>' + p.dept + '</small></span>' +
           '<span class="entry__cell"><em>Starts with</em>' + (start || 'no fixed gateway') + '</span>' +
@@ -92,7 +96,9 @@
           '<span class="entry__kind">' + (API.progressOf(p.id).done
               ? '<span class="entry__prog">' + API.progressOf(p.id).done + '/' + API.progressOf(p.id).total + '</span>'
               : KIND_WORD[p.kind]) + '</span>' +
-          '</button>';
+          '</button>' +
+          (open ? '<div class="entry__card" id="card-' + p.id + '">' + API.cardHtml(p) +
+            '<p class="entry__map"><button type="button" class="planner__btn" data-goto="' + p.id + '">See it on the map &rarr;</button></p></div>' : '');
       }).join('');
     });
 
@@ -101,9 +107,27 @@
             : shown + ' of ' + PROGRAMS.length + ' programs · majors first, then minors';
   }
 
+  /* open one card, close the rest, keep focus on the row that was pressed */
+  function openCard(id, scroll) {
+    openId = openId === id ? null : id;
+    renderIndex();
+    var row = document.querySelector('.entry[data-open="' + id + '"]');
+    if (!row) return;
+    row.focus({ preventScroll: true });
+    if (scroll) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('.entry[data-goto]') : null;
-    if (b) API.focus(b.getAttribute('data-goto'));
+    if (!ev.target.closest) return;
+    var row = ev.target.closest('.entry[data-open]');
+    if (row) { openCard(row.getAttribute('data-open'), false); return; }
+    var go = ev.target.closest('.entry__card [data-goto]');
+    if (!go) return;
+    var id = go.getAttribute('data-goto');
+    /* "Shares requirements with": open that program here if it is in the list,
+       otherwise (and for "See it on the map") go to the map */
+    if (go.closest('.jump') && document.querySelector('.entry[data-open="' + id + '"]')) openCard(id, true);
+    else API.focus(id);
   });
 
   var findTimer = null;

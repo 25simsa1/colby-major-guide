@@ -578,50 +578,9 @@
   function renderReadout(id) {
     var p = byId[id];
     if (!p) return;
-    var jumps = (p.links || []).filter(function (t) { return byId[t]; });
-
-    var h = '<article class="pgm">';
-    h += '<p class="pgm__tag" data-div="' + p.div + '">' + DIV_WORD[p.div] + ' &middot; ' + KIND_WORD[p.kind] + '</p>';
-    h += '<h2 id="readout-h">' + p.name + '</h2>';
-    h += '<p class="pgm__dept">' + p.dept + '<br>' + p.size + '</p>';
-    h += '<p class="pgm__note">' + p.blurb + '</p>';
-
-    var pr = API.progressOf(id);
-    if (pr.done) {
-      h += '<p class="pgm__progress">You have finished ' + pr.done + ' of the ' + pr.total +
-           ' courses named on this route.</p>';
-    }
-
-    h += '<h3>The route</h3><ol class="route">';
-    var cmap = API.stageCodes(p);
-    p.path.forEach(function (s, si) {
-      var row = cmap[si] || [], k = 0;
-      var what = s.what.replace(/<span class="code">([^<]+)<\/span>/g, function (full, inner) {
-        var codes = row[k++];
-        var done = codes && codes.some(function (c) { return API.isTaken(c); });
-        return done ? '<span class="code" data-done="yes">' + inner + '</span>' : full;
-      });
-      h += '<li><span class="route__year">' + s.when + '</span><span class="route__what">' + what + '</span></li>';
-    });
-    h += '</ol>';
-
-    if (p.rules && p.rules.length) {
-      h += '<h3>What can lock you out</h3><ul class="gates">';
-      p.rules.forEach(function (r) { h += '<li>' + r + '</li>'; });
-      h += '</ul>';
-    }
-    if (jumps.length) {
-      h += '<h3>Shares requirements with ' + jumps.length + '</h3><div class="jump">';
-      jumps.forEach(function (t) {
-        h += '<button type="button" data-goto="' + t + '">' + byId[t].short + '</button>';
-      });
-      h += '</div>';
-    }
-    h += '<p class="pgm__more"><a href="plan.html">Plan your years around it &rarr;</a></p>';
-    h += '</article>';
-
-    readout.innerHTML = h;
+    readout.innerHTML = API.cardHtml(p);
     readout.scrollTop = 0;
+    API.hideTip();
   }
 
   /* the URL carries the selection, so a route can actually be sent to someone */
@@ -645,6 +604,7 @@
     selected = null;
     panel.hidden = true;
     readout.innerHTML = '';
+    API.hideTip();
     paint();
     writeUrl(null);
     if (was && nodeById[was].el && panel.contains(document.activeElement)) nodeById[was].el.focus({ preventScroll: true });

@@ -79,6 +79,10 @@
   function isFiller(code) { return !!fillerOf(code); }
   function fillerLabel(f) {
     var lv = f.slot.min ? (f.slot.max < 999 ? ' at the ' + f.slot.min + ' level' : ' numbered ' + f.slot.min + '+') : '';
+    if (f.slot.seminar) {
+      return (f.slot.min ? 'A ' + f.slot.min + (f.slot.max < 999 && f.slot.max - f.slot.min > 99 ? '+' : '') + '-level ' : 'A ') +
+        (f.slot.prefixes.length ? f.slot.prefixes.join('/') + ' ' : '') + 'seminar';
+    }
     return f.slot.list ? 'One ' + f.slot.prefixes[0] + ' course from a list' : 'Any ' + f.slot.prefixes.join('/') + ' course' + lv;
   }
   function display(code) { var f = fillerOf(code); return f ? fillerLabel(f) : code; }
@@ -123,14 +127,39 @@
     return out;
   }
 
+  /* Why a course cannot go in a term, or null if it can. Terms behind you are your
+     transcript's, a course you have taken is not taken twice, and JanPlan holds only
+     what the catalogue lists for January. */
+  function blockedFrom(code, key) {
+    var i = TERMS.map(function (t) { return t.key; }).indexOf(key), t = TERMS[i];
+    if (!t) return 'There is no such term.';
+    if (i < firstOpen()) return t.long + ' is already behind you, so it shows what you took and cannot be changed.';
+    var f = fillerOf(code);
+    if (!f && takenAlready(code)) return 'You have already taken ' + code + '.';
+    if (t.jan && (f || !API.janOk(code))) {
+      return (f ? 'An open requirement' : code) + ' cannot go in JanPlan: only courses the catalogue lists for January can.';
+    }
+    return null;
+  }
+  function takenAlready(code) {
+    if (API.isTaken(code)) return true;
+    var hist = API.history();
+    return Object.keys(hist).some(function (k) { return hist[k].indexOf(code) >= 0; });
+  }
+  function say(msg) { var m = el('planner-msg'); if (m) m.textContent = msg || ''; }
+
   function add(code, key) {
-    if (!ALL[code] && !isFiller(code)) return;
+    if (!ALL[code] && !isFiller(code)) return false;
+    var why = blockedFrom(code, key);
+    say(why);
+    if (why) return false;
     var was = placedIn(code);
     if (was) terms[was.key].splice(terms[was.key].indexOf(code), 1);   /* a move, not a copy */
     terms[key].push(code);
     terms[key].sort();
     persist();
     draw();
+    return true;
   }
   function remove(code, key) {
     var i = terms[key].indexOf(code);
@@ -145,11 +174,12 @@
     var f = fillerOf(code);
     if (f) {
       var ok = levelYear(f.slot.min) <= term.year;
-      var w = ok ? null : (f.slot.min >= 400 ? 'seniors only' : f.slot.min >= 300 ? 'opens to juniors' : 'opens to sophomores');
+      var w = term.jan ? 'not a JanPlan course' : ok ? null : (f.slot.min >= 400 ? 'seniors only' : f.slot.min >= 300 ? 'opens to juniors' : 'opens to sophomores');
       return { warn: w, done: false, label: w };
     }
     var warn = null, done = API.isTaken(code);
-    if (!openInYear(code, term.year)) {
+    if (term.jan && !API.janOk(code)) warn = 'not a JanPlan course';
+    else if (!openInYear(code, term.year)) {
       var lv = levelOf(code);
       warn = lv >= 400 ? 'seniors only' : lv >= 300 ? 'opens to juniors' : 'opens to sophomores';
     }
@@ -168,15 +198,14 @@
     var n = notesFor(code, term), f = fillerOf(code);
     if (f) {
       return '<li><button type="button" class="pchip pchip--fill" data-code="' + esc(code) + '" data-term="' + esc(key) + '"' +
-        (n.warn ? ' data-warn="yes"' : '') + ' title="' + esc(f.slot.label + ' (' + plain(API.byId[f.pid].short || API.byId[f.pid].name) + '). Click to remove.') + '">' +
+        (n.warn ? ' data-warn="yes"' : '') + API.tipAttr([], [f.slot.label + ' (' + plain(API.byId[f.pid].short || API.byId[f.pid].name) + ')', n.warn, 'Click to remove']) + '>' +
         esc(fillerLabel(f)) + (n.label ? '<i>' + esc(n.label) + '</i>' : '') + '</button></li>';
     }
     var owners = (ALL[code] || []).length;
     return '<li><button type="button" class="pchip" data-code="' + esc(code) + '" data-term="' + esc(key) + '"' +
       (n.warn ? ' data-warn="yes"' : '') + (n.done ? ' data-done="yes"' : '') +
-      ' title="' + esc(code + ' is named by ' + owners + ' program' + (owners === 1 ? '' : 's') +
-        (n.warn ? '. ' + n.warn : '') + (n.done ? '. You have already done it' : '') +
-        '. Click to remove.') + '">' +
+      API.tipAttr([code], ['Named by ' + owners + ' program' + (owners === 1 ? '' : 's'),
+        n.warn, n.done ? 'You have already done it' : '', 'Click to remove']) + '>' +
       esc(code) + (n.label ? '<i>' + esc(n.label) + '</i>' : '') + '</button></li>';
   }
 
@@ -188,6 +217,11 @@
     if (last >= 0) return last + 1;
     var yrIdx = PLAN.yearIndex();
     return yrIdx > 0 ? yrIdx * 3 : 0;
+  }
+
+  function tookSpan(c) {
+    var t = API.tipAttr([c]);
+    return t ? '<span class="took" tabindex="0"' + t + '>' + esc(c) + '</span>' : esc(c);
   }
 
   function draw() {
@@ -203,7 +237,7 @@
         var took = [];
         ts.forEach(function (t) { took = took.concat(hist[t.key] || []); });
         h += '<section class="pyear pyear--done"><h4>Year ' + y + ' &middot; done</h4>' +
-             (took.length ? '<p class="pyear__took">' + took.map(esc).join(', ') + '</p>' : '') + '</section>';
+             (took.length ? '<p class="pyear__took">' + took.map(tookSpan).join(', ') + '</p>' : '') + '</section>';
         return;
       }
       h += '<section class="pyear"><h4>Year ' + y + '</h4><div class="pterms">';
@@ -212,7 +246,7 @@
           var past = hist[t.key] || [];
           h += '<div class="pterm pterm--past' + (t.jan ? ' pterm--jan' : '') + '">' +
                '<header><span class="pterm__name">' + t.label + '</span><span class="pterm__n">done</span></header>' +
-               '<p class="pyear__took">' + (past.length ? past.map(esc).join(', ') : '&nbsp;') + '</p></div>';
+               '<p class="pyear__took">' + (past.length ? past.map(tookSpan).join(', ') : '&nbsp;') + '</p></div>';
           return;
         }
         var list = terms[t.key];
@@ -317,7 +351,7 @@
         var f = fillerOf(it.code);
         h += '<li><button type="button" class="pchip' + (f ? ' pchip--fill' : '') + '" draggable="true" data-bank="' + esc(it.code) + '"' +
              (armed === it.code ? ' aria-pressed="true"' : '') +
-             (f ? ' title="' + esc(f.slot.label) + '"' : it.alts ? ' title="Any one of ' + esc(it.alts.join(', ')) + '. Placed as ' + esc(it.code) + '; swap it in the term if you pick another."' : '') + '>' +
+             (f ? API.tipAttr([], [f.slot.label]) : it.alts ? API.tipAttr(it.alts, ['Any one of these. Placed as ' + it.code + '; swap it in the term if you pick another.']) : API.tipAttr([it.code])) + '>' +
              esc(it.alts ? API.orList(it.alts) : display(it.code)) + '</button></li>';
       });
       h += '</ul></div>';
@@ -454,7 +488,8 @@
       return;
     }
 
-    var opts = TERMS.map(function (t) {
+    var open = firstOpen();
+    var opts = TERMS.filter(function (t, i) { return i >= open; }).map(function (t) {
       return '<option value="' + t.key + '"' + (t.key === suggestedTerm() ? ' selected' : '') + '>' +
              esc(t.long) + '</option>';
     }).join('');
@@ -466,7 +501,7 @@
     res.list.forEach(function (r) {
       var reasons = reasonsFor(r, res.year);
       h += '<li class="rec' + (r.overdue ? ' rec--late' : '') + (!r.openNow ? ' rec--shut' : '') + '">' +
-        '<button type="button" class="rec__add" data-rec="' + esc(r.code) + '">' + esc(r.code) + '</button>' +
+        '<button type="button" class="rec__add" data-rec="' + esc(r.code) + '"' + API.tipAttr([r.code]) + '>' + esc(r.code) + '</button>' +
         '<span class="rec__why">' + esc(sentence(reasons.join('; '))) + '.</span>' +
         '</li>';
     });
@@ -479,10 +514,10 @@
 
   /* the first term at or after your year with room in it, so the default is sensible */
   function suggestedTerm() {
-    var yrIdx = PLAN.yearIndex(), from = yrIdx >= 0 ? yrIdx + 1 : 1;
+    var yrIdx = PLAN.yearIndex(), from = yrIdx >= 0 ? yrIdx + 1 : 1, open = firstOpen();
     for (var i = 0; i < TERMS.length; i++) {
       var t = TERMS[i];
-      if (t.year < from || t.jan) continue;
+      if (i < open || t.year < from || t.jan) continue;
       if (terms[t.key].length < 4) return t.key;
     }
     return 'y' + from + 'f';
@@ -513,6 +548,7 @@
       API.coursesOf(id).forEach(function (c) { wanted[c] = true; });
     });
     hits.sort(function (a, b) {
+      if (term.jan && API.janOk(a) !== API.janOk(b)) return API.janOk(a) ? -1 : 1;
       var wa = wanted[a] ? 0 : 1, wb = wanted[b] ? 0 : 1;
       if (wa !== wb) return wa - wb;
       return a < b ? -1 : a > b ? 1 : 0;
@@ -524,11 +560,12 @@
     hits.forEach(function (c) {
       var where = placedIn(c);
       var n = notesFor(c, term);
+      var no = takenAlready(c) ? 'already taken' : term.jan && !API.janOk(c) ? 'not in JanPlan' : null;
       h += '<li><button type="button" class="pick" data-pick="' + esc(c) + '"' +
-        (wanted[c] ? ' data-wanted="yes"' : '') + '>' + esc(c) +
+        (no ? ' disabled' : '') + (wanted[c] ? ' data-wanted="yes"' : '') + API.tipAttr([c]) + '>' + esc(c) +
         (wanted[c] ? '<i>on your route</i>' : '') +
-        (where ? '<em>in ' + esc(where.label.toLowerCase()) + ' of year ' + where.year + '</em>' : '') +
-        (n.label && !where ? '<em>' + esc(n.label) + '</em>' : '') +
+        (no ? '<em>' + no + '</em>' : where ? '<em>in ' + esc(where.label.toLowerCase()) + ' of year ' + where.year + '</em>' : '') +
+        (n.label && !where && !no ? '<em>' + esc(n.label) + '</em>' : '') +
         '</button></li>';
     });
     el('pick-list').innerHTML = h;
@@ -604,7 +641,7 @@
   el('pick-list').addEventListener('click', function (ev) {
     if (!ev.target || !ev.target.closest) return;
     var b = ev.target.closest('[data-pick]');
-    if (!b || !picking) return;
+    if (!b || b.disabled || !picking) return;
     add(b.dataset.pick, picking);
     drawPicks();
     el('pick-find').focus();

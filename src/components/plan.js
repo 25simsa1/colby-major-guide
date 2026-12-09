@@ -255,8 +255,13 @@
     if (!courses.length && !slots.length) {
       h += '<p class="pcard__none">This major&rsquo;s requirements aren&rsquo;t specific courses. See them in full on the map.</p>';
     } else {
-      h += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
-      h += '<p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> done</p>';
+      h += '<div class="pcard__prog">' +
+        '<div class="ring" role="img" aria-label="' + pct + '% done">' +
+          '<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring__track" cx="18" cy="18" r="15.5"/>' +
+          '<circle class="ring__fill" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="' + pct + ' 100"/></svg>' +
+          '<span aria-hidden="true">' + pct + '%</span></div>' +
+        '<div class="pcard__line"><p class="pcard__tally"><b>' + pr.done + ' of ' + pr.total + '</b> courses done</p>' +
+        '<div class="bar"><span style="width:' + pct + '%"></span></div></div></div>';
       /* what is left is listed once, in the planner's bank below */
     }
 
@@ -365,7 +370,8 @@
     if (!host) return;
     var codes = API.taken();
     if (!codes.length) { host.innerHTML = ''; return; }
-    var h = '<ul class="mycourses">';
+    var h = '<ul class="mycourses">', hist = API.history(), inHistory = {};
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (c) { inHistory[c] = true; }); });
     codes.forEach(function (c) {
       var tags = API.tagsOf(c), placedIt = API.isPlaced(c);
       var counts = plan.programs.filter(function (id) {
@@ -373,11 +379,15 @@
         return API.coursesOf(id).indexOf(c) !== -1 || API.coursesOf(id).indexOf(c.replace(/[A-Z]+$/, '')) !== -1 ||
                pr.fills.some(function (f) { return f.code === c; });
       }).map(function (id) { return plain(API.byId[id].short || API.byId[id].name); });
-      h += '<li><span class="mycourse__code">' + esc(c) + '</span>' +
+      var fromTx = inHistory[c];
+      h += '<li><span class="mycourse__code"' + API.tipAttr([c]) + (API.titleOf(c) ? ' tabindex="0"' : '') + '>' + esc(c) + '</span>' +
         '<span class="mycourse__tags">' + (placedIt ? '<i class="tag tag--ap">AP / exam</i>' : '') +
         (placedIt ? '' : tags.map(function (t) { return '<i class="tag" title="' + esc(TAG_NAME[t] || t) + '">' + esc(t) + '</i>'; }).join('')) + '</span>' +
         '<span class="mycourse__for">' + (counts.length ? esc(counts.join(', ')) : '') + '</span>' +
-        '<button type="button" class="mycourse__drop" data-uncourse="' + esc(c) + '" aria-label="Remove ' + esc(c) + '">&times;</button></li>';
+        /* a course your transcript says you took stays: it is your record, not a plan */
+        (fromTx ? '<span class="mycourse__lock" tabindex="0" data-title="From your transcript, so it cannot be removed" aria-label="From your transcript, cannot be removed">' +
+                  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none"/></svg></span>'
+                : '<button type="button" class="mycourse__drop" data-uncourse="' + esc(c) + '" aria-label="Remove ' + esc(c) + '">&times;</button>') + '</li>';
     });
     host.innerHTML = '<h4 class="mycourses__head">Your courses <span>' + codes.length + '</span></h4>' +
       '<p class="mycourses__hint">Letters show which College requirement a course counts toward.</p>' + h + '</ul>';

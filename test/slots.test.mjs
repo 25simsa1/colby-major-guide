@@ -43,3 +43,15 @@ test('a choice of courses is one requirement', () => {
   assert.equal(pr.total, 2);
   assert.equal(pr.done, 1);
 });
+
+test('a seminar the route asks for in words becomes a slot; one it names by number does not', () => {
+  const gov = SLOTS.gov.find((s) => s.seminar);
+  assert.ok(gov && fits(gov, 'GO 432') && !fits(gov, 'GO 332'), 'Government: a 400-level senior seminar');
+  const econ = SLOTS.econ.find((s) => s.seminar);
+  assert.ok(econ && fits(econ, 'EC 476'), 'a senior seminar with no level is 400-level');
+  assert.ok(SLOTS.econfin.some((s) => s.seminar) && SLOTS.econfin.some((s) => !s.seminar), 'a seminar is not merged into a same-sized elective');
+  assert.ok(!SLOTS.englit.some((s) => s.seminar), '"EN 493, the senior seminar" is already a named course');
+  const aas = SLOTS.aas.find((s) => s.seminar);
+  assert.ok(fits(aas, 'HI 351') && fits(aas, 'AA 410') && !fits(aas, 'AA 251'), '300- or 400-level, any department');
+  assert.ok(!SLOTS.religion.some((s) => s.seminar), '"a single course may count for ... seminar" is a rule');
+});

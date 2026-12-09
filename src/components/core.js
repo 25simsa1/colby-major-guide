@@ -5,6 +5,7 @@
 
 import { deriveSlots, progressWith } from './slots.js';
 import { areasFrom, tagsOf } from './areas.js';
+import { TITLES, JAN } from '../titles.js';
 
 (function () {
   'use strict';
@@ -192,11 +193,122 @@ import { areasFrom, tagsOf } from './areas.js';
     list.forEach(function (c) { if (CODE_SHAPE.test(c) && !taken[c]) { taken[c] = true; any = true; } });
     if (any) afterChange();
   }
-  function removeCourse(c) { if (taken[c]) { delete taken[c]; afterChange(); } }
+  /* a course your transcript records is your record: only "start over" clears it */
+  function fromTranscript(c) { return Object.keys(history).some(function (k) { return history[k].indexOf(c) >= 0; }); }
+  function removeCourse(c) { if (taken[c] && !fromTranscript(c)) { delete taken[c]; afterChange(); } }
   function afterChange() {
     persist();
     listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
+
+  /* The program card: the map's overlay and the index's open row both show it. */
+  var KIND_WORD = { major: 'Major', conc: 'Concentration', joint: 'Joint major', minor: 'Minor' };
+  var DIV_WORD = { sci: 'Natural sciences', soc: 'Social sciences', hum: 'Humanities' };
+  function titleOf(c) { return Object.prototype.hasOwnProperty.call(TITLES, c) ? TITLES[c] : undefined; }
+  var JAN_SET = Object.create(null);
+  JAN.forEach(function (c) { JAN_SET[c] = true; });
+  /* Hover text for course codes: ' data-title="CS 231: Data Structures..."', plus any
+     note lines after it, or '' when there is nothing to say. Pass a code or a list. */
+  function tipAttr(codes, notes) {
+    var lines = [].concat(codes || []).filter(titleOf).map(function (c) { return c + ': ' + titleOf(c); })
+      .concat((notes || []).filter(Boolean));
+    return lines.length ? ' data-title="' + lines.join('\n').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '"' : '';
+  }
+  function cardHtml(p) {
+    var jumps = (p.links || []).filter(function (t) { return byId[t]; });
+
+    var h = '<article class="pgm">';
+    h += '<p class="pgm__tag" data-div="' + p.div + '">' + DIV_WORD[p.div] + ' &middot; ' + KIND_WORD[p.kind] + '</p>';
+    h += '<h2 id="readout-h">' + p.name + '</h2>';
+    h += '<p class="pgm__dept">' + p.dept + '<br>' + p.size + '</p>';
+    h += '<p class="pgm__note">' + p.blurb + '</p>';
+
+    var pr = progressOf(p.id);
+    if (pr.done) {
+      h += '<p class="pgm__progress">You have finished ' + pr.done + ' of the ' + pr.total +
+           ' courses named on this route.</p>';
+    }
+
+    h += '<h3>The route</h3><ol class="route">';
+    var cmap = stageCodeMap(p);
+    p.path.forEach(function (s, si) {
+      var row = cmap[si] || [], k = 0;
+      var what = s.what.replace(/<span class="code">([^<]+)<\/span>/g, function (full, inner) {
+        var codes = row[k++] || [];
+        var done = codes.some(function (c) { return isTaken(c); });
+        /* hover a bare number and see what course it is */
+        var tipped = tipAttr(codes);
+        return '<span class="code"' + (done ? ' data-done="yes"' : '') +
+          (tipped ? ' tabindex="0"' + tipped : '') + '>' + inner + '</span>';
+      });
+      h += '<li><span class="route__year">' + s.when + '</span><span class="route__what">' + what + '</span></li>';
+    });
+    h += '</ol>';
+
+    if (p.rules && p.rules.length) {
+      h += '<h3>What can lock you out</h3><ul class="gates">';
+      p.rules.forEach(function (r) { h += '<li>' + r + '</li>'; });
+      h += '</ul>';
+    }
+    if (jumps.length) {
+      h += '<h3>Shares requirements with ' + jumps.length + '</h3><div class="jump">';
+      jumps.forEach(function (t) {
+        h += '<button type="button" data-goto="' + t + '">' + byId[t].short + '</button>';
+      });
+      h += '</div>';
+    }
+    h += '<p class="pgm__more"><a href="plan.html">Plan your years around it &rarr;</a></p>';
+    h += '</article>';
+
+    return h;
+  }
+
+  /* Course-name tip for the numbers on a program card. One fixed element in <body>,
+     because the map's card scrolls inside itself and would clip anything inside it.
+     pointerover also fires on a tap, so phones get it too. */
+  var tip = document.createElement('div');
+  tip.className = 'code-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  function showTip(el) {
+    tip.textContent = '';
+    el.dataset.title.split('\n').forEach(function (line) {
+      var row = document.createElement('p');
+      var m = /^([A-Z]{2,3} \d{3}[A-Z]*): (.*)$/.exec(line);
+      if (m) {
+        var b = document.createElement('b');
+        b.textContent = m[1];
+        row.appendChild(b);
+        row.appendChild(document.createTextNode(m[2]));
+      } else {
+        row.className = 'code-tip__note';     /* "already done", "click to remove" */
+        row.textContent = line;
+      }
+      tip.appendChild(row);
+    });
+    tip.hidden = false;
+    tipAt = el;
+    placeTip();
+  }
+  var tipAt = null;      /* the code the tip belongs to */
+  function placeTip() {
+    if (!tipAt || !tipAt.isConnected) { hideTip(); return; }
+    var r = tipAt.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - 8));
+    var y = r.top - t.height - 8;
+    tip.style.left = x + 'px';
+    tip.style.top = (y < 8 ? r.bottom + 8 : y) + 'px';
+  }
+  function hideTip() { tip.hidden = true; tipAt = null; }
+  function tipTarget(ev) { return ev.target.closest && ev.target.closest('[data-title]'); }
+  document.addEventListener('pointerover', function (ev) { var el = tipTarget(ev); if (el) showTip(el); });
+  document.addEventListener('pointerout', function (ev) { if (tipTarget(ev)) hideTip(); });
+  document.addEventListener('focusin', function (ev) { var el = tipTarget(ev); if (el) showTip(el); });
+  document.addEventListener('focusout', hideTip);
+  /* capture: any scroller, the card's included. The tip follows its code. */
+  addEventListener('scroll', function () { if (tipAt) placeTip(); }, true);
+  addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hideTip(); });
 
   /* taken is reassigned on "clear all", so it is reached through accessors rather
      than handed out by reference. focus() is replaced by map.js on the home page;
@@ -232,6 +344,13 @@ import { areasFrom, tagsOf } from './areas.js';
     markPlaced: markPlaced,
     autoReqs: autoReqs,
     tagsOf: tagsOf,
+    /* "CS 231" -> "Data Structures and Algorithms", or undefined if the catalogue has none */
+    titleOf: titleOf,
+    tipAttr: tipAttr,
+    /* the catalogue lists it as running in JanPlan */
+    janOk: function (c) { return !!JAN_SET[c] || !!JAN_SET[String(c).replace(/[A-Z]+$/, '')]; },
+    cardHtml: cardHtml,
+    hideTip: hideTip,
     taken: function () { return Object.keys(taken).sort(); },
     takenCount: takenCount,
     add: addCourse,
