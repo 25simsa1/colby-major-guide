@@ -1747,8 +1747,8 @@ main > .datum:first-child { border-top: 0; }
 .res__faq summary { cursor: pointer; padding: var(--space-sm) 0; font-weight: 600; color: var(--ink); }
 .res__faq summary:hover { color: var(--colby); }
 .res__faq details p { padding-bottom: var(--space-sm); color: var(--ink-2); line-height: 1.65; }
-.res__return { max-width: 46rem; margin: var(--space-xl) auto 0; padding: var(--space-lg) var(--space-xl); background: var(--signal-wash); border: 1px solid var(--signal-deep); border-top: 4px solid var(--colby); border-radius: 6px; }
-.res__return .res__h { margin-top: 0; text-align: center; }
+.res__return { max-width: 46rem; margin: var(--space-2xl) auto 0; padding: var(--space-lg) var(--space-xl); background: var(--ground-2); border: 1px solid var(--rule); border-top: 3px solid var(--colby); border-radius: 4px; }
+.res__return .res__h { margin-top: 0; text-align: center; font-size: var(--text-2xl); }
 .res__return .res__steps { margin-inline: auto; max-width: 36rem; }
 .res__return > .spec { text-align: center; }
 @media (max-width: 40rem) { .res__return { padding: var(--space-md); } }

@@ -1,10 +1,10 @@
 /* ColbyMajorGuide: which all-College requirements a list of courses settles.
  * Pure: codes in, requirements out, from the designations the catalogue prints
- * (src/designations.js). AP placements and credit by exam are left out: the
+ * (src/courses.js). AP placements and credit by exam are left out: the
  * catalogue says they "may" count toward certain areas, which is the registrar's
  * call, not something a course number can settle. */
 
-import { DESIGNATIONS } from '../designations.js';
+import { DESIGNATIONS } from '../courses.js';
 
 /* "AR 101W" is listed as itself; a route's "AR 101" falls back to the base number */
 export function tagsOf(code) {

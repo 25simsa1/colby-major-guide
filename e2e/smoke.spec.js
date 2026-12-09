@@ -101,3 +101,21 @@ test('opening a program card keeps its row in place, with the card below it', as
   const card = page.locator('.entry__card');
   expect((await card.boundingBox()).y).toBeGreaterThan(before);
 });
+
+/* Every program whose size reads exactly "N courses" must count N. When a catalogue
+   update changes a route, fix the route's wording (see README, "Keeping the data up to
+   date") rather than adding to this list. */
+const COUNT_EXCEPTIONS = {
+  ptdic: 'the catalogue says 11 courses but lists 10',
+};
+test('every program counts the number of courses its size states', async ({ page }) => {
+  await page.goto('/plan.html');
+  const rows = await page.evaluate(() => window.CMG.programs.map((p) => ({
+    id: p.id, size: p.size, total: window.CMG.progressFor(p.id, [], () => null).total,
+  })));
+  const wrong = rows.filter((r) => {
+    const m = /^(\d+) courses\b/.exec(r.size.replace(/<[^>]+>/g, ''));
+    return m && +m[1] !== r.total && !COUNT_EXCEPTIONS[r.id];
+  }).map((r) => `${r.id}: counts ${r.total}, size says "${r.size}"`);
+  expect(wrong).toEqual([]);
+});

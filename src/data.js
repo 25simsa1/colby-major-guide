@@ -59,12 +59,12 @@ const PROGRAMS = [
   id: 'cs', name: 'Computer Science', short: 'Computer Science',
   div: 'sci', cluster: 'computing', kind: 'major', dept: 'Computer Science',
   excl: ['computing'],
-  size: 'Roughly 9 courses plus a 300→400 sequence',
+  size: '11 courses, including a 300→400 sequence',
   blurb: 'The department frames the subject as computational thinking: deconstructing a problem until it can be described as computable operations. Projects grow in scope within each course and across the major.',
   path: [
     { when: 'Year 1', what: 'One of the gateway courses, <span class="code">CS 151</span> Visual Media, <span class="code">CS 152</span> Science, <span class="code">CS 153</span> Smart Systems or <span class="code">CS 166</span>. Any of the 15X/16X courses opens the whole major, so pick by the domain you like.' },
-    { when: 'Year 2', what: '<span class="code">CS 231</span> Data Structures and Algorithms, <span class="code">CS 232</span> Computer Organization, and <span class="code">CS 251</span> or <span class="code">252</span> Data Analysis and Visualization. Add a 200-level mathematics or statistics course.' },
-    { when: 'Year 3', what: '<span class="code">CS 333</span> and a theory course, one of <span class="code">375</span>, <span class="code">376</span> or <span class="code">378</span>. Start the two-semester sequence with its 300-level half.' },
+    { when: 'Year 2', what: '<span class="code">CS 231</span> Data Structures and Algorithms, <span class="code">CS 232</span> Computer Organization, and <span class="code">CS 251</span> or <span class="code">252</span> Data Analysis and Visualization. Add one 200-level mathematics or statistics course.' },
+    { when: 'Year 3', what: '<span class="code">CS 333</span> and a theory course, one of <span class="code">375</span>, <span class="code">376</span> or <span class="code">378</span>. One more CS elective numbered 200 or above. Three CS courses numbered 300 or above, two of them the two-semester sequence: start it with its 300-level half.' },
     { when: 'Year 4', what: 'Close the sequence with its 400-level half. Honours students run <span class="code">CS 483</span>/<span class="code">484</span>, at least seven credits, ending in a paper and a colloquium.' }
   ],
   rules: [
@@ -84,7 +84,7 @@ const PROGRAMS = [
   blurb: 'The same spine as the CS major with the electives pinned to machine learning and intelligent systems, and a linear algebra requirement written into the degree rather than left to choice.',
   path: [
     { when: 'Year 1', what: '<span class="code">CS 15X</span> or <span class="code">16X</span>.' },
-    { when: 'Year 2', what: '<span class="code">CS 231</span>, <span class="code">232</span>, <span class="code">251</span> or <span class="code">252</span>, plus <span class="code">MA 253</span> Linear Algebra (take <span class="code">CS 252</span> if you go this way) or <span class="code">MA 274</span>.' },
+    { when: 'Year 2', what: '<span class="code">CS 231</span>, <span class="code">232</span>, <span class="code">251</span> or <span class="code">252</span>, plus <span class="code">MA 253</span> Linear Algebra (pair it with <span class="code">CS 252</span>) or <span class="code">MA 274</span>.' },
     { when: 'Year 3', what: '<span class="code">CS 310</span>, <span class="code">333</span>, <span class="code">343</span> Neural Networks, and a theory course from <span class="code">375</span>, <span class="code">376</span>, <span class="code">378</span>.' },
     { when: 'Year 4', what: 'The 400-level half of a two-semester AI-related sequence begun at the 300 level.' }
   ],
@@ -175,9 +175,9 @@ const PROGRAMS = [
   size: 'Six required physics courses, four maths/CS, three electives',
   blurb: 'From subatomic scales up to galaxies. The department deliberately keeps the major flexible: six fixed courses, then a wide elective menu including neurobiology, physical chemistry and numerical analysis.',
   path: [
-    { when: 'Year 1', what: '<span class="code">PH 141</span> Foundations of Mechanics (or <span class="code">143</span> Honors Physics) and <span class="code">PH 145</span> Electromagnetism and Optics, alongside single-variable calculus.' },
+    { when: 'Year 1', what: '<span class="code">PH 141</span> Foundations of Mechanics (or <span class="code">143</span>, the accelerated version) and <span class="code">PH 145</span> Electromagnetism and Optics, alongside single-variable calculus.' },
     { when: 'Year 2', what: '<span class="code">PH 241</span> and <span class="code">242</span> Modern Physics I and II, <span class="code">PH 250</span> Experiments in Modern Physics. Keep building the four maths/CS courses; at most one may be CS.' },
-    { when: 'Year 3', what: 'Three or more electives, at least two of them 300-level physics or astronomy, and at least one taken at Colby. <span class="code">PH 311</span>, <span class="code">321</span>, <span class="code">332</span>, <span class="code">431</span> are the graduate-school spine.' },
+    { when: 'Year 3', what: 'Three or more physics or astronomy electives, at least two of them 300-level, and at least one taken at Colby. Recommended for graduate school: <span class="code">PH 311</span>, <span class="code">321</span>, <span class="code">332</span>, <span class="code">431</span>.' },
     { when: 'Year 4', what: '<span class="code">PH 401</span> Senior Physics and Astronomy Seminar, required of all seniors. Honours adds <span class="code">PH 483</span>/<span class="code">484</span> and a written thesis.' }
   ],
   rules: [
@@ -225,12 +225,12 @@ const PROGRAMS = [
 {
   id: 'chem', name: 'Chemistry', short: 'Chemistry',
   div: 'sci', cluster: 'physical', kind: 'major', dept: 'Chemistry',
-  size: 'Around 13 courses including two years of seminar',
+  size: '15 courses, including the senior seminar',
   blurb: 'A full instrument-access major with analytical, environmental, inorganic, organic and physical specialists on the faculty. Every major does an independent research project that becomes their seminar talk.',
   path: [
     { when: 'Year 1', what: '<span class="code">CH 141</span> and <span class="code">142</span> General Chemistry, or <span class="code">CH 121</span>/<span class="code">122</span>, or the single-semester <span class="code">CH 147</span>. The department urges you to do this in first year for flexibility.' },
-    { when: 'Year 2', what: '<span class="code">CH 241</span> and <span class="code">242</span> Organic Chemistry, with <span class="code">MA 160</span>/<span class="code">165</span> and <span class="code">PH 141</span>/<span class="code">145</span> alongside.' },
-    { when: 'Year 3', what: '<span class="code">CH 341</span> and <span class="code">342</span> Physical Chemistry, two courses from <span class="code">261</span>/<span class="code">263</span>, <span class="code">362</span>/<span class="code">367</span>, <span class="code">411</span>, and two laboratory courses. Start the independent research project.' },
+    { when: 'Year 2', what: '<span class="code">CH 241</span> and <span class="code">242</span> Organic Chemistry, with <span class="code">MA 160</span> (or <span class="code">165</span>), <span class="code">PH 141</span> (or <span class="code">143</span>) and <span class="code">PH 145</span> alongside.' },
+    { when: 'Year 3', what: '<span class="code">CH 341</span> and <span class="code">342</span> Physical Chemistry; two courses from <span class="code">261</span>/<span class="code">263</span>, <span class="code">362</span>/<span class="code">367</span>, <span class="code">411</span>; two laboratory courses from <span class="code">321</span>, <span class="code">351</span>, <span class="code">367L</span>, <span class="code">413</span>, <span class="code">442</span>, <span class="code">452</span> (452 alone can serve as both). Start the independent research project.' },
     { when: 'Year 4', what: '<span class="code">CH 493</span> and <span class="code">494</span> Seminar, required of all senior majors. Juniors are encouraged to attend.' }
   ],
   rules: [
@@ -244,11 +244,11 @@ const PROGRAMS = [
 {
   id: 'biochem', name: 'Chemistry: Biochemistry &amp; Molecular Biology', short: 'Chem · Biochem',
   div: 'sci', cluster: 'life', kind: 'conc', dept: 'Chemistry',
-  size: 'Around 14 courses across two departments',
+  size: '15 courses across two departments',
   blurb: 'The chemistry-side route into biochemistry. Biochemistry courses are cross-listed in both biology and chemistry, but Colby is strict about which major they count toward.',
   path: [
     { when: 'Year 1', what: '<span class="code">CH 141</span>/<span class="code">142</span> (or <span class="code">121</span>/<span class="code">122</span>, or <span class="code">147</span>) and <span class="code">BI 163</span> Cellular Basis of Life.' },
-    { when: 'Year 2', what: '<span class="code">CH 241</span> and <span class="code">242</span>; <span class="code">MA 160</span>/<span class="code">165</span>; <span class="code">PH 141</span>/<span class="code">145</span>.' },
+    { when: 'Year 2', what: '<span class="code">CH 241</span> and <span class="code">242</span>; <span class="code">MA 160</span> (or <span class="code">165</span>); <span class="code">PH 141</span> (or <span class="code">143</span>) and <span class="code">PH 145</span>.' },
     { when: 'Year 3', what: '<span class="code">CH 341</span>; <span class="code">BC 367</span> and <span class="code">368</span>, both with laboratory; <span class="code">BI 279</span> with laboratory.' },
     { when: 'Year 4', what: '<span class="code">BC 378</span>, plus <span class="code">CH 493</span> and <span class="code">494</span> Seminar.' }
   ],
@@ -261,12 +261,12 @@ const PROGRAMS = [
 {
   id: 'chemenv', name: 'Chemistry: Environmental Science', short: 'Chem · Environmental',
   div: 'sci', cluster: 'earthenv', kind: 'conc', dept: 'Chemistry',
-  size: 'Around 14 courses',
+  size: '15 courses',
   blurb: 'Chemistry with the analytical and environmental sequence made compulsory. Note that it is a chemistry degree, not an environmental studies one, and the two are mutually exclusive.',
   path: [
     { when: 'Year 1', what: '<span class="code">CH 121</span> and <span class="code">122</span> Earth Systems Chemistry (or <span class="code">141</span>/<span class="code">142</span>, or <span class="code">147</span>).' },
-    { when: 'Year 2', what: '<span class="code">CH 241</span>, <span class="code">242</span>; <span class="code">MA 160</span>/<span class="code">165</span>; <span class="code">PH 141</span>/<span class="code">145</span>.' },
-    { when: 'Year 3', what: '<span class="code">CH 261</span> and <span class="code">263</span>, <span class="code">CH 341</span>, <span class="code">CH 351</span>, one course from <span class="code">342</span>, <span class="code">362</span>, <span class="code">367</span> or <span class="code">411</span>, and one further laboratory course.' },
+    { when: 'Year 2', what: '<span class="code">CH 241</span>, <span class="code">242</span>; <span class="code">MA 160</span> (or <span class="code">165</span>); <span class="code">PH 141</span> (or <span class="code">143</span>) and <span class="code">PH 145</span>.' },
+    { when: 'Year 3', what: '<span class="code">CH 261</span> and <span class="code">263</span>, <span class="code">CH 341</span>, <span class="code">CH 351</span>, one course from <span class="code">342</span>, <span class="code">362</span>, <span class="code">367</span> or <span class="code">411</span>, and one laboratory course from <span class="code">321</span>, <span class="code">367L</span>, <span class="code">413</span>, <span class="code">442</span> or <span class="code">452</span>.' },
     { when: 'Year 4', what: '<span class="code">CH 493</span> and <span class="code">494</span> Seminar, plus the independent research project.' }
   ],
   rules: [
@@ -354,7 +354,7 @@ const PROGRAMS = [
     { when: 'Year 1', what: '<span class="code">BI 163</span> and <span class="code">164</span>; <span class="code">CS 151</span>, <span class="code">152</span>, <span class="code">153</span> or <span class="code">166</span>; single-variable then multivariable calculus. All of these can come from placement exams.' },
     { when: 'Year 2', what: '<span class="code">CS 231</span> and <span class="code">CS 251</span> or <span class="code">252</span>; <span class="code">MA 253</span> or <span class="code">262</span>; <span class="code">SC 212</span>.' },
     { when: 'Year 3', what: '<span class="code">BI 278</span> and <span class="code">BI 279</span>. Two 300-level biology electives from <span class="code">320</span>, <span class="code">323</span>, <span class="code">345</span>, <span class="code">371</span>, <span class="code">376</span>, <span class="code">377</span>, <span class="code">378</span>, <span class="code">382</span>.' },
-    { when: 'Year 4', what: 'Two 300-level-or-above computer science electives from <span class="code">341</span>/<span class="code">441</span>, <span class="code">343</span>/<span class="code">443</span>, <span class="code">346</span>/<span class="code">446</span>.' }
+    { when: 'Year 4', what: 'Two 300-level-or-above computer science electives from <span class="code">CS 341</span>/<span class="code">441</span>, <span class="code">343</span>/<span class="code">443</span>, <span class="code">346</span>/<span class="code">446</span>.' }
   ],
   rules: [
     '<b>One computing major only</b>. This excludes CS, CS with AI, data science, computational psychology, environmental computation and both interdisciplinary-computation arts majors.',
@@ -424,7 +424,7 @@ const PROGRAMS = [
 {
   id: 'psy', name: 'Psychology', short: 'Psychology',
   div: 'sci', cluster: 'mind', kind: 'major', dept: 'Psychology',
-  size: 'Around 9 courses',
+  size: 'Around 10 courses',
   blurb: 'Taught as a collaborative search for new knowledge. Research design and statistical analysis come early and hard, because everything advanced in the major is built on them.',
   path: [
     { when: 'Year 1', what: '<span class="code">PS 111</span>.' },
@@ -443,11 +443,11 @@ const PROGRAMS = [
 {
   id: 'psyneuro', name: 'Psychology: Neuroscience', short: 'Psych · Neuroscience',
   div: 'sci', cluster: 'mind', kind: 'major', dept: 'Psychology',
-  size: 'The psychology core plus four biology courses',
+  size: 'Around 15 courses, four of them in biology',
   blurb: 'Neuroscience from the brain-and-behaviour side, the psychological counterpart to the biology concentration. Both exist; you can hold exactly one.',
   path: [
     { when: 'Year 1', what: '<span class="code">PS 111</span>; <span class="code">BI 163</span> and <span class="code">BI 164</span>.' },
-    { when: 'Year 2', what: '<span class="code">PS 214</span> and <span class="code">215</span> on campus. Begin the three brain-and-behaviour courses, which must include <span class="code">PS 233</span> or <span class="code">244</span>.' },
+    { when: 'Year 2', what: '<span class="code">PS 214</span> and <span class="code">215</span> on campus. Three brain-and-behaviour courses from <span class="code">232</span>, <span class="code">233</span>, <span class="code">234</span>, <span class="code">236</span>, <span class="code">241</span>, <span class="code">242</span>, <span class="code">244</span>, <span class="code">272</span>, <span class="code">298</span>, at least one of them 233 or 244. Two courses from <span class="code">120C</span>, <span class="code">219</span>, <span class="code">223</span>, <span class="code">230</span>, <span class="code">245</span>, <span class="code">251</span>, <span class="code">253</span>, <span class="code">254</span>, <span class="code">259</span>, <span class="code">297</span>.' },
     { when: 'Year 3', what: '<span class="code">BI 274</span> Neurobiology with lab, one further biology course from <span class="code">225</span>, <span class="code">276</span>, <span class="code">279</span>, <span class="code">332</span>, <span class="code">371J</span>, <span class="code">373</span>, <span class="code">374</span>, and one course from <span class="code">PS 352F</span>, <span class="code">363</span> or <span class="code">374</span>.' },
     { when: 'Year 4', what: '<span class="code">PS 420</span> and a 300-level seminar with its collaborative research pairing.' }
   ],
@@ -461,13 +461,13 @@ const PROGRAMS = [
   id: 'comppsy', name: 'Computational Psychology', short: 'Computational Psychology',
   div: 'sci', cluster: 'computing', kind: 'major', dept: 'Psychology &amp; Computer Science',
   excl: ['computing'],
-  size: 'Around 12 courses',
+  size: 'Around 13 courses',
   blurb: 'Questions about human and animal behaviour answered with the tools of computer science. One of the five CS+X majors, and the only one anchored in a social-science department.',
   path: [
     { when: 'Year 1', what: '<span class="code">PS 111</span>; <span class="code">CS 151</span>, <span class="code">152</span> or <span class="code">153</span>.' },
     { when: 'Year 2', what: '<span class="code">PS 214</span> and <span class="code">215</span>; <span class="code">CS 231</span> and <span class="code">CS 251</span> or <span class="code">252</span>.' },
-    { when: 'Year 3', what: 'Three more 200-level psychology courses including <span class="code">PS 244</span> or <span class="code">272</span>; one of <span class="code">CS 310</span>, <span class="code">330</span>, <span class="code">343</span> or <span class="code">346</span>; one of the paired sequences <span class="code">PS 345</span>/<span class="code">346</span>, <span class="code">PS 358</span>/<span class="code">359</span>, or <span class="code">PS 362</span>.' },
-    { when: 'Year 4', what: 'One further 300- or 400-level CS course, plus either <span class="code">PS 416</span>, <span class="code">PS 483</span>/<span class="code">484</span> by invitation, <span class="code">CS 483</span>/<span class="code">484</span> by invitation, or a 400-level CS course.' }
+    { when: 'Year 3', what: 'Three more 200-level psychology courses, among them <span class="code">PS 244</span> or <span class="code">272</span> (not counted twice). One of <span class="code">CS 310</span>, <span class="code">330</span>, <span class="code">343</span> or <span class="code">346</span>. One of the paired sequences <span class="code">PS 345</span>/<span class="code">346</span>, <span class="code">PS 358</span>/<span class="code">359</span>, or <span class="code">PS 362</span>.' },
+    { when: 'Year 4', what: 'One more CS course at the 300 or 400 level. Then one capstone of <span class="code">PS 416</span>, <span class="code">PS 483</span>/<span class="code">484</span> or <span class="code">CS 483</span>/<span class="code">484</span> (both by invitation), or a 400-level CS course.' }
   ],
   rules: [
     'One computing major only.',
@@ -522,7 +522,7 @@ const PROGRAMS = [
   blurb: 'Politics defined as the contest for and exercise of power. The major is built so that graduates can conduct political science research systematically and say what the evidence supports.',
   path: [
     { when: 'Year 1', what: 'Begin the three required 100-level courses: <span class="code">GO 111</span>, <span class="code">131</span> and <span class="code">171</span>.' },
-    { when: 'Year 2', what: 'Finish the 100-level courses and take one introductory comparative course from <span class="code">GO 252</span>, <span class="code">253</span>, <span class="code">255</span>, <span class="code">256</span> or <span class="code">259</span>, especially if you plan to go abroad. Do <span class="code">GO 281</span> Research Methods now or in junior year.' },
+    { when: 'Year 2', what: 'Finish the 100-level courses and take one introductory comparative course from <span class="code">GO 252</span>, <span class="code">253</span>, <span class="code">255</span>, <span class="code">256</span> or <span class="code">259</span>, ideally before going abroad. Do <span class="code">GO 281</span> Research Methods now or in junior year.' },
     { when: 'Year 3', what: '200- and 300-level electives. Fellowships are available for majors doing an internship or a significant research project.' },
     { when: 'Year 4', what: 'A 400-level senior seminar, capped at 12 students. Honours needs a 3.5 major GPA and runs as <span class="code">GO 483</span>/<span class="code">484</span> for eight credits.' }
   ],
@@ -656,9 +656,9 @@ const PROGRAMS = [
   blurb: 'Colby is nationally recognised in STS. The social, political, cultural and ethical dimensions of science, technology and medicine, with the related public policy questions attached.',
   path: [
     { when: 'Year 1', what: '<span class="code">ST 112</span> Introduction to STS, or <span class="code">ST 120</span> Writing the Future. Take it as soon as possible.' },
-    { when: 'Year 2', what: 'The methods course: <span class="code">ST 236</span> Concepts and Methods, or <span class="code">ST 231</span> Oral History and Narrative Medicine. With the chair&rsquo;s permission, <span class="code">AM 293</span>, <span class="code">SO 271</span>, <span class="code">SC 212</span> or <span class="code">AY 313</span> can stand in.' },
-    { when: 'Year 3', what: 'One 200-level-or-above natural or computer science course beyond the all-College N requirement; two Technoscience Ethics and Justice courses; three further electives.' },
-    { when: 'Year 4', what: 'One more 300-level-or-above elective and <span class="code">ST 485</span> Senior Research Seminar. Honours runs as <span class="code">ST 483</span>/<span class="code">484</span>, outside the ten courses.' }
+    { when: 'Year 2', what: 'The methods course: <span class="code">ST 236</span> or <span class="code">ST 231</span> (Concepts and Methods; Oral History and Narrative Medicine). With the chair&rsquo;s permission, <span class="code">AM 293</span>, <span class="code">SO 271</span>, <span class="code">SC 212</span> or <span class="code">AY 313</span> may also stand in.' },
+    { when: 'Year 3', what: 'One biology/chemistry/physics/CS course numbered 200 or above, beyond the all-College N requirement; two STS courses on Technoscience Ethics and Justice; three more STS electives.' },
+    { when: 'Year 4', what: 'One more 300-level-or-above STS elective and <span class="code">ST 485</span> Senior Research Seminar. Honours runs as <span class="code">ST 483</span>/<span class="code">484</span>, outside the ten courses.' }
   ],
   rules: [
     '<b>The STS minor closed to new applications on 1 September 2025.</b> The major is unaffected.',
@@ -821,8 +821,8 @@ const PROGRAMS = [
   blurb: 'Greek, Roman and Ancient Mediterranean civilisations approached through languages, literature, history, archaeology, philosophy, political science, religion and art. Majors can spend a semester in Greece or Italy.',
   path: [
     { when: 'Year 1', what: 'Begin Greek or Latin. You may concentrate in either, or combine both.' },
-    { when: 'Year 2', what: 'Continue the language sequence toward the three courses numbered 200 or higher.' },
-    { when: 'Year 3', what: 'Four additional courses offered by the department or approved by your Classics advisor. Consider the semester in Greece or Italy, or a summer field archaeology program.' },
+    { when: 'Year 2', what: 'Six Greek or Latin courses in all, three of them numbered 200 or higher.' },
+    { when: 'Year 3', what: 'Four more classics, Greek or Latin courses, offered by the department or approved by your Classics advisor. Consider the semester in Greece or Italy, or a summer field archaeology program.' },
     { when: 'Year 4', what: 'Complete the ten. Graduate school in classics normally means both languages, not one.' }
   ],
   rules: [
@@ -839,9 +839,9 @@ const PROGRAMS = [
   blurb: 'The same territory without the language requirement: Greek and Roman literature in English, drama, myth, ancient history, archaeology, classical art, ancient science and ancient medicine.',
   path: [
     { when: 'Year 1', what: 'Any department course. No knowledge of Latin or Greek is required at any point.' },
-    { when: 'Year 2', what: 'Build the ten with your Classics advisor.' },
+    { when: 'Year 2', what: 'Build the ten with your Classics advisor: nine classics, Greek or Latin courses, or others your advisor approves.' },
     { when: 'Year 3', what: 'A semester in Greece or Italy is available on programs designed for American students.' },
-    { when: 'Year 4', what: 'At least one course must be at the 300 level, offered by the department.' }
+    { when: 'Year 4', what: 'At least one classics course at the 300 level, offered by the department.' }
   ],
   rules: [
     'Courses outside the department need prior approval.',
@@ -941,13 +941,13 @@ const PROGRAMS = [
   id: 'music', name: 'Music', short: 'Music',
   div: 'hum', cluster: 'arts', kind: 'major', dept: 'Music',
   excl: ['music'],
-  size: 'Around 9 courses plus lessons and ensembles',
+  size: '10 courses plus lessons and ensembles',
   blurb: 'Hundreds of students perform every semester. The department explicitly works across sound, art, media, culture and technology rather than treating music as a closed discipline.',
   path: [
     { when: 'Year 1', what: '<span class="code">MU 111</span> and <span class="code">MU 181</span> Music Theory I. <b>A placement exam is required before enrolling in any section of 181</b>, and a separate test-out exam exists if you already have theory.' },
     { when: 'Year 2', what: '<span class="code">MU 182</span>, plus <span class="code">MU 252</span> or <span class="code">262</span>. Begin two semesters of applied lessons on one instrument, for credit.' },
     { when: 'Year 3', what: 'Two music history courses from <span class="code">MU 241</span>, <span class="code">242</span>, <span class="code">341</span> or others approved by the department, plus electives. Two semesters of ensemble, for credit.' },
-    { when: 'Year 4', what: '<span class="code">MU 493</span> or <span class="code">MU 494</span>. Three four-credit electives at 200+ in total; <span class="code">MU 153</span> can be one.' }
+    { when: 'Year 4', what: '<span class="code">MU 493</span> or <span class="code">MU 494</span>. Three more music electives at the 200 level or higher, four credits each; <span class="code">MU 153</span> can be one.' }
   ],
   rules: [
     'The theory placement exam cannot be failed; it routes you to section A or B.',
@@ -962,7 +962,7 @@ const PROGRAMS = [
   id: 'musicic', name: 'Music&ndash;Interdisciplinary Computation', short: 'Music &amp; Computation',
   div: 'hum', cluster: 'arts', kind: 'major', dept: 'Music &amp; Computer Science',
   excl: ['computing', 'music'],
-  size: 'Around 12 courses across two departments',
+  size: '11 courses across two departments',
   blurb: 'One of the five CS+X majors, and the one that reaches furthest across the map: a humanities degree sitting inside the computing exclusion set.',
   path: [
     { when: 'Year 1', what: '<span class="code">MU 111</span>, <span class="code">MU 181</span> and <span class="code">CS 151</span>.' },
@@ -1005,8 +1005,8 @@ const PROGRAMS = [
   path: [
     { when: 'Year 1', what: '<span class="code">TD 124</span> and <span class="code">CS 151</span>.' },
     { when: 'Year 2', what: '<span class="code">TD 135</span> Introduction to Design; <span class="code">CS 231</span> in the fall and <span class="code">CS 251</span> or <span class="code">252</span> in the spring.' },
-    { when: 'Year 3', what: 'Remaining requirements in consultation with your advisors in both departments. Begin the three faculty-led production experiences.' },
-    { when: 'Year 4', what: 'Complete the three productions: one in performance, one in stage management, and a third agreed with your major advisor.' }
+    { when: 'Year 3', what: '<span class="code">TD 171</span>; <span class="code">TD 281</span> or <span class="code">285</span>; <span class="code">TD 235</span> or <span class="code">365</span>; and <span class="code">CS 351</span>. Two two-credit courses may also stand in for 171: <span class="code">TD 115</span>, <span class="code">116</span>, <span class="code">117</span>, <span class="code">119</span>. Begin the three faculty-led production experiences.' },
+    { when: 'Year 4', what: '<span class="code">CS 369</span> or the <span class="code">CS 451</span> Senior Capstone, designed with advisors in both departments. Complete the three productions: one in performance, one in stage management, and a third agreed with your major advisor.' }
   ],
   rules: [
     '<b>One computing major only.</b>',
@@ -1074,7 +1074,7 @@ const PROGRAMS = [
   size: '9 courses, or fewer entering from the sequence',
   blurb: 'Peninsular Spain, Latin America, the Global Hispanophone and U.S. Latinx literatures and cultures, read through the differentials of power that inform cross-cultural assumptions.',
   path: [
-    { when: 'Year 1', what: 'The Online Spanish Placement Exam is <b>required of all incoming students with any prior Spanish</b>, including heritage speakers. Entry is at <span class="code">SP 125</span>/<span class="code">126</span>/<span class="code">127</span> or above.' },
+    { when: 'Year 1', what: 'The Online Spanish Placement Exam is <b>required of all incoming students with any prior Spanish</b>, including heritage speakers. Entry is at <span class="code">SP 125</span>/<span class="code">126</span>/<span class="code">127</span> or above; those language courses are not counted among the nine.' },
     { when: 'Year 2', what: '<span class="code">SP 135</span> and <span class="code">SP 231</span>, or <span class="code">SP 131H</span>. Both at C or better if you intend to go abroad.' },
     { when: 'Year 3', what: 'Study abroad is strongly advised in the third year. Six electives in total, two in each of: culture and identity; gender and sex; health and environment.' },
     { when: 'Year 4', what: 'The senior seminar.' }
@@ -1207,7 +1207,7 @@ const PROGRAMS = [
     { when: 'Year 1', what: '<span class="code">AA 125</span> Introduction to African American Culture.' },
     { when: 'Year 2', what: '<span class="code">HI 247</span>, and <span class="code">EN 343</span> or an equivalent.' },
     { when: 'Year 3', what: 'One course focused specifically on Africa; one on the Caribbean, African-derived cultures in Latin America, or the diaspora; one on art, music, theater, dance or other expressive culture.' },
-    { when: 'Year 4', what: 'At least one 300- or 400-level seminar with department or affiliated faculty, with a substantial final paper or project. <span class="code">AM 493</span>, <span class="code">EN 413</span>, <span class="code">EN 493</span> and <span class="code">MU 493</span> can qualify with permission.' }
+    { when: 'Year 4', what: 'At least one 300- or 400-level seminar with department or affiliated faculty, with a substantial final paper or project. With permission, <span class="code">AM 493</span>, <span class="code">EN 413</span>, <span class="code">EN 493</span> and <span class="code">MU 493</span> may also qualify. Four or more electives, at least one at the 300 or 400 level, fill out the eleven.' }
   ],
   rules: [
     'Four or more electives from the social sciences, humanities and related interdisciplinary programs; at least one at the 300 or 400 level.',
@@ -1224,7 +1224,7 @@ const PROGRAMS = [
   blurb: 'Latin America and U.S. Latinx populations read across the humanities and social sciences, with the historical and contemporary inequalities that complicate both. The biannual Walker Symposium anchors the program.',
   path: [
     { when: 'Year 1', what: '<span class="code">LA 173</span> and <span class="code">LA 174</span>. Begin or continue Spanish.' },
-    { when: 'Year 2', what: 'Complete or test out of <span class="code">SP 128</span>/<span class="code">SP 131H</span>, <span class="code">FR 128</span>, or petition to demonstrate proficiency in another non-English language of the Americas.' },
+    { when: 'Year 2', what: 'Complete or test out of <span class="code">SP 128</span>/<span class="code">SP 131H</span>, <span class="code">FR 128</span>, or petition to demonstrate proficiency in another non-English language of the Americas; this is not counted among the ten courses.' },
     { when: 'Year 3', what: 'Two humanities courses and four social science courses across at least three disciplines. A section of <span class="code">SP 135</span> or an equivalent cultural-analysis course. Study abroad is recommended but no longer required.' },
     { when: 'Year 4', what: 'One senior seminar or a major senior research project.' }
   ],
@@ -1357,7 +1357,7 @@ const PROGRAMS = [
   size: '6 courses',
   blurb: 'The introductory and modern-physics sequence with its calculus support, and nothing else.',
   path: [
-    { when: 'Year 1', what: '<span class="code">PH 141</span> Foundations of Mechanics (or <span class="code">143</span> Honors Physics) and <span class="code">PH 145</span> Electromagnetism and Optics.' },
+    { when: 'Year 1', what: '<span class="code">PH 141</span> Foundations of Mechanics (or <span class="code">143</span>, the accelerated version) and <span class="code">PH 145</span> Electromagnetism and Optics.' },
     { when: 'Year 2', what: '<span class="code">MA 125</span> (or <span class="code">120</span>, <span class="code">130</span>, <span class="code">135</span>) and <span class="code">MA 160</span> or <span class="code">165</span>.' },
     { when: 'Year 3', what: '<span class="code">PH 241</span> Modern Physics I.' },
     { when: 'Year 4', what: '<span class="code">PH 242</span> Modern Physics II, or a 300-level or higher physics or astronomy course in its place.' },
@@ -1429,9 +1429,9 @@ const PROGRAMS = [
   blurb: 'Run through the Colby&ndash;Bigelow Laboratory partnership. Track 2 routes you through the Sea Change semester in residence at Bigelow; Track 1 keeps you on campus.',
   path: [
     { when: 'Year 1', what: 'Groundwork in chemistry, biology and calculus. The Sea Change semester needs one of each plus three lab sciences.' },
-    { when: 'Year 2', what: 'Track 1 starts with <span class="code">ES 264</span>.' },
-    { when: 'Year 3', what: 'Track 1: four courses from the marine list, among them <span class="code">BI 218</span>, <span class="code">BI 254</span>, <span class="code">ES 244</span>, <span class="code">CH 261</span>, <span class="code">ER 262</span>, <span class="code">ES 344</span>. Track 2: the Sea Change semester: <span class="code">ES 383</span>, <span class="code">BI 384</span>, <span class="code">CH 385</span> and <span class="code">ES 386</span>.' },
-    { when: 'Year 4', what: 'Track 2 finishes with one further course from the marine list.' },
+    { when: 'Year 2', what: 'Track 1 starts with <span class="code">ES 264</span>, or Track 2 with <span class="code">ES 383</span> in the Sea Change semester.' },
+    { when: 'Year 3', what: 'Four courses from the marine list, <span class="code">BI 218</span>, <span class="code">BI 254</span>, <span class="code">ES 239</span>, <span class="code">ES 244</span>, <span class="code">ES 246</span>, <span class="code">ES 247</span>, <span class="code">ES 249</span>, <span class="code">ES 298</span>, <span class="code">CH 261</span>, <span class="code">ER 262</span>, <span class="code">ES 344</span>, <span class="code">ER 363</span>, <span class="code">ES 398</span>, or on Track 2 the rest of Sea Change, <span class="code">BI 384</span>, <span class="code">CH 385</span> and <span class="code">ES 386</span>, which count as three of the four.' },
+    { when: 'Year 4', what: 'Track 2 students finish with a course from the marine list. No more than two minor courses may also count for another major or minor.' },
   ],
   rules: [
     '<b>At most two marine science courses may also count toward another major or minor.</b>',
@@ -1439,25 +1439,6 @@ const PROGRAMS = [
     'Sea Change needs a 3.0 GPA, three lab sciences, and a semester each of chemistry, biology and calculus; it is aimed at juniors.',
   ],
   links: ['envsci', 'bio', 'chem', 'earth', 'min-es']
-},
-
-{
-  id: 'min-econ', name: 'Economics', short: 'Economics minor',
-  div: 'soc', cluster: 'econgov', kind: 'minor', parent: 'econ', dept: 'Economics',
-  size: '6 courses, in one of two tracks',
-  blurb: 'Two tracks: one aimed at accounting and finance, one at policy. Being retired: the last cohort that can elect it is the Class of 2027.',
-  path: [
-    { when: 'Year 1', what: '<span class="code">EC 133</span> Microeconomics.' },
-    { when: 'Year 2', what: '<span class="code">EC 134</span> Macroeconomics. Track 1 adds <span class="code">EC 210</span> Accounting and <span class="code">EC 211</span> Finance.' },
-    { when: 'Year 3', what: 'Track 1: one elective numbered <span class="code">200</span> or above. Track 2: three electives numbered <span class="code">200</span> or above.' },
-    { when: 'Year 4', what: 'The methods requirement: <span class="code">EC 225</span>, or <span class="code">SC 212</span>, or <span class="code">PS 214/215</span>, or <span class="code">SO 271</span>, or <span class="code">GO 281</span>.' },
-  ],
-  rules: [
-    '<b>Not available after the Class of 2027.</b>',
-    'Cannot be combined with either Economics Department major.',
-    'Independent studies and <span class="code">EC 225</span> cannot fill the elective requirement.',
-  ],
-  links: ['econ', 'stat', 'soc', 'gov', 'psy']
 },
 
 {
@@ -1540,8 +1521,8 @@ const PROGRAMS = [
   blurb: 'Closed to new applicants. Charted here because students who declared before September 2025 are still completing it.',
   path: [
     { when: 'Year 1', what: '<span class="code">ST 112</span> Introduction to STS.' },
-    { when: 'Year 2', what: 'Begin the four ST or ST-approved electives, at any level.' },
-    { when: 'Year 3', what: 'One additional elective at the <span class="code">300</span> level or above.' },
+    { when: 'Year 2', what: 'Four STS electives (ST or ST-approved), at any level.' },
+    { when: 'Year 3', what: 'One more STS elective at the 300 level or above.' },
     { when: 'Year 4', what: '<span class="code">ST 485</span> Senior Seminar: Advanced Topics in STS.' },
   ],
   rules: [
@@ -1578,8 +1559,8 @@ const PROGRAMS = [
   path: [
     { when: 'Year 1', what: 'Begin Greek or Latin.' },
     { when: 'Year 2', what: 'Continue the language sequence.' },
-    { when: 'Year 3', what: 'Reach two courses in Ancient Greek or Latin numbered <span class="code">200</span> or higher.' },
-    { when: 'Year 4', what: 'Additional courses chosen with your Classics Department advisor.' },
+    { when: 'Year 3', what: 'Five Greek or Latin courses in all, two of them numbered 200 or higher.' },
+    { when: 'Year 4', what: 'One more classics, Greek or Latin course, chosen with your Classics Department advisor.' },
   ],
   rules: [
     'At least five of the six must be in Greek, Latin, or a combination.',
@@ -1595,9 +1576,9 @@ const PROGRAMS = [
   blurb: 'The ancient Mediterranean without the ancient languages.',
   path: [
     { when: 'Year 1', what: 'Any department course. No Greek or Latin required at any point.' },
-    { when: 'Year 2', what: 'Continue, chosen with your Classics Department advisor.' },
+    { when: 'Year 2', what: 'Five classics, Greek or Latin courses, chosen with your Classics Department advisor.' },
     { when: 'Year 3', what: 'A semester in Greece or Italy is available.' },
-    { when: 'Year 4', what: 'One of the six must be at the <span class="code">300</span> level, offered by the department.' },
+    { when: 'Year 4', what: 'One classics course at the 300 level, offered by the department.' },
   ],
   rules: [
     'Courses outside the department count only with prior approval.',
@@ -1833,7 +1814,7 @@ const PROGRAMS = [
     { when: 'Year 1', what: '<span class="code">AM 171</span> Introduction to American Studies.' },
     { when: 'Year 2', what: 'Either <span class="code">AM 293</span> Methods or <span class="code">AM 393</span> Junior Seminar.' },
     { when: 'Year 3', what: 'Begin the five electives from the department&rsquo;s approved list.' },
-    { when: 'Year 4', what: 'At least one elective at the <span class="code">300</span> level or above.' },
+    { when: 'Year 4', what: 'At least one of those electives must be at the 300 level or above.' },
   ],
   rules: [
     '<b>Two electives must be social-justice courses</b> examining how inequities are produced, maintained or challenged.',
@@ -1851,7 +1832,7 @@ const PROGRAMS = [
     { when: 'Year 1', what: '<span class="code">AA 125</span> Introduction to African American Culture.' },
     { when: 'Year 2', what: '<span class="code">AM 275</span> or an equivalent, and <span class="code">HI 247</span>.' },
     { when: 'Year 3', what: '<span class="code">EN 343</span> or an equivalent, plus at least one course focused on Africa or the Caribbean.' },
-    { when: 'Year 4', what: 'Two courses from <span class="code">AM 493</span>, <span class="code">AY 231</span>, <span class="code">EN 343</span>, <span class="code">346</span>, <span class="code">413</span>, <span class="code">GO 255</span>, <span class="code">336</span>, <span class="code">455</span>, <span class="code">PL 213</span>, <span class="code">SO 252</span>.' },
+    { when: 'Year 4', what: 'Two courses from <span class="code">AM 493</span>, <span class="code">AY 231</span>, <span class="code">EN 343</span>, <span class="code">346</span>, <span class="code">413</span>, <span class="code">GO 255</span>, <span class="code">336</span>, <span class="code">455</span>, <span class="code">PL 213</span>, <span class="code">RE 256</span>, <span class="code">SO 252</span>.' },
   ],
   rules: [
     '<b>Tell instructors in other departments that you are an AAS minor</b> when seeking permission for major-restricted courses.',
@@ -1867,7 +1848,7 @@ const PROGRAMS = [
   blurb: 'Six cross-listed courses spanning humanities and social sciences, on top of proven language proficiency.',
   path: [
     { when: 'Year 1', what: 'Either <span class="code">LA 173</span> or <span class="code">LA 174</span>.' },
-    { when: 'Year 2', what: 'Complete or test out of <span class="code">SP 128</span> / <span class="code">SP 131H</span>, <span class="code">FR 128</span>, or petition to show proficiency in another language of the Americas.' },
+    { when: 'Year 2', what: 'Complete or test out of <span class="code">SP 128</span> / <span class="code">SP 131H</span>, <span class="code">FR 128</span>, or petition to show proficiency in another language of the Americas; this is not counted among the six courses.' },
     { when: 'Year 3', what: 'At least one humanities course and at least one non-history social science course.' },
     { when: 'Year 4', what: 'Three additional cross-listed courses.' },
   ],

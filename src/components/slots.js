@@ -8,7 +8,7 @@
  *   { label, n, prefixes: ['CS'], min: 200, max: 999, list: ['BI 320', ...], not: ['MA 484'] }
  * A phrase it cannot read with confidence is left out rather than guessed at. */
 
-var NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
+var NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 
 function strip(html) {
   return String(html).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
@@ -25,17 +25,21 @@ var DEPTS = {
   philosophy: 'PL', 'religious studies': 'RE', art: 'AR', music: 'MU', education: 'ED',
   spanish: 'SP', russian: 'RU', french: 'FR', italian: 'IT', german: 'GM', chinese: 'CN',
   japanese: 'JA', cinema: 'CI', 'cinema studies': 'CI', theater: 'TD', 'american studies': 'AM',
-  'jewish studies': 'JS', latin: 'LA'
+  'jewish studies': 'JS', latin: 'LT', greek: 'GK', classics: 'CL', sts: 'ST',
+  'science, technology & society': 'ST'
 };
+/* interdisciplinary programs draw seminars from any department, but courses taught or
+   cross-listed for them carry the program's own code: that code fills elective gaps */
+var PROGRAM_CODE = { 'african american studies': 'AA', 'latin american studies': 'LA' };
 export function prefixTable() { return DEPTS; }
 
 /* a route of a single department: a bare "one further 300-level course" is its own */
 function homePrefix(p) {
-  var dept = strip(p.dept).toLowerCase().replace(/\s+/g, ' ').trim();
+  var dept = strip(String(p.dept).replace(/&amp;/g, '&')).toLowerCase().replace(/\s+/g, ' ').trim();
   return DEPTS[dept] || null;
 }
 
-var SLOT = /\b(one|two|three|four|five|six|seven|eight)\b(?: or more)?(?: more| further| additional)?((?: [\w&\/-]+){0,5}?) (courses?|electives?)\b([^.;]{0,90})/gi;
+var SLOT = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\b(?: or more)?(?: more| further| additional)?((?: [\w&\/-]+){0,5}?) (courses?|electives?)\b([^.;]{0,90})/gi;
 
 /* The level range a phrase asks for. "numbered 200 or above" and "300+" are open
    upward; "at the 300 level" means the 300s; "300 or 400 level" means 300 to 499.
@@ -61,11 +65,12 @@ function slotsIn(text, table, home) {
     var tail = m[4];
     /* the tail is only read, not eaten: "One CS course, three maths courses" is two slots */
     SLOT.lastIndex = m.index + m[0].length - tail.length;
-    var words = m[2].toLowerCase().replace(/\b[1-4]00(-level|-or-above)?\b/g, ' ')
+    var words = m[2].toLowerCase().replace(/\b[1-4]00(-level)?(-or-above)?\b/g, ' ')
       .replace(/\b(colby|upper|level|lower|related|elective)\b/g, ' ').trim().replace(/\s+/g, ' ');
     if (/^\s*(must|should|may|can|are|is)\b/i.test(tail)) continue;   /* a rule about courses, not more of them */
     if (/^\s*(each|in each|at each)\b/i.test(tail)) continue;          /* "one course each in four of": the count is elsewhere */
     if (/at most\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;   /* a cap, not a requirement */
+    if (/\b(among|of|outside|in) the\s*$/i.test(text.slice(Math.max(0, m.index - 14), m.index))) continue;   /* "among the ten courses" points back, adds nothing */
     var prefixes = [];
     /* "physics or astronomy", "maths/CS": each named department counts */
     words.split(/\s*(?:\/| or |, )\s*/).forEach(function (w) {
@@ -75,6 +80,9 @@ function slotsIn(text, table, home) {
     });
     if (!words && home) prefixes.push(home);
     if (!prefixes.length || prefixes.indexOf(null) !== -1) continue;   /* a word it does not know */
+    tail = tail.split(/\b(?:and|plus) (?:one|two|three|four|a|an)\b/i)[0];   /* the next requirement starts there */
+    var foreign = (tail.match(/\b[A-Z]{2}(?= \d{3})/g) || []).filter(function (x) { return prefixes.indexOf(x) === -1; });
+    if (foreign.length) continue;   /* a menu across departments ("from AM 493, AY 231"): core.js reads those */
     var lv = levelOf(m[2] + ' ' + tail);
     var slot = { label: m[0].trim(), n: NUM[m[1].toLowerCase()], prefixes: prefixes, min: lv.min, max: lv.max };
     /* "from 320, 323, 345" or "from CH 261 or 263" pins the slot to a list */
@@ -158,7 +166,7 @@ export function electiveSlot(p, counted) {
    ("French & Italian" routes name only FR or only IT); else each department of a joint
    one ("Computer Science, Mathematics & Statistics"). Null when none is certain. */
 function electivePrefixes(p) {
-  var home = homePrefix(p);
+  var home = homePrefix(p) || PROGRAM_CODE[strip(p.dept).toLowerCase().trim()];
   if (home) return [home];
   var seen = {};
   p.path.forEach(function (s) { (strip(s.what).match(/\b[A-Z]{2}(?= \d{3})/g) || []).forEach(function (x) { seen[x] = true; }); });
