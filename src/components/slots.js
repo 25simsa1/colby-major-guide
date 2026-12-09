@@ -16,11 +16,11 @@ function strip(html) {
 
 /* department words -> course prefix. Written out rather than learned, because the
    data cannot tell it: statistics courses are SC though the Statistics route is mostly
-   MA, and EA is Earth sciences. Every prefix here appears on a route in data.js. */
+   MA, Earth sciences is GE (EA is East Asian) and astronomy is AS. Every prefix here appears on a route in data.js. */
 var DEPTS = {
   'computer science': 'CS', cs: 'CS', mathematics: 'MA', math: 'MA', maths: 'MA',
-  statistics: 'SC', physics: 'PH', astronomy: 'AY', biology: 'BI', chemistry: 'CH',
-  'earth sciences': 'EA', 'environmental studies': 'ES', economics: 'EC', psychology: 'PS',
+  statistics: 'SC', physics: 'PH', astronomy: 'AS', biology: 'BI', chemistry: 'CH',
+  'earth sciences': 'GE', 'environmental studies': 'ES', economics: 'EC', psychology: 'PS',
   government: 'GO', sociology: 'SO', anthropology: 'AY', history: 'HI', english: 'EN',
   philosophy: 'PL', 'religious studies': 'RE', art: 'AR', music: 'MU', education: 'ED',
   spanish: 'SP', russian: 'RU', french: 'FR', italian: 'IT', german: 'GM', chinese: 'CN',
@@ -141,6 +141,32 @@ export function deriveSlots(programs) {
     all[p.id] = kept;
   });
   return all;
+}
+
+/* The route prose often leaves electives uncounted ("plus the remaining electives"),
+   so a program that states an exact "10 courses" but whose named courses and slots
+   add up to fewer gets the shortfall as electives in its own department.
+   shortcut: any level of that department counts; give a route its own slot if it limits levels. */
+export function electiveSlot(p, counted) {
+  var m = /^(\d+) courses\b/.exec(strip(p.size || '')), prefixes = electivePrefixes(p);
+  if (!m || !prefixes || +m[1] <= counted) return null;
+  var n = +m[1] - counted;
+  return { label: n + ' more ' + strip(p.dept).toLowerCase() + ' elective' + (n === 1 ? '' : 's'), n: n, prefixes: prefixes, min: 0, max: 999, elective: true };
+}
+
+/* The department's own prefix; else the one prefix every course on the route shares
+   ("French & Italian" routes name only FR or only IT); else each department of a joint
+   one ("Computer Science, Mathematics & Statistics"). Null when none is certain. */
+function electivePrefixes(p) {
+  var home = homePrefix(p);
+  if (home) return [home];
+  var seen = {};
+  p.path.forEach(function (s) { (strip(s.what).match(/\b[A-Z]{2}(?= \d{3})/g) || []).forEach(function (x) { seen[x] = true; }); });
+  var own = Object.keys(seen);
+  if (own.length === 1) return own;
+  var parts = strip(String(p.dept).replace(/&amp;/g, "&")).toLowerCase().split(/\s*(?:,|&| and )\s*/).filter(Boolean);
+  var mapped = parts.map(function (w) { return DEPTS[w.trim()]; });
+  return mapped.length > 1 && mapped.every(Boolean) ? mapped : null;
 }
 
 export function fits(slot, code) {

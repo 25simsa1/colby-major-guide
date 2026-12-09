@@ -195,12 +195,12 @@ const PROGRAMS = [
   blurb: 'The route to graduate astronomy. Same physics spine, with the two astronomy courses moved from elective to required and the electives narrowed toward astrophysical topics.',
   path: [
     { when: 'Year 1', what: '<span class="code">PH 141</span>/<span class="code">143</span> and <span class="code">PH 145</span>, plus calculus.' },
-    { when: 'Year 2', what: '<span class="code">PH 241</span>, <span class="code">242</span>, <span class="code">250</span>; <span class="code">AY 231</span> Introduction to Astrophysics, which must be taken at Colby. One CS course, three maths courses.' },
-    { when: 'Year 3', what: '<span class="code">AY 342</span> Galaxies and Cosmology, plus at least two electives, one of them 300-level physics or astronomy. Summer research with faculty is strongly encouraged before senior year.' },
+    { when: 'Year 2', what: '<span class="code">PH 241</span>, <span class="code">242</span>, <span class="code">250</span>; <span class="code">AS 231</span> Introduction to Astrophysics, which must be taken at Colby. One CS course, three maths courses.' },
+    { when: 'Year 3', what: '<span class="code">AS 342</span> Galaxies and Cosmology, plus at least two electives, one of them 300-level physics or astronomy. Summer research with faculty is strongly encouraged before senior year.' },
     { when: 'Year 4', what: '<span class="code">PH 401</span>. Honours adds three more electives and <span class="code">PH 483</span>/<span class="code">484</span>, with the thesis expected to be astrophysical.' }
   ],
   rules: [
-    '<b><span class="code">AY 231</span> and one 300-level physics or astronomy course must be taken at Colby</b>, not abroad.',
+    '<b><span class="code">AS 231</span> and one 300-level physics or astronomy course must be taken at Colby</b>, not abroad.',
     'This concentration, not the astronomy minor, is the graduate-school path.'
   ],
   links: ['physics', 'astro', 'math', 'stat', 'cs']
@@ -211,10 +211,10 @@ const PROGRAMS = [
   size: '5 required courses plus an intro',
   blurb: 'General exposure to astronomy for students in any major. Colby is explicit that this is not the research path: that is the astrophysics concentration.',
   path: [
-    { when: 'Year 1', what: '<span class="code">AY 151</span> or <span class="code">AY 172</span>, plus single-variable calculus.' },
+    { when: 'Year 1', what: '<span class="code">AS 151</span> or <span class="code">AS 172</span>, plus single-variable calculus.' },
     { when: 'Year 2', what: '<span class="code">PH 141</span> (or <span class="code">143</span>) and <span class="code">PH 145</span>.' },
-    { when: 'Year 3', what: '<span class="code">AY 231</span> Introduction to Astrophysics.' },
-    { when: 'Year 4', what: '<span class="code">AY 342</span> Galaxies and Cosmology.' }
+    { when: 'Year 3', what: '<span class="code">AS 231</span> Introduction to Astrophysics.' },
+    { when: 'Year 4', what: '<span class="code">AS 342</span> Galaxies and Cosmology.' }
   ],
   rules: [
     '<b>Cannot be combined</b> with a physics major or minor.',
@@ -368,14 +368,14 @@ const PROGRAMS = [
   size: '10 courses plus a capstone',
   blurb: 'Four and a half billion years of planetary history, taught with a powder XRD, a scanning electron microscope, ice and sediment core storage, and the Colby Compass research vessel. Field and lab work are integrated in most courses.',
   path: [
-    { when: 'Year 1', what: 'A 100-level laboratory course: <span class="code">EA 122</span>, <span class="code">123</span>, <span class="code">125</span>, <span class="code">127</span>, <span class="code">128</span> or <span class="code">129</span>. Talk to a major advisor in your first two years about language and distribution planning.' },
-    { when: 'Year 2', what: 'The four core courses, <span class="code">EA 228</span>, <span class="code">231</span>, <span class="code">254</span> and <span class="code">262</span>, plus the two cognates from biology, chemistry, CS, physics, mathematics or <span class="code">SC 212</span>.' },
+    { when: 'Year 1', what: 'A 100-level laboratory course: <span class="code">GE 122</span>, <span class="code">123</span>, <span class="code">125</span>, <span class="code">127</span>, <span class="code">128</span> or <span class="code">129</span>. Talk to a major advisor in your first two years about language and distribution planning.' },
+    { when: 'Year 2', what: 'The four core courses, <span class="code">GE 228</span>, <span class="code">231</span>, <span class="code">254</span> and <span class="code">262</span>, plus the two cognates from biology, chemistry, CS, physics, mathematics or <span class="code">SC 212</span>.' },
     { when: 'Year 3', what: 'Four Earth sciences electives numbered 200 or above. Discuss your capstone with your advisor this year.' },
-    { when: 'Year 4', what: 'The capstone: four or more credits of <span class="code">EA 491</span>/<span class="code">492</span>, a substantial off-campus research experience, or an honours thesis via <span class="code">EA 483</span>/<span class="code">484</span>.' }
+    { when: 'Year 4', what: 'The capstone: four or more credits of <span class="code">GE 491</span>/<span class="code">492</span>, a substantial off-campus research experience, or an honours thesis via <span class="code">GE 483</span>/<span class="code">484</span>.' }
   ],
   rules: [
     'One elective may be replaced by a 200-level-or-above course in biology, chemistry, CS, GIS, mathematics, physics or statistics, excluding <span class="code">SC 212</span>, with the chair&rsquo;s approval.',
-    'Honours needs a 3.5 GPA in the major by the end of junior year and no fewer than six credits of <span class="code">EA 483</span>/<span class="code">484</span>.',
+    'Honours needs a 3.5 GPA in the major by the end of junior year and no fewer than six credits of <span class="code">GE 483</span>/<span class="code">484</span>.',
     'The department strongly encourages chemistry, physics and mathematics beyond the minimum.'
   ],
   links: ['chem', 'bio', 'physics', 'envsci', 'chemenv', 'math', 'stat', 'cs']
@@ -1393,7 +1393,7 @@ const PROGRAMS = [
   size: '5 courses',
   blurb: 'Tailored per student rather than fixed. Built for majors in other disciplines who want a working understanding of how the planet behaves.',
   path: [
-    { when: 'Year 1', what: 'A 100-level laboratory course: <span class="code">EA 122</span>, <span class="code">123</span>, <span class="code">125</span>, <span class="code">127</span>, <span class="code">128</span> or <span class="code">129</span>.' },
+    { when: 'Year 1', what: 'A 100-level laboratory course: <span class="code">GE 122</span>, <span class="code">123</span>, <span class="code">125</span>, <span class="code">127</span>, <span class="code">128</span> or <span class="code">129</span>.' },
     { when: 'Year 2', what: 'Begin the four upper courses, chosen with an Earth Sciences faculty member.' },
     { when: 'Year 3', what: 'Continue through courses numbered <span class="code">228</span> and above.' },
     { when: 'Year 4', what: 'Finish the four Earth sciences courses numbered <span class="code">228</span> and above.' },

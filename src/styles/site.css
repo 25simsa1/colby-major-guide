@@ -984,6 +984,8 @@ p { margin: 0; text-wrap: pretty; }
  * The all-College requirements: the base plane every program on the chart sits
  * on. Presented as a ledger, not as another network. */
 .datum { padding-block: var(--space-3xl) var(--space-xl); border-top: 1px solid var(--rule-2); }
+/* the hero already fades into the page: no hard rule under it */
+main > .datum:first-child { border-top: 0; }
 .datum__head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--space-md); flex-wrap: wrap;
@@ -1089,41 +1091,6 @@ p { margin: 0; text-wrap: pretty; }
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
-
-/* ============================ live seats ============================
- * Fullness is shown by fill, not by hue. The page already spends three colours
- * on the academic divisions and one on selection, so a red "full" would read as
- * a fourth territory. An open course carries a chip whose bar fills left to
- * right behind the digits; a full one inverts to solid ink. Both survive a
- * greyscale print and neither depends on telling two hues apart.
- * Everything here is scoped to .seats or .seat and is inert until seats.json
- * exists, so deleting seats.js leaves no orphaned rules that touch the chart. */
-.seats {
-  font-size: var(--text-sm); line-height: 1.55; color: var(--ink-2);
-  margin: var(--space-sm) 0 var(--space-xs);
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--ground-2); border-left: 2px solid var(--rule-2);
-}
-.seats b { color: var(--ink); font-weight: 600; }
-.seats[data-sample="yes"] { border-left-color: var(--terr-hum); }
-
-.seat {
-  --fill: 0%;
-  display: inline-block; margin-left: 0.35em; padding: 0.05em 0.42em;
-  font: 500 var(--text-xs)/1.55 var(--font-code); font-variant-numeric: tabular-nums;
-  white-space: nowrap; vertical-align: baseline; border-radius: 2px;
-  color: var(--ink-2); border: 1px solid var(--edge);
-  background:
-    linear-gradient(to right, var(--ground-3) 0 var(--fill), transparent var(--fill) 100%),
-    var(--ground);
-}
-.seat[data-seat="full"] {
-  color: var(--ground); border-color: var(--ink); background: var(--ink);
-}
-@media (forced-colors: active) {
-  .seat { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
-  .seat[data-seat="full"] { background: CanvasText; color: Canvas; }
-}
 
 /* ========================= the printable report =========================
  * report.js builds a document that only ever exists for the print dialogue.
@@ -1754,4 +1721,41 @@ p { margin: 0; text-wrap: pretty; }
   .masthead .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
   .masthead .reading { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); align-content: start; }
   .masthead .reading:nth-last-child(2) { border-bottom: 1px solid color-mix(in srgb, var(--flow-ink) 20%, transparent); }
+}
+
+/* resources: forms as task cards, return steps, FAQ */
+.res__h { font: 700 var(--text-xl)/1.2 var(--font-sign); color: var(--ink); margin-top: var(--space-xl); }
+.res__h:first-child { margin-top: 0; }
+.res__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+.res__card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-lg); background: var(--ground); border: 1px solid var(--rule); border-top: 3px solid var(--colby); border-radius: 4px; }
+.res__card h3 { font: 700 var(--text-lg)/1.25 var(--font-sign); color: var(--ink); }
+.res__card > p { color: var(--ink-2); line-height: 1.55; }
+.res__when { font: 500 var(--text-xs)/1 var(--font-code); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3) !important; }
+.res__facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3xs) var(--space-sm); font-size: var(--text-sm); color: var(--ink-2); margin-block: var(--space-xs) var(--space-sm); }
+.res__facts dt { color: var(--ink-3); }
+.res__btn { margin-top: auto; justify-content: center; text-decoration: none; }
+.privacy .res__btn { color: var(--ground); }
+.res__steps { max-width: 70ch; margin-top: var(--space-md); padding: 0; list-style: none; counter-reset: step; }
+.res__steps > li { counter-increment: step; position: relative; padding: 0 0 var(--space-md) 2.6rem; color: var(--ink-2); line-height: 1.6; }
+.res__steps > li::before { content: counter(step); position: absolute; left: 0; top: -0.1rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--colby); color: var(--ground); font: 700 var(--text-sm)/1 var(--font-sign); }
+.res__steps b { color: var(--ink); }
+.res__ways { list-style: none; padding: 0; margin-top: var(--space-xs); display: grid; gap: var(--space-2xs); }
+.res__ways li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-xs); }
+.res__ways span { font: 500 var(--text-xs)/1.6 var(--font-code); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+.res__faq { max-width: 70ch; margin-top: var(--space-md); border-top: 1px solid var(--rule); }
+.res__faq details { border-bottom: 1px solid var(--rule); }
+.res__faq summary { cursor: pointer; padding: var(--space-sm) 0; font-weight: 600; color: var(--ink); }
+.res__faq summary:hover { color: var(--colby); }
+.res__faq details p { padding-bottom: var(--space-sm); color: var(--ink-2); line-height: 1.65; }
+.res__return { max-width: 46rem; margin: var(--space-xl) auto 0; padding: var(--space-lg) var(--space-xl); background: var(--signal-wash); border: 1px solid var(--signal-deep); border-top: 4px solid var(--colby); border-radius: 6px; }
+.res__return .res__h { margin-top: 0; text-align: center; }
+.res__return .res__steps { margin-inline: auto; max-width: 36rem; }
+.res__return > .spec { text-align: center; }
+@media (max-width: 40rem) { .res__return { padding: var(--space-md); } }
+
+/* page to page: a short cross-fade where the browser supports it; the header stays put */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .head { view-transition-name: site-head; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
 }

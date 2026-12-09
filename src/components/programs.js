@@ -110,9 +110,13 @@
   /* open one card, close the rest, keep focus on the row that was pressed */
   function openCard(id, scroll) {
     openId = openId === id ? null : id;
+    /* closing a long card above would pull this row up off the screen: hold it where it was */
+    var was = document.querySelector('.entry[data-open="' + id + '"]');
+    var top = was && was.getBoundingClientRect().top;
     renderIndex();
     var row = document.querySelector('.entry[data-open="' + id + '"]');
     if (!row) return;
+    if (!scroll && was) window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
     row.focus({ preventScroll: true });
     if (scroll) row.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }

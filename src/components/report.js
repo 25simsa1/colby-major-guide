@@ -46,8 +46,6 @@
   if (!API || !PLAN || !PLANNER) return;
 
   var KIND = { major: 'major', conc: 'concentration', joint: 'joint degree', minor: 'minor' };
-  var DAY_ORDER = 'MTWRFSU';
-  var DAY_NAME = { M: 'Mon', T: 'Tue', W: 'Wed', R: 'Thu', F: 'Fri', S: 'Sat', U: 'Sun' };
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -68,23 +66,11 @@
     return true;
   }
 
-  function clock(mins) {
-    var h = Math.floor(mins / 60), m = mins % 60;
-    var ap = h >= 12 ? 'pm' : 'am';
-    var hh = h % 12; if (hh === 0) hh = 12;
-    return hh + (m ? ':' + (m < 10 ? '0' : '') + m : '') + ap;
-  }
-
   function today() {
     var MONTH = ['January', 'February', 'March', 'April', 'May', 'June',
                  'July', 'August', 'September', 'October', 'November', 'December'];
     var d = new Date();
     return d.getDate() + ' ' + MONTH[d.getMonth()] + ' ' + d.getFullYear();
-  }
-
-  function seatOf(code) {
-    if (!API.seats || !API.seats.ready()) return null;
-    return API.seats.of(code);
   }
 
   /* ------------------------------------------------------------------ model */
@@ -162,8 +148,7 @@
       early: early,
       empty: termList.filter(function (t) { return !t.courses.length; }),
       next: nextTerm(termList, myYear),
-      near: near(declared, placed),
-      seats: API.seats && API.seats.ready() ? API.seats.meta() : null
+      near: near(declared, placed)
     };
   }
 
@@ -402,45 +387,17 @@
     if (!t) return '';
 
     var h = '<section class="rp-sec rp-sec--next"><h2>4 &middot; ' + esc(t.long) + '</h2>';
-    h += '<p class="rp-lede">What to type in when your window opens.' +
-         (m.seats
-           ? ' Seat counts are for ' + esc(m.seats.termName || m.seats.term) +
-             (m.seats.sample
-               ? ' and are <b>invented sample data</b>.'
-               : ', read ' + esc(m.seats.fetchedAt || '') + '. They go stale within hours ' +
-                 'of this page being printed.')
-           : '') + '</p>';
+    h += '<p class="rp-lede">What to type in when your window opens.</p>';
 
-    h += '<table class="rp-next"><thead><tr><th>Course</th><th>Meets</th><th>Seats</th>' +
-         '<th>Got it</th></tr></thead><tbody>';
+    h += '<table class="rp-next"><thead><tr><th>Course</th><th>Got it</th></tr></thead><tbody>';
 
     t.courses.forEach(function (code) {
-      var seat = seatOf(code);
-      var meets = '<span class="rp-dim">&mdash;</span>';
-      var seats = '<span class="rp-dim">&mdash;</span>';
-
-      if (seat) {
-        var blocks = [];
-        seat.sections.forEach(function (s) {
-          (s.schedule || []).forEach(function (b) {
-            var days = b.days.slice().sort(function (a, c) {
-              return DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(c);
-            }).map(function (d) { return DAY_NAME[d] || d; }).join(' ');
-            blocks.push(days + ' ' + clock(b.start) + '&ndash;' + clock(b.end) +
-              (b.location ? ' <span class="rp-dim">' + esc(b.location) + '</span>' : ''));
-          });
-        });
-        if (blocks.length) meets = blocks.join('<br>');
-        seats = seat.filled + '/' + seat.total + (seat.state === 'full' ? ' <b>full</b>' : '');
-      }
-
-      h += '<tr><td>' + codeSpan(code) + '</td><td>' + meets + '</td><td>' + seats +
-           '</td><td class="rp-box"></td></tr>';
+      h += '<tr><td>' + codeSpan(code) + '</td><td class="rp-box"></td></tr>';
     });
 
     /* Colby runs no automated waiting list, so a full course means writing to the
        instructor and having something else ready. Three ruled lines for that. */
-    for (var i = 0; i < 3; i++) h += '<tr class="rp-blank"><td colspan="4"></td></tr>';
+    for (var i = 0; i < 3; i++) h += '<tr class="rp-blank"><td colspan="2"></td></tr>';
 
     h += '</tbody></table>';
     h += '<p class="rp-key">The blank rows are for backups. Colby runs no automated ' +

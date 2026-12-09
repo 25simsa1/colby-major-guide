@@ -1,9 +1,9 @@
 /* ColbyMajorGuide: the shared layer every page loads after data.js.
  * Program lookup, the course codes pulled out of each route, the "courses I've
  * taken" list (and its tray, on the pages that carry one), and window.CMG, the
- * small surface plan.js, planner.js, seats.js, timetable.js and report.js read. */
+ * small surface plan.js, planner.js and report.js read. */
 
-import { deriveSlots, progressWith } from './slots.js';
+import { deriveSlots, progressWith, electiveSlot } from './slots.js';
 import { areasFrom, tagsOf } from './areas.js';
 import { TITLES, JAN } from '../titles.js';
 
@@ -152,6 +152,11 @@ import { TITLES, JAN } from '../titles.js';
   /* the open requirements each route leaves ("one Colby computer science course"),
      read from the prose by slots.js: the database of which courses count where */
   var SLOTS = deriveSlots(PROGRAMS);
+  PROGRAMS.forEach(function (p) {
+    var sl = SLOTS[p.id] || (SLOTS[p.id] = []);
+    var gap = electiveSlot(p, requiredUnits(p).length + sl.reduce(function (t, s) { return t + s.n; }, 0));
+    if (gap) sl.push(gap);
+  });
 
   /* named courses plus open slots; has(code) is 'done', 'going' or nothing */
   function progressFor(id, codes, has) {

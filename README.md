@@ -90,7 +90,7 @@ npm run test:e2e     # browser smoke tests (needs a build first)
 
 ```
 src/
-  pages/          index.html (hero + map), plan.html, programs.html, requirements.html, privacy.html
+  pages/          index.html (hero + map), plan.html, programs.html, requirements.html, privacy.html, resources.html (Registrar forms; PDFs in public/forms/)
   components/
     map.js          deterministic layout and the interactive SVG chart
     transcript*.js  in-browser transcript reading and its parser
@@ -110,15 +110,16 @@ verify.mjs        data integrity check, run on every build
 
 ## Where the data comes from
 
-The Colby College course catalogue's department and program requirements, read 27 August 2026, plus the College's academic requirements. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping requirements into four-year stages is this guide's reading of them, not the registrar's. Always confirm against [the catalogue](https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/) and your advisor before registering.
+The Colby College course catalogue's department and program requirements, read 27 August 2026; course titles from the online course catalogue, refreshed by `node build-titles.mjs`; plus the College's academic requirements. Course numbers, credit counts and exclusion rules are quoted from those pages. Grouping requirements into four-year stages is this guide's reading of them, not the registrar's. Always confirm against [the catalogue](https://www.colby.edu/academics/course-catalogue/department-and-program-requirements/) and your advisor before registering.
 
 <details>
 <summary><b>Editing the data</b></summary>
 
 - **Add or change a program** in the `PROGRAMS` array in `src/data.js`. Each entry needs `id`, `name`, `short`, `div`, `cluster`, `kind`, `dept`, `size`, `blurb`, `path`, `rules` and `links`; minors also take a `parent`.
 - **Links are evidence.** Only connect two programs when they share a required course, form a joint degree, or one is a named substitute for the other.
+- **Course titles** (shown on hover) come from the online catalogue: run `node build-titles.mjs` to refresh `src/titles.js`.
+- **Elective counts**: a program whose `size` reads "N courses" gets any shortfall between N and its named courses counted as electives in its own department (`electiveSlot` in `src/components/slots.js`). Keep `size` accurate.
 - **Run `npm run verify` after any data edit.** The whole worth of the chart is that its numbers are real.
-- **Seat counts**: save Colby's course search to a text file and run `node build-colby.mjs colby-spring2027.txt YYYY-MM-DD` to regenerate `public/seats.data.js`.
 
 </details>
 

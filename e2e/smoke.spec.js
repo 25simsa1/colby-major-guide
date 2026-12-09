@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/plan.html', '/programs.html', '/requirements.html', '/privacy.html'];
+const PAGES = ['/', '/plan.html', '/programs.html', '/requirements.html', '/privacy.html', '/resources.html'];
 
 /* an invented student, in the shape of a Workday unofficial transcript */
 const TRANSCRIPT = `Unofficial Transcript
@@ -15,8 +15,11 @@ Cumulative GPA 3.900 Cumulative Credits Earned 8.00 Cumulative Quality Points Ea
 /* fail on any script error or blocked request, including CSP violations */
 test.beforeEach(async ({ page }, info) => {
   const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  const skippedFade = /ViewTransition opt-in disabled/;
+  page.on('pageerror', (e) => { if (!skippedFade.test(e.message)) errors.push(e.message); });
+  /* Chrome skips the page cross-fade, and says so, when a click lands before the old
+     page has finished its first render; the navigation itself still happens */
+  page.on('console', (m) => { if (m.type() === 'error' && !skippedFade.test(m.text())) errors.push(m.text()); });
   info.errors = errors;
 });
 test.afterEach(async ({}, info) => {
@@ -27,6 +30,8 @@ for (const path of PAGES) {
   test(`${path} loads and fits the screen`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('footer.colophon')).toContainText('unofficial student project');
+    await expect(page.locator('footer.colophon a', { hasText: 'Send feedback' })).toHaveAttribute('href', /docs.google.com\/forms/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0);
   });
@@ -81,4 +86,18 @@ test('search suggestions sit above an open program card', async ({ page }) => {
     return li.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
   });
   expect(onTop, 'suggestion covered by the program card').toBe(true);
+});
+
+test('opening a program card keeps its row in place, with the card below it', async ({ page }) => {
+  await page.goto('/programs.html');
+  const rows = page.locator('.entry[data-open]');
+  await rows.nth(0).click();                                  // a long card opens near the top
+  const row = rows.nth(4);
+  await row.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 200));
+  const before = (await row.boundingBox()).y;
+  await row.click();                                          // closes the card above, opens this one
+  await expect(row).toHaveAttribute('aria-expanded', 'true');
+  expect(Math.abs((await row.boundingBox()).y - before), 'row jumped').toBeLessThan(4);
+  const card = page.locator('.entry__card');
+  expect((await card.boundingBox()).y).toBeGreaterThan(before);
 });
