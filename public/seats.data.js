@@ -2,141 +2,37 @@
  * A dated snapshot of Colby's own course search, not a live feed.
  */
 window.CMG_SEATS = {
- "term": "FA2026",
- "termName": "Fall 2026",
- "termStart": "2026-09-09",
- "termEnd": "2026-12-21",
- "fetchedAt": "2026-08-28T00:00:00.000Z",
- "source": "Colby course search, captured by hand on 2026-08-28. A snapshot, not a live feed: it was true when it was taken and goes stale as students add and drop.",
+ "term": "SP2027",
+ "termName": "Spring 2027",
+ "termStart": "2027-02-03",
+ "termEnd": "2027-05-17",
+ "fetchedAt": "2026-12-08T00:00:00.000Z",
+ "source": "Colby course search, captured by hand on 2026-12-08. A snapshot, not a live feed: it was true when it was taken and goes stale as students add and drop.",
  "snapshot": true,
  "sections": [
   {
-   "code": "AA 120B",
+   "code": "AA 132",
    "section": "A",
-   "title": "Critical Inquiries in Medical Ethics",
+   "title": "Survey of U.S. History, 1865 to the Present",
    "instructors": [
-    "Jay Sibara"
+    "Rob Weisbrot"
    ],
-   "seatsTotal": 16,
-   "seatsFilled": 16,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "WF",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 120B-A",
-    "WG 120B-A"
-   ],
-   "dept": "Women's, Gender, and Sexuality Studies"
-  },
-  {
-   "code": "AA 120L",
-   "section": "A",
-   "title": "Language, Thought, and Writing: Language + Race + Power",
-   "instructors": [
-    "Sam Plasencia"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 14,
+   "seatsTotal": 40,
+   "seatsFilled": 5,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MW",
-     "startTime": "13:00",
-     "endTime": "14:15",
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 120L-A",
-    "EN 120L-A"
-   ],
-   "dept": "English"
-  },
-  {
-   "code": "AA 124",
-   "section": "A",
-   "title": "Performance, Politics, and Practice",
-   "instructors": [
-    "Gwyneth Shanks"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 20,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 124-A",
-    "TD 124-A"
-   ],
-   "dept": "Performance, Theater, and Dance"
-  },
-  {
-   "code": "AA 125",
-   "section": "A",
-   "title": "Introduction to African American Cultures",
-   "instructors": [
-    "Sonya Donaldson"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 125-A",
-    "AM 125-A"
-   ],
-   "dept": "African-American Studies"
-  },
-  {
-   "code": "AA 162",
-   "section": "A",
-   "title": "History of the Atlantic World",
-   "instructors": [
-    "Kelly Brignac"
-   ],
-   "seatsTotal": 40,
-   "seatsFilled": 40,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 162-A",
-    "HI 162-A"
+    "AA 132-A",
+    "HI 132-A"
    ],
    "dept": "History"
   },
@@ -145,18 +41,18 @@ window.CMG_SEATS = {
    "section": "A",
    "title": "Histories of the Present",
    "instructors": [
-    "Ben Lisle"
+    "Amber Hickey"
    ],
-   "seatsTotal": 25,
-   "seatsFilled": 25,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsTotal": 24,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MW",
-     "startTime": "11:00",
-     "endTime": "12:15",
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
      "location": ""
     }
    ],
@@ -167,140 +63,62 @@ window.CMG_SEATS = {
    "dept": "American Studies"
   },
   {
-   "code": "AA 218",
+   "code": "AA 244",
    "section": "A",
-   "title": "African American Migrations: Exiles, Expats, and Travelers",
+   "title": "Black Digital Cultures",
    "instructors": [
     "Sonya Donaldson"
    ],
-   "seatsTotal": 18,
-   "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsTotal": 15,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "W",
-     "startTime": "13:00",
-     "endTime": "15:30",
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
      "location": ""
     }
    ],
    "dept": "African-American Studies"
   },
   {
-   "code": "AA 228",
+   "code": "AA 255",
    "section": "A",
-   "title": "Introduction to Race, Ethnicity, and Politics",
+   "title": "Introduction to African Politics",
    "instructors": [
-    "Carrie LeVan"
+    "Holly Dunn"
    ],
    "seatsTotal": 25,
-   "seatsFilled": 25,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 228-A",
-    "GO 228-A"
-   ],
-   "dept": "Government"
-  },
-  {
-   "code": "AA 247",
-   "section": "A",
-   "title": "African-American History, from Slavery to Freedom",
-   "instructors": [
-    "Rob Weisbrot"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 29,
+   "seatsFilled": 11,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MW",
+     "days": "TR",
      "startTime": "14:30",
      "endTime": "15:45",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 247-A",
-    "HI 247-A"
+    "AA 255-A",
+    "GO 255-A"
    ],
-   "dept": "History"
+   "dept": "Government"
   },
   {
-   "code": "AA 258",
+   "code": "AA 312",
    "section": "A",
-   "title": "Anthropology, History, Memory",
+   "title": "Suburban Politics",
    "instructors": [
-    "Chandra Bhimull"
+    "Carrie LeVan"
    ],
-   "seatsTotal": 18,
-   "seatsFilled": 16,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 258-A",
-    "AY 258-A"
-   ],
-   "dept": "Anthropology"
-  },
-  {
-   "code": "AA 267",
-   "section": "A",
-   "title": "Critical Perspectives on Sports and Societies",
-   "instructors": [
-    "Joshua Rubin"
-   ],
-   "seatsTotal": 18,
+   "seatsTotal": 25,
    "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 267-A",
-    "AY 267-A"
-   ],
-   "dept": "Anthropology"
-  },
-  {
-   "code": "AA 268",
-   "section": "A",
-   "title": "Afrofuturism and Social Justice",
-   "instructors": [
-    "Sonya Donaldson"
-   ],
-   "seatsTotal": 18,
-   "seatsFilled": 15,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -312,44 +130,142 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "African-American Studies"
+   "crossList": [
+    "AA 312-A",
+    "GO 312-A"
+   ],
+   "dept": "Government"
   },
   {
-   "code": "AA 319",
+   "code": "AA 315",
    "section": "A",
-   "title": "Art, Medicine, and Race",
+   "title": "Minority Representation",
    "instructors": [
-    "Tanya Sheehan"
+    "Carrie LeVan"
    ],
-   "seatsTotal": 16,
-   "seatsFilled": 15,
+   "seatsTotal": 25,
+   "seatsFilled": 17,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "F",
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 315-A",
+    "GO 315-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "AA 328",
+   "section": "A",
+   "title": "Black Girlhood Studies",
+   "instructors": [
+    "Sonya Donaldson"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
      "startTime": "13:00",
      "endTime": "15:30",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 319-A",
-    "AM 319-A",
-    "AR 319-A",
-    "ST 319-A"
+    "AA 328-A",
+    "WG 328-A"
    ],
-   "dept": "Art"
+   "dept": "African-American Studies"
   },
   {
-   "code": "AA 333",
+   "code": "AH 401",
    "section": "A",
-   "title": "Contemporary Theory",
+   "title": "Humanities Scholars",
    "instructors": [
-    "M. Suzanne Menair"
+    "Dean Allbritton"
    ],
-   "seatsTotal": 15,
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "crossList": [
+    "AH 401-A",
+    "HI 401-A"
+   ],
+   "dept": "Center for Arts and Humanities"
+  },
+  {
+   "code": "AM 171",
+   "section": "A",
+   "title": "Histories of the Present",
+   "instructors": [
+    "Amber Hickey"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 171-A",
+    "AM 171-A"
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AM 220",
+   "section": "A",
+   "title": "Activist Art",
+   "instructors": [
+    "Amber Hickey"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 220-A",
+    "AR 320-A"
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AM 239",
+   "section": "A",
+   "title": "Reproductive Justice",
+   "instructors": [
+    "Caroline Cunfer"
+   ],
+   "seatsTotal": 16,
    "seatsFilled": 9,
    "status": "O",
    "rawStatus": "Open",
@@ -363,74 +279,168 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "AA 333-A",
-    "AY 333-A"
+    "AM 239-A",
+    "ST 398M-A",
+    "WG 236-A"
    ],
-   "dept": "Anthropology"
+   "dept": "Women's, Gender, and Sexuality Studies"
   },
   {
-   "code": "AA 334",
+   "code": "AM 242",
    "section": "A",
-   "title": "The Great Depression: America in the 1930s",
+   "title": "Sexuality, Gender, Feminism",
    "instructors": [
-    "Rob Weisbrot"
+    "Nazli Konya"
    ],
-   "seatsTotal": 16,
-   "seatsFilled": 16,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "T",
-     "startTime": "19:00",
-     "endTime": "21:30",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 334-A",
-    "HI 334-A"
-   ],
-   "dept": "History"
-  },
-  {
-   "code": "AA 341",
-   "section": "A",
-   "title": "Culture, Mobility, Identity: Encounters in the African Diaspora",
-   "instructors": [
-    "Chandra Bhimull"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 4,
+   "seatsTotal": 25,
+   "seatsFilled": 9,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "W",
+     "days": "MW",
      "startTime": "13:00",
-     "endTime": "15:30",
+     "endTime": "14:15",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 341-A",
-    "AY 341-A"
+    "AM 242-A",
+    "GO 244-A"
    ],
-   "dept": "Anthropology"
+   "dept": "Government"
   },
   {
-   "code": "AA 354",
+   "code": "AM 253",
    "section": "A",
-   "title": "Surveillance Culture",
+   "title": "Aqui estamos: U.S. Latinx in the 20th and 21st Centuries (in English)",
    "instructors": [
-    "Amber Hickey"
+    "Hector Ramos Flores"
    ],
    "seatsTotal": 15,
-   "seatsFilled": 15,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 253-A",
+    "LA 255-A",
+    "SP 254-A"
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "AM 293",
+   "section": "A",
+   "title": "Methods in American Studies",
+   "instructors": [
+    "Ben Lisle"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AM 318",
+   "section": "A",
+   "title": "Urban Planning: Theory and History",
+   "instructors": [
+    "Ben Lisle"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AM 338",
+   "section": "A",
+   "title": "Indigeneous Storytellers: Gender and Sexuality",
+   "instructors": [
+    "Laura Sachiko Fugikawa"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 338-A",
+    "WG 338-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "AM 493",
+   "section": "A",
+   "title": "Senior Seminar: Capstone Project",
+   "instructors": [
+    "Laura Sachiko Fugikawa"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AR 112",
+   "section": "A",
+   "title": "Introduction to Western Art: Renaissance to Today",
+   "instructors": [
+    "Daniel Harkett"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
@@ -440,229 +450,131 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "crossList": [
-    "AA 354-A",
-    "AM 354-A",
-    "WG 354-A"
-   ],
-   "dept": "American Studies"
+   "dept": "Art"
   },
   {
-   "code": "AA 393",
+   "code": "AR 221",
    "section": "A",
-   "title": "Junior Seminar: Theories of Culture",
+   "title": "Drawing I",
    "instructors": [
-    "Amber Hickey"
+    "Luke Johnson"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "09:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 242",
+   "section": "A",
+   "title": "Painting II",
+   "instructors": [
+    "Bevin Engman"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 248",
+   "section": "A",
+   "title": "Printmaking II: The Digital Matrix",
+   "instructors": [
+    "Amanda Lilleston"
    ],
    "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 250",
+   "section": "A",
+   "title": "Digital Media II: Sequencing the Frames",
+   "instructors": [
+    "Taka Suzuki"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "09:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 252",
+   "section": "A",
+   "title": "Medicine and Visual Culture",
+   "instructors": [
+    "Tanya Sheehan"
+   ],
+   "seatsTotal": 24,
    "seatsFilled": 6,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 393-A",
-    "AM 393-A"
-   ],
-   "dept": "American Studies"
-  },
-  {
-   "code": "AI 297",
-   "section": "A",
-   "title": "Artificial Intelligence Lab",
-   "instructors": [
-    "David Watts"
-   ],
-   "seatsTotal": 10,
-   "seatsFilled": 13,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 3,
-   "schedule": [
-    {
-     "days": "R",
-     "startTime": "19:00",
-     "endTime": "21:00",
-     "location": ""
-    }
-   ],
-   "dept": "Colby College"
-  },
-  {
-   "code": "AM 125",
-   "section": "A",
-   "title": "Introduction to African American Cultures",
-   "instructors": [
-    "Sonya Donaldson"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
+     "days": "WF",
      "startTime": "11:00",
      "endTime": "12:15",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 125-A",
-    "AM 125-A"
-   ],
-   "dept": "African-American Studies"
-  },
-  {
-   "code": "AM 171",
-   "section": "A",
-   "title": "Histories of the Present",
-   "instructors": [
-    "Ben Lisle"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 25,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 171-A",
-    "AM 171-A"
-   ],
-   "dept": "American Studies"
-  },
-  {
-   "code": "AM 232",
-   "section": "A",
-   "title": "Queer Identities and Politics",
-   "instructors": [
-    "Laura Sachiko Fugikawa"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 16,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AM 232-A",
-    "WG 232-A"
-   ],
-   "dept": "Women's, Gender, and Sexuality Studies"
-  },
-  {
-   "code": "AM 255",
-   "section": "A",
-   "title": "Sounding the Great Migration: 1900-1945",
-   "instructors": [
-    "Emmalouise St. Amand"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 12,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AM 255-A",
-    "MU 255-A"
-   ],
-   "dept": "Music"
-  },
-  {
-   "code": "AM 319",
-   "section": "A",
-   "title": "Art, Medicine, and Race",
-   "instructors": [
-    "Tanya Sheehan"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 15,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "F",
-     "startTime": "13:00",
-     "endTime": "15:30",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 319-A",
-    "AM 319-A",
-    "AR 319-A",
-    "ST 319-A"
+    "AR 252-A",
+    "ST 252-A"
    ],
    "dept": "Art"
   },
   {
-   "code": "AM 354",
+   "code": "AR 260",
    "section": "A",
-   "title": "Surveillance Culture",
+   "title": "Cities and Urbanisms of the Ancient WorldCities and Urbanisms of the Ancient World",
    "instructors": [
-    "Amber Hickey"
+    "Marta Ameri"
    ],
-   "seatsTotal": 15,
-   "seatsFilled": 15,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 354-A",
-    "AM 354-A",
-    "WG 354-A"
-   ],
-   "dept": "American Studies"
-  },
-  {
-   "code": "AM 366",
-   "section": "A",
-   "title": "Race, Gender, and the Graphic Novel",
-   "instructors": [
-    "Laura Sachiko Fugikawa"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 15,
+   "seatsTotal": 25,
+   "seatsFilled": 6,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -675,263 +587,8 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "AM 366-A",
-    "WG 366-A"
-   ],
-   "dept": "American Studies"
-  },
-  {
-   "code": "AM 393",
-   "section": "A",
-   "title": "Junior Seminar: Theories of Culture",
-   "instructors": [
-    "Amber Hickey"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 6,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AA 393-A",
-    "AM 393-A"
-   ],
-   "dept": "American Studies"
-  },
-  {
-   "code": "AR 111",
-   "section": "A",
-   "title": "Introduction to Western Art: Prehistory through the Middle Ages",
-   "instructors": [
-    "Véronique Plesch"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 25,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 125",
-   "section": "A",
-   "title": "Art and Architecture of the Islamic World, 622-1258",
-   "instructors": [
-    "Marta Ameri"
-   ],
-   "seatsTotal": 28,
-   "seatsFilled": 28,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 215",
-   "section": "A",
-   "title": "Art and Archaeology of the Ancient Near East and Egypt",
-   "instructors": [
-    "Marta Ameri"
-   ],
-   "seatsTotal": 28,
-   "seatsFilled": 28,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AR 215-A",
-    "CL 215-A"
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 221",
-   "section": "A",
-   "title": "Drawing I",
-   "instructors": [
-    "Luke Johnson"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 15,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "09:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 228",
-   "section": "A",
-   "title": "Printmaking I",
-   "instructors": [
-    "Amanda Lilleston"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 15,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "14:00",
-     "endTime": "15:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 236",
-   "section": "A",
-   "title": "Vienna 1900",
-   "instructors": [
-    "Véronique Plesch"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 19,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AR 236-A",
-    "GM 238-A",
-    "JS 236-A"
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 240",
-   "section": "A",
-   "title": "Digital Media I: From Screen to Prints",
-   "instructors": [
-    "Taka Suzuki"
-   ],
-   "seatsTotal": 12,
-   "seatsFilled": 12,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "09:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 241",
-   "section": "A",
-   "title": "Painting I",
-   "instructors": [
-    "Bevin Engman"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 16,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:00",
-     "endTime": "15:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 265",
-   "section": "A",
-   "title": "Sculpture I: Dynamic Wood",
-   "instructors": [
-    "Audrey Shakespear"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 16,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "11:00",
-     "endTime": "12:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 266",
-   "section": "A",
-   "title": "Sculpture II: The Artifact",
-   "instructors": [
-    "Audrey Shakespear"
-   ],
-   "seatsTotal": 8,
-   "seatsFilled": 2,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MW",
-     "startTime": "14:00",
-     "endTime": "15:50",
-     "location": ""
-    }
+    "AR 260-A",
+    "CL 260-A"
    ],
    "dept": "Art"
   },
@@ -943,7 +600,7 @@ window.CMG_SEATS = {
     "Jim Thurston"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 11,
+   "seatsFilled": 4,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -962,38 +619,16 @@ window.CMG_SEATS = {
    "dept": "Performance, Theater, and Dance"
   },
   {
-   "code": "AR 278",
+   "code": "AR 282",
    "section": "A",
-   "title": "19th-Century European Art",
-   "instructors": [
-    "Daniel Harkett"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 24,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 281",
-   "section": "A",
-   "title": "Photography I",
+   "title": "Photography II",
    "instructors": [
     "Alex Nelson"
    ],
-   "seatsTotal": 15,
-   "seatsFilled": 15,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
@@ -1006,42 +641,66 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AR 319",
+   "code": "AR 320",
    "section": "A",
-   "title": "Art, Medicine, and Race",
+   "title": "Activist Art",
    "instructors": [
-    "Tanya Sheehan"
+    "Amber Hickey"
    ],
    "seatsTotal": 16,
-   "seatsFilled": 15,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 220-A",
+    "AR 320-A"
+   ],
+   "dept": "American Studies"
+  },
+  {
+   "code": "AR 322",
+   "section": "A",
+   "title": "Space is the Place: Critical Topics in Performance Studies",
+   "instructors": [
+    "Gwyneth Shanks"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 0,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "F",
+     "days": "W",
      "startTime": "13:00",
      "endTime": "15:30",
      "location": ""
     }
    ],
    "crossList": [
-    "AA 319-A",
-    "AM 319-A",
-    "AR 319-A",
-    "ST 319-A"
+    "AR 322-A",
+    "TD 322-A"
    ],
-   "dept": "Art"
+   "dept": "Performance, Theater, and Dance"
   },
   {
-   "code": "AR 328",
+   "code": "AR 329",
    "section": "A",
-   "title": "Printmaking III",
+   "title": "Printmaking IV",
    "instructors": [
     "Amanda Lilleston"
    ],
    "seatsTotal": 15,
-   "seatsFilled": 1,
+   "seatsFilled": 2,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1054,34 +713,6 @@ window.CMG_SEATS = {
     }
    ],
    "dept": "Art"
-  },
-  {
-   "code": "AR 340",
-   "section": "A",
-   "title": "Art and Activism in Contemporary Cuba",
-   "instructors": [
-    "Brett White"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 7,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AR 340-A",
-    "LA 340-A",
-    "SP 340-A",
-    "TD 340-A"
-   ],
-   "dept": "Spanish"
   },
   {
    "code": "AR 341",
@@ -1113,7 +744,7 @@ window.CMG_SEATS = {
     "Bevin Engman"
    ],
    "seatsTotal": 16,
-   "seatsFilled": 0,
+   "seatsFilled": 7,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1128,102 +759,36 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AR 360",
+   "code": "AR 356",
    "section": "A",
-   "title": "Digital Media III: Sound as Art",
+   "title": "Contemporary Art Criticism",
    "instructors": [
-    "Taka Suzuki"
+    "Daniel Harkett"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 9,
+   "seatsFilled": 7,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
      "days": "TR",
-     "startTime": "09:00",
-     "endTime": "10:50",
+     "startTime": "14:30",
+     "endTime": "15:45",
      "location": ""
     }
    ],
    "dept": "Art"
   },
   {
-   "code": "AR 381",
+   "code": "AR 365",
    "section": "A",
-   "title": "Photography III: Color and Digital Photography",
+   "title": "Sculpture III: The Nobility of Stone",
    "instructors": [
-    "Alex Nelson"
-   ],
-   "seatsTotal": 12,
-   "seatsFilled": 3,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:00",
-     "endTime": "15:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 382",
-   "section": "A",
-   "title": "Photography IV",
-   "instructors": [
-    "Alex Nelson"
+    "Bradley Borthwick"
    ],
    "seatsTotal": 12,
    "seatsFilled": 0,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:00",
-     "endTime": "15:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 401",
-   "section": "A",
-   "title": "Studio Art Capstone",
-   "instructors": [
-    "Taka Suzuki"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 12,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 2,
-   "schedule": [
-    {
-     "days": "F",
-     "startTime": "10:00",
-     "endTime": "12:30",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 428",
-   "section": "A",
-   "title": "Printmaking V",
-   "instructors": [
-    "Amanda Lilleston"
-   ],
-   "seatsTotal": 15,
-   "seatsFilled": 2,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1238,14 +803,146 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AR 438",
+   "code": "AR 366",
    "section": "A",
-   "title": "Printmaking VII",
+   "title": "Sculpture IV: Measure, Material, and Process",
+   "instructors": [
+    "Bradley Borthwick"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 370",
+   "section": "A",
+   "title": "Digital Media IV — Experimental Film & Video Art",
+   "instructors": [
+    "Taka Suzuki"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 382",
+   "section": "A",
+   "title": "Photography IV",
+   "instructors": [
+    "Alex Nelson"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 397A",
+   "section": "A",
+   "title": "The Mind’s Eye: Art Description from Ekphrasis to AI",
+   "instructors": [
+    "Véronique Plesch"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 402",
+   "section": "A",
+   "title": "Studio Art Capstone",
+   "instructors": [
+    "Taka Suzuki"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "10:00",
+     "endTime": "12:30",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 411",
+   "section": "A",
+   "title": "Theories and Methods of Art History",
+   "instructors": [
+    "Véronique Plesch"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "21:30",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 429",
+   "section": "A",
+   "title": "Printmaking VI",
    "instructors": [
     "Amanda Lilleston"
    ],
    "seatsTotal": 15,
-   "seatsFilled": 0,
+   "seatsFilled": 2,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1267,7 +964,7 @@ window.CMG_SEATS = {
     "Bevin Engman"
    ],
    "seatsTotal": 16,
-   "seatsFilled": 3,
+   "seatsFilled": 7,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1289,7 +986,7 @@ window.CMG_SEATS = {
     "Bevin Engman"
    ],
    "seatsTotal": 16,
-   "seatsFilled": 1,
+   "seatsFilled": 7,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1311,7 +1008,29 @@ window.CMG_SEATS = {
     "Bevin Engman"
    ],
    "seatsTotal": 16,
-   "seatsFilled": 0,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "AR 444",
+   "section": "A",
+   "title": "Painting VIII",
+   "instructors": [
+    "Bevin Engman"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 7,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1348,36 +1067,14 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AR 460",
+   "code": "AR 466",
    "section": "A",
-   "title": "Digital Media Advanced Studio II",
+   "title": "Sculpture VI",
    "instructors": [
-    "Taka Suzuki"
+    "Bradley Borthwick"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 0,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Art"
-  },
-  {
-   "code": "AR 465",
-   "section": "A",
-   "title": "Sculpture V",
-   "instructors": [
-    "Audrey Shakespear"
-   ],
-   "seatsTotal": 6,
-   "seatsFilled": 1,
+   "seatsFilled": 4,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1421,7 +1118,7 @@ window.CMG_SEATS = {
     "Alex Nelson"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 0,
+   "seatsFilled": 2,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1443,7 +1140,7 @@ window.CMG_SEATS = {
     "Alex Nelson"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 0,
+   "seatsFilled": 2,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1458,14 +1155,14 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AR 494",
+   "code": "AR 498",
    "section": "A",
-   "title": "Senior Research Seminar in Art History",
+   "title": "Heritage, Museums, and the Arts in the Arab States of the Gulf",
    "instructors": [
     "Marta Ameri"
    ],
    "seatsTotal": 12,
-   "seatsFilled": 7,
+   "seatsFilled": 5,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1480,26 +1177,113 @@ window.CMG_SEATS = {
    "dept": "Art"
   },
   {
-   "code": "AS 231",
+   "code": "AS 151",
    "section": "A",
-   "title": "Introduction to Astrophysics",
+   "title": "Stars, Stellar Systems, and Cosmology with Lab",
    "instructors": [
     "Elizabeth McGrath"
    ],
-   "seatsTotal": 18,
-   "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsTotal": 17,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
      "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
+     "startTime": "13:00",
+     "endTime": "13:50",
      "location": ""
     }
    ],
-   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "AS 151",
+   "section": "B",
+   "title": "Stars, Stellar Systems, and Cosmology",
+   "instructors": [
+    "Elizabeth McGrath"
+   ],
+   "seatsTotal": 17,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 3,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "AS 151 L",
+   "section": "A",
+   "title": "Stars and Stellar Systems Laboratory",
+   "instructors": [
+    "Michaela Allen"
+   ],
+   "seatsTotal": 17,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "AS 172",
+   "section": "A",
+   "title": "Extraterrestrial Life",
+   "instructors": [
+    "Dale Kocevski"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 3,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "AS 342",
+   "section": "A",
+   "title": "Galaxies and Cosmology",
+   "instructors": [
+    "Dale Kocevski"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
    "dept": "Physics and Astronomy"
   },
   {
@@ -1509,16 +1293,16 @@ window.CMG_SEATS = {
    "instructors": [
     "M. Suzanne Menair"
    ],
-   "seatsTotal": 32,
-   "seatsFilled": 32,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
+     "days": "MWF",
+     "startTime": "08:00",
+     "endTime": "08:50",
      "location": ""
     }
    ],
@@ -1529,16 +1313,16 @@ window.CMG_SEATS = {
    "section": "B",
    "title": "Cultural Anthropology",
    "instructors": [
-    "Farah Qureshi"
+    "Chandra Bhimull"
    ],
    "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "TR",
+     "days": "MW",
      "startTime": "11:00",
      "endTime": "12:15",
      "location": ""
@@ -1551,16 +1335,16 @@ window.CMG_SEATS = {
    "section": "C",
    "title": "Cultural Anthropology",
    "instructors": [
-    "Mehrdad Babadi"
+    "Joshua Rubin"
    ],
    "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MW",
+     "days": "TR",
      "startTime": "11:00",
      "endTime": "12:15",
      "location": ""
@@ -1569,40 +1353,14 @@ window.CMG_SEATS = {
    "dept": "Anthropology"
   },
   {
-   "code": "AY 200",
+   "code": "AY 220",
    "section": "A",
-   "title": "Digital Infrastructure and Development",
+   "title": "Visualizing Iran in Film: History, Aesthetics, and Politics",
    "instructors": [
-    "Farah Qureshi"
+    "Mehrdad Babadi"
    ],
    "seatsTotal": 18,
-   "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AY 200-A",
-    "ST 200-A"
-   ],
-   "dept": "Anthropology"
-  },
-  {
-   "code": "AY 212A",
-   "section": "A",
-   "title": "Feeling, Sensing, Thinking in Catastrophic Times",
-   "instructors": [
-    "Tanzeen R. Doha"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 19,
+   "seatsFilled": 8,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1614,73 +1372,22 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
+   "partialSchedule": true,
    "crossList": [
-    "AY 212A-A",
-    "GS 212-A"
+    "AY 220-A",
+    "CI 220-A"
    ],
-   "dept": "Global Studies"
+   "dept": "Anthropology"
   },
   {
-   "code": "AY 213A",
+   "code": "AY 252",
    "section": "A",
-   "title": "Constructing the Enemy: Race, Religion and Globalization",
+   "title": "Language, Culture, Discourse",
    "instructors": [
-    "Tanzeen R. Doha"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 20,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AY 213A-A",
-    "GS 213-A"
-   ],
-   "dept": "Global Studies"
-  },
-  {
-   "code": "AY 250",
-   "section": "A",
-   "title": "Introduction to World Music",
-   "instructors": [
-    "Natalie Zelensky"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 25,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "13:00",
-     "endTime": "14:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AY 250-A",
-    "MU 252-A"
-   ],
-   "dept": "Music"
-  },
-  {
-   "code": "AY 258",
-   "section": "A",
-   "title": "Anthropology, History, Memory",
-   "instructors": [
-    "Chandra Bhimull"
+    "Britt Halvorson"
    ],
    "seatsTotal": 18,
-   "seatsFilled": 16,
+   "seatsFilled": 10,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1692,18 +1399,14 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "crossList": [
-    "AA 258-A",
-    "AY 258-A"
-   ],
    "dept": "Anthropology"
   },
   {
-   "code": "AY 260",
+   "code": "AY 265",
    "section": "A",
-   "title": "Love and Intimacy in the Middle East",
+   "title": "AI and Inequality",
    "instructors": [
-    "Mehrdad Babadi"
+    "Farah Qureshi"
    ],
    "seatsTotal": 18,
    "seatsFilled": 11,
@@ -1712,76 +1415,6 @@ window.CMG_SEATS = {
    "credits": 4,
    "schedule": [
     {
-     "days": "MW",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "dept": "Anthropology"
-  },
-  {
-   "code": "AY 262",
-   "section": "A",
-   "title": "Music in Life, Music as Culture: Introduction to Ethnomusicology",
-   "instructors": [
-    "Natalie Zelensky"
-   ],
-   "seatsTotal": 12,
-   "seatsFilled": 12,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "AY 262-A",
-    "MU 262-A"
-   ],
-   "dept": "Music"
-  },
-  {
-   "code": "AY 266",
-   "section": "A",
-   "title": "Pixelated Parts: Race, Gender, Video Games",
-   "instructors": [
-    "Joshua Rubin"
-   ],
-   "seatsTotal": 18,
-   "seatsFilled": 5,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "14:30",
-     "endTime": "15:45",
-     "location": ""
-    }
-   ],
-   "dept": "Anthropology"
-  },
-  {
-   "code": "AY 267",
-   "section": "A",
-   "title": "Critical Perspectives on Sports and Societies",
-   "instructors": [
-    "Joshua Rubin"
-   ],
-   "seatsTotal": 18,
-   "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
      "days": "TR",
      "startTime": "11:00",
      "endTime": "12:15",
@@ -1789,26 +1422,26 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "AA 267-A",
-    "AY 267-A"
+    "AY 265-A",
+    "ST 265-A"
    ],
    "dept": "Anthropology"
   },
   {
    "code": "AY 313",
    "section": "A",
-   "title": "Researching Cultural Diversity",
+   "title": "Ethnographic Research Methods",
    "instructors": [
-    "Britt Halvorson"
+    "Farah Qureshi"
    ],
    "seatsTotal": 15,
-   "seatsFilled": 12,
+   "seatsFilled": 8,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "R",
+     "days": "T",
      "startTime": "13:00",
      "endTime": "15:30",
      "location": ""
@@ -1821,11 +1454,11 @@ window.CMG_SEATS = {
    "dept": "Anthropology"
   },
   {
-   "code": "AY 325",
+   "code": "AY 323",
    "section": "A",
-   "title": "Art, Power, and Politics",
+   "title": "Medicine, Religion, and Bioethics",
    "instructors": [
-    "Joshua Rubin"
+    "Britt Halvorson"
    ],
    "seatsTotal": 15,
    "seatsFilled": 15,
@@ -1840,14 +1473,19 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
+   "crossList": [
+    "AY 323-A",
+    "GS 323-A",
+    "ST 323-A"
+   ],
    "dept": "Anthropology"
   },
   {
-   "code": "AY 333",
+   "code": "AY 373",
    "section": "A",
-   "title": "Contemporary Theory",
+   "title": "The Anthropology of Gender and Sexuality",
    "instructors": [
-    "M. Suzanne Menair"
+    "Mehrdad Babadi"
    ],
    "seatsTotal": 15,
    "seatsFilled": 9,
@@ -1856,27 +1494,45 @@ window.CMG_SEATS = {
    "credits": 4,
    "schedule": [
     {
-     "days": "W",
+     "days": "R",
      "startTime": "13:00",
      "endTime": "15:30",
      "location": ""
     }
    ],
-   "crossList": [
-    "AA 333-A",
-    "AY 333-A"
+   "dept": "Anthropology"
+  },
+  {
+   "code": "AY 398",
+   "section": "A",
+   "title": "Media Worlds: Anthropological Approaches to Media and Mediation",
+   "instructors": [
+    "Joshua Rubin"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
    ],
    "dept": "Anthropology"
   },
   {
-   "code": "AY 341",
+   "code": "AY 421",
    "section": "A",
-   "title": "Culture, Mobility, Identity: Encounters in the African Diaspora",
+   "title": "Creative Anthropology",
    "instructors": [
     "Chandra Bhimull"
    ],
-   "seatsTotal": 15,
-   "seatsFilled": 4,
+   "seatsTotal": 12,
+   "seatsFilled": 10,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1887,24 +1543,46 @@ window.CMG_SEATS = {
      "endTime": "15:30",
      "location": ""
     }
-   ],
-   "crossList": [
-    "AA 341-A",
-    "AY 341-A"
    ],
    "dept": "Anthropology"
   },
   {
-   "code": "AY 352",
+   "code": "AY 455",
    "section": "A",
-   "title": "Liberation Struggles",
+   "title": "Intervention: The Ethics and Politics of Humanitarianism",
+   "instructors": [
+    "Tanzeen R. Doha"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 455-A",
+    "GS 455-A"
+   ],
+   "dept": "Global Studies"
+  },
+  {
+   "code": "AY 457",
+   "section": "A",
+   "title": "Insurgent Mobilities: Migrants, Activists, and the Struggle against Borders",
    "instructors": [
     "Maple Razsa"
    ],
-   "seatsTotal": 15,
-   "seatsFilled": 14,
-   "status": "O",
-   "rawStatus": "Open",
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
    "credits": 4,
    "schedule": [
     {
@@ -1915,8 +1593,8 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "AY 352-A",
-    "GS 352-A"
+    "AY 457-A",
+    "GS 457-A"
    ],
    "dept": "Global Studies"
   },
@@ -1925,12 +1603,12 @@ window.CMG_SEATS = {
    "section": "A",
    "title": "Medical Biochemistry",
    "instructors": [
-    "Julie Millard"
+    "Ron Peck"
    ],
    "seatsTotal": 24,
-   "seatsFilled": 24,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
@@ -1948,42 +1626,14 @@ window.CMG_SEATS = {
    "dept": "Colby College"
   },
   {
-   "code": "BC 367",
+   "code": "BC 368",
    "section": "A",
-   "title": "Biochemistry of the Cell I",
+   "title": "Biochemistry of the Cell II",
    "instructors": [
-    "Benedikt Blossom"
+    "Julie Millard"
    ],
-   "seatsTotal": 24,
-   "seatsFilled": 24,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "crossList": [
-    "BC 367-A",
-    "BI 367-A",
-    "CH 367-A"
-   ],
-   "dept": "Colby College"
-  },
-  {
-   "code": "BC 367",
-   "section": "B",
-   "title": "Biochemistry of the Cell I",
-   "instructors": [
-    "Robert Augustine"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 20,
+   "seatsTotal": 36,
+   "seatsFilled": 25,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -1997,21 +1647,23 @@ window.CMG_SEATS = {
    ],
    "partialSchedule": true,
    "crossList": [
-    "BC 367-B",
-    "BI 367-B",
-    "CH 367-B"
+    "BC 368-A",
+    "BI 368-A",
+    "CH 368-A"
    ],
-   "dept": "Colby College"
+   "dept": "Chemistry"
   },
   {
-   "code": "BC 367 L",
+   "code": "BC 368 L",
    "section": "A",
-   "title": "Lab: Cell Biochemistry I",
-   "instructors": [],
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Julie Millard"
+   ],
    "seatsTotal": 12,
-   "seatsFilled": 12,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 1,
    "schedule": [
     {
@@ -2022,21 +1674,23 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "BC 367 L-A",
-    "BI 367 L-A",
-    "CH 367 L-A"
+    "BC 368 L-A",
+    "BI 368 L-A",
+    "CH 368 L-A"
    ],
-   "dept": "Colby College"
+   "dept": "Chemistry"
   },
   {
-   "code": "BC 367 L",
+   "code": "BC 368 L",
    "section": "B",
-   "title": "Lab: Cell Biochemistry I",
-   "instructors": [],
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Robert Augustine"
+   ],
    "seatsTotal": 12,
-   "seatsFilled": 12,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 1,
    "schedule": [
     {
@@ -2047,21 +1701,23 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "BC 367 L-B",
-    "BI 367 L-B",
-    "CH 367 L-B"
+    "BC 368 L-B",
+    "BI 368 L-B",
+    "CH 368 L-B"
    ],
-   "dept": "Colby College"
+   "dept": "Chemistry"
   },
   {
-   "code": "BC 367 L",
+   "code": "BC 368 L",
    "section": "C",
-   "title": "Lab: Cell Biochemistry I",
-   "instructors": [],
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Vicky Hepburn"
+   ],
    "seatsTotal": 12,
-   "seatsFilled": 12,
-   "status": "C",
-   "rawStatus": "Waitlist",
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
    "credits": 1,
    "schedule": [
     {
@@ -2072,9 +1728,90 @@ window.CMG_SEATS = {
     }
    ],
    "crossList": [
-    "BC 367 L-C",
-    "BI 367 L-C",
-    "CH 367 L-C"
+    "BC 368 L-C",
+    "BI 368 L-C",
+    "CH 368 L-C"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BC 378",
+   "section": "A",
+   "title": "Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378-A",
+    "BI 378-A",
+    "CH 378-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BC 378 L",
+   "section": "A",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-A",
+    "BI 378 L-A",
+    "CH 378 L-A"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "BC 378 L",
+   "section": "B",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-B",
+    "BI 378 L-B",
+    "CH 378 L-B"
    ],
    "dept": "Colby College"
   },
@@ -2086,7 +1823,1232 @@ window.CMG_SEATS = {
     "Andrea Tilden"
    ],
    "seatsTotal": 20,
-   "seatsFilled": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "14:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 119",
+   "section": "A",
+   "title": "Plants and People",
+   "instructors": [
+    "Russell Johnson"
+   ],
+   "seatsTotal": 34,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 133",
+   "section": "A",
+   "title": "Microorganisms and Society",
+   "instructors": [
+    "Susan Childers"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 23,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164",
+   "section": "A",
+   "title": "Evolution and Diversity",
+   "instructors": [
+    "Dave Angelini"
+   ],
+   "seatsTotal": 48,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164",
+   "section": "B",
+   "title": "Evolution and Diversity",
+   "instructors": [
+    "Suegene Noh"
+   ],
+   "seatsTotal": 48,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164",
+   "section": "C",
+   "title": "Evolution and Diversity",
+   "instructors": [
+    "Kristen Nolting"
+   ],
+   "seatsTotal": 48,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "A1",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "A2",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "B1",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "B2",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "C1",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "C2",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "D1",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "E1",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 164 L",
+   "section": "E2",
+   "title": "Lab: Evolutn & Diversity",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 215",
+   "section": "A",
+   "title": "Plant Physiology",
+   "instructors": [
+    "Robert Augustine"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 215 L",
+   "section": "A",
+   "title": "Lab: Plant Physiology",
+   "instructors": [
+    "Robert Augustine"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 221",
+   "section": "A",
+   "title": "Infectious Diseases, Climate Change, and Health",
+   "instructors": [
+    "Susan Childers"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 225A",
+   "section": "A",
+   "title": "Immunology",
+   "instructors": [
+    "David Bodine"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 3,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 227",
+   "section": "A",
+   "title": "Cell Biology",
+   "instructors": [
+    "Christina Cota"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 227 L",
+   "section": "A",
+   "title": "Lab: Cell Biology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 227 L",
+   "section": "B",
+   "title": "Lab: Cell Biology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 274",
+   "section": "A",
+   "title": "Neurobiology",
+   "instructors": [
+    "Josh Martin"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 274 L",
+   "section": "A",
+   "title": "Laboratory: Neurobiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 274 L",
+   "section": "B",
+   "title": "Laboratory: Neurobiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 274 L",
+   "section": "C",
+   "title": "Laboratory: Neurobiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 275",
+   "section": "A",
+   "title": "Human Physiology",
+   "instructors": [
+    "Andrea Tilden"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 32,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 275 L",
+   "section": "A",
+   "title": "Lab: Human Physiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 275 L",
+   "section": "B",
+   "title": "Lab: Human Physiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Closed",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 275 L",
+   "section": "C",
+   "title": "Lab: Human Physiology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 278",
+   "section": "A",
+   "title": "Genomics",
+   "instructors": [
+    "Suegene Noh"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 278 L",
+   "section": "A",
+   "title": "Lab: Genomics",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 279",
+   "section": "A",
+   "title": "Genetics",
+   "instructors": [
+    "Dave Angelini"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 279 L",
+   "section": "A",
+   "title": "Laboratory: Genetics",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 279 L",
+   "section": "B",
+   "title": "Laboratory: Genetics",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 279 L",
+   "section": "C",
+   "title": "Laboratory: Genetics",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 306",
+   "section": "A",
+   "title": "Epidemiological Methods",
+   "instructors": [
+    "Jim Scott"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 306-A",
+    "SC 306-A"
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "BI 320",
+   "section": "A",
+   "title": "Evolutionary Analysis",
+   "instructors": [
+    "Kristen Nolting"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 328",
+   "section": "A",
+   "title": "Community Ecology",
+   "instructors": [
+    "Allison Barner"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 328-A",
+    "ES 328-A"
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 328 L",
+   "section": "A",
+   "title": "Laboratory: Community Ecology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 328 L-A",
+    "ES 328 L-A"
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 334",
+   "section": "A",
+   "title": "Ornithology",
+   "instructors": [
+    "Catherine Bevier"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 334 L",
+   "section": "A",
+   "title": "Lab: Ornithology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 334 L",
+   "section": "B",
+   "title": "Lab: Ornithology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 338",
+   "section": "A",
+   "title": "Forest Ecosystems",
+   "instructors": [
+    "Colby Bosley-Smith"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 338-A",
+    "ES 338-A"
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "BI 362",
+   "section": "A",
+   "title": "Medical Biochemistry",
+   "instructors": [
+    "Ron Peck"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 362-A",
+    "BI 362-A",
+    "CH 362-A"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "BI 368",
+   "section": "A",
+   "title": "Biochemistry of the Cell II",
+   "instructors": [
+    "Julie Millard"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 25,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "BC 368-A",
+    "BI 368-A",
+    "CH 368-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BI 368 L",
+   "section": "A",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Julie Millard"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-A",
+    "BI 368 L-A",
+    "CH 368 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BI 368 L",
+   "section": "B",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Robert Augustine"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-B",
+    "BI 368 L-B",
+    "CH 368 L-B"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BI 368 L",
+   "section": "C",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Vicky Hepburn"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-C",
+    "BI 368 L-C",
+    "CH 368 L-C"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BI 374",
+   "section": "A",
+   "title": "Advanced Neurobiology",
+   "instructors": [
+    "Josh Martin"
+   ],
+   "seatsTotal": 29,
+   "seatsFilled": 29,
+   "status": "C",
+   "rawStatus": "Closed",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 378",
+   "section": "A",
+   "title": "Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378-A",
+    "BI 378-A",
+    "CH 378-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "BI 378 L",
+   "section": "A",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-A",
+    "BI 378 L-A",
+    "CH 378 L-A"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "BI 378 L",
+   "section": "B",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-B",
+    "BI 378 L-B",
+    "CH 378 L-B"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "BI 382",
+   "section": "A",
+   "title": "Population Modeling",
+   "instructors": [
+    "Kyle Coblentz"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "BI 382-A",
+    "ES 382-A"
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 402",
+   "section": "A",
+   "title": "Biology Senior Seminar: The Inner Life of Plants",
+   "instructors": [
+    "Robert Augustine"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 402",
+   "section": "B",
+   "title": "Biology Senior Seminar: Animal Communication",
+   "instructors": [
+    "Catherine Bevier"
+   ],
+   "seatsTotal": 13,
+   "seatsFilled": 13,
    "status": "C",
    "rawStatus": "Waitlist",
    "credits": 1,
@@ -2101,13 +3063,439 @@ window.CMG_SEATS = {
    "dept": "Biology"
   },
   {
-   "code": "BI 106",
-   "section": "A",
-   "title": "Introduction to Epidemiology",
+   "code": "BI 402",
+   "section": "C",
+   "title": "Biology Senior Seminar: Transcription Factors",
    "instructors": [
-    "Jim Scott"
+    "Russell Johnson"
    ],
-   "seatsTotal": 28,
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "BI 402",
+   "section": "D",
+   "title": "Biology Seminar: Whence the Eukaryotes?",
+   "instructors": [
+    "Andrea Tilden"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "CE 124",
+   "section": "A",
+   "title": "In the News: Understanding the American Political Moment",
+   "instructors": [
+    "Alison Beyea"
+   ],
+   "seatsTotal": 125,
+   "seatsFilled": 41,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "18:00",
+     "endTime": "19:00",
+     "location": ""
+    }
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "CE 200",
+   "section": "A",
+   "title": "Engaged Citizenship",
+   "instructors": [],
+   "seatsTotal": 250,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "Colby College"
+  },
+  {
+   "code": "CE 201",
+   "section": "A",
+   "title": "Rebuilding Democracy Through Discourse: Theory and Practice",
+   "instructors": [
+    "Alison Beyea"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "CH 122",
+   "section": "A",
+   "title": "Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122-A",
+    "ER 122-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 122 L",
+   "section": "A",
+   "title": "Lab: Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122 L-A",
+    "ER 122 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 122 L",
+   "section": "B",
+   "title": "Lab: Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122 L-B",
+    "ER 122 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142",
+   "section": "A",
+   "title": "General Chemistry II",
+   "instructors": [
+    "Benedikt Blossom"
+   ],
+   "seatsTotal": 60,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142",
+   "section": "B",
+   "title": "General Chemistry II",
+   "instructors": [
+    "Karena McKinney"
+   ],
+   "seatsTotal": 61,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "A",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "B1",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "B2",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "C",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "D",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 142 L",
+   "section": "E",
+   "title": "Laboratory: General Chem",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 147",
+   "section": "A",
+   "title": "Comprehensive General Chemistry",
+   "instructors": [
+    "Whitney King"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 147 L",
+   "section": "A",
+   "title": "Lab: Comprehnsv Gen Chem",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 147 L",
+   "section": "B",
+   "title": "Lab: Comprehnsv Gen Chem",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242",
+   "section": "A",
+   "title": "Organic Chemistry II",
+   "instructors": [
+    "Dasan Thamattoor"
+   ],
+   "seatsTotal": 50,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242",
+   "section": "B",
+   "title": "Organic Chemistry II",
+   "instructors": [
+    "Dasan Thamattoor"
+   ],
+   "seatsTotal": 50,
    "seatsFilled": 26,
    "status": "O",
    "rawStatus": "Open",
@@ -2120,24 +3508,502 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "crossList": [
-    "BI 106-A",
-    "SC 106-A"
-   ],
-   "dept": "Statistics"
+   "dept": "Chemistry"
   },
   {
-   "code": "BI 118",
+   "code": "CH 242 L",
    "section": "A",
-   "title": "Sustainable Agriculture and Food Systems",
-   "instructors": [
-    "Andrew Marshall"
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:50",
+     "location": ""
+    }
    ],
-   "seatsTotal": 45,
-   "seatsFilled": 45,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242 L",
+   "section": "B1",
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242 L",
+   "section": "B2",
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242 L",
+   "section": "C",
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242 L",
+   "section": "D1",
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "08:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 242 L",
+   "section": "D2",
+   "title": "Lab: Organic Chem II",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 261",
+   "section": "A",
+   "title": "Chemistry of Aqueous Environments",
+   "instructors": [
+    "Whitney King"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 261-A",
+    "ES 261-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 342",
+   "section": "A",
+   "title": "Physical Chemistry: Quantum and Statistical Mechanics",
+   "instructors": [
+    "Lindsey Madison"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 362",
+   "section": "A",
+   "title": "Medical Biochemistry",
+   "instructors": [
+    "Ron Peck"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 362-A",
+    "BI 362-A",
+    "CH 362-A"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "CH 368",
+   "section": "A",
+   "title": "Biochemistry of the Cell II",
+   "instructors": [
+    "Julie Millard"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 25,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "BC 368-A",
+    "BI 368-A",
+    "CH 368-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 368 L",
+   "section": "A",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Julie Millard"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-A",
+    "BI 368 L-A",
+    "CH 368 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 368 L",
+   "section": "B",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Robert Augustine"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-B",
+    "BI 368 L-B",
+    "CH 368 L-B"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 368 L",
+   "section": "C",
+   "title": "Lab:Cell Biochemistry II",
+   "instructors": [
+    "Vicky Hepburn"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "17:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 368 L-C",
+    "BI 368 L-C",
+    "CH 368 L-C"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 378",
+   "section": "A",
+   "title": "Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378-A",
+    "BI 378-A",
+    "CH 378-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 378 L",
+   "section": "A",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-A",
+    "BI 378 L-A",
+    "CH 378 L-A"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "CH 378 L",
+   "section": "B",
+   "title": "Lab: Molecular Biology",
+   "instructors": [
+    "Yee Mon Thu"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BC 378 L-B",
+    "BI 378 L-B",
+    "CH 378 L-B"
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "CH 411",
+   "section": "A",
+   "title": "Inorganic Chemistry",
+   "instructors": [
+    "Reuben Hudson"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 413",
+   "section": "A",
+   "title": "Inorganic Laboratory Studies",
+   "instructors": [
+    "Reuben Hudson"
+   ],
+   "seatsTotal": 8,
+   "seatsFilled": 8,
    "status": "C",
    "rawStatus": "Waitlist",
-   "credits": 3,
+   "credits": 2,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 442",
+   "section": "A",
+   "title": "Computational Chemistry",
+   "instructors": [
+    "Lindsey Madison"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 494",
+   "section": "A",
+   "title": "Senior Seminar",
+   "instructors": [
+    "Whitney King"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CH 494",
+   "section": "B",
+   "title": "Senior Seminar: for Juniors",
+   "instructors": [
+    "Whitney King"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Chemistry"
+  },
+  {
+   "code": "CI 217",
+   "section": "A",
+   "title": "Fundamentals of Video Production",
+   "instructors": [
+    "Erin Murphy"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
    "schedule": [
     {
      "days": "TR",
@@ -2146,20 +4012,47 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Cinema Studies"
   },
   {
-   "code": "BI 118",
-   "section": "B",
-   "title": "Sustainable Agriculture and Food Systems",
+   "code": "CI 220",
+   "section": "A",
+   "title": "Visualizing Iran in Film: History, Aesthetics, and Politics",
    "instructors": [
-    "Andrew Marshall"
+    "Mehrdad Babadi"
    ],
-   "seatsTotal": 46,
-   "seatsFilled": 46,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 3,
+   "seatsTotal": 18,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "AY 220-A",
+    "CI 220-A"
+   ],
+   "dept": "Anthropology"
+  },
+  {
+   "code": "CI 231",
+   "section": "A",
+   "title": "New Media, Digital Identities",
+   "instructors": [
+    "Seth Kim"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
    "schedule": [
     {
      "days": "TR",
@@ -2168,16 +4061,8201 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "CI 252",
+   "section": "A",
+   "title": "History of International Cinema II",
+   "instructors": [
+    "Steve Wurtzler"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "CI 252-A",
+    "EN 252-A"
+   ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "CI 254",
+   "section": "A",
+   "title": "The Self-Reflexive Documentary",
+   "instructors": [
+    "Erin Murphy"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "CI 280A",
+   "section": "A",
+   "title": "Topics in Global Cinema: Contemporary South Korean Culture",
+   "instructors": [
+    "Seth Kim"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CI 280A-A",
+    "EA 280A-A"
+   ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "CL 133",
+   "section": "A",
+   "title": "Greek Myth and Literature",
+   "instructors": [
+    "Kerill O'Neill"
+   ],
+   "seatsTotal": 110,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "CL 153",
+   "section": "A",
+   "title": "Environmental Approaches to Antiquity",
+   "instructors": [
+    "James Taylor"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "CL 260",
+   "section": "A",
+   "title": "Cities and Urbanisms of the Ancient WorldCities and Urbanisms of the Ancient World",
+   "instructors": [
+    "Marta Ameri"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AR 260-A",
+    "CL 260-A"
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "CL 398",
+   "section": "A",
+   "title": "Ancient Medicine and Magic",
+   "instructors": [
+    "Kassandra Miller"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "CN 126",
+   "section": "A",
+   "title": "Elementary Chinese II",
+   "instructors": [
+    "Andie Wang"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 5,
+   "schedule": [
+    {
+     "days": "MTWRF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 128",
+   "section": "A",
+   "title": "Intermediate Chinese II",
+   "instructors": [
+    "Andie Wang"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 135",
+   "section": "A",
+   "title": "Chinese Conversation I",
+   "instructors": [],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 235",
+   "section": "A",
+   "title": "Chinese Conversation II",
+   "instructors": [],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 322",
+   "section": "A",
+   "title": "Third-Year Chinese II",
+   "instructors": [
+    "Hong Zhang"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 335",
+   "section": "A",
+   "title": "Chinese Conversation III",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CN 434",
+   "section": "A",
+   "title": "Docu-China: Advanced Readings in Chinese",
+   "instructors": [
+    "Hong Zhang"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "CS 152",
+   "section": "A",
+   "title": "Computational Thinking: Science",
+   "instructors": [
+    "Allen Harper"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 152",
+   "section": "B",
+   "title": "Computational Thinking: Science",
+   "instructors": [
+    "Allen Harper"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 152 L",
+   "section": "A",
+   "title": "Lab: Comp Thkg: Science",
+   "instructors": [
+    "Allen Harper"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:30",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 152 L",
+   "section": "B",
+   "title": "Lab: Comp Thkg: Science",
+   "instructors": [
+    "Allen Harper"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "14:30",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 231",
+   "section": "A",
+   "title": "Data Structures and Algorithms",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 231",
+   "section": "B",
+   "title": "Data Structures and Algorithms",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 231 L",
+   "section": "A",
+   "title": "Lab: Data Struct/Algrthm",
+   "instructors": [
+    "Hannen Wolfe"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 231 L",
+   "section": "B",
+   "title": "Lab: Data Struct/Algrthm",
+   "instructors": [
+    "Hannen Wolfe"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 232",
+   "section": "A",
+   "title": "Computer Organization",
+   "instructors": [
+    "Tahiya Chowdhury"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 232 L",
+   "section": "A",
+   "title": "Lab: Computer Org",
+   "instructors": [
+    "Ying Li"
+   ],
+   "seatsTotal": 13,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "14:20",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 232 L",
+   "section": "B",
+   "title": "Lab: Computer Org",
+   "instructors": [
+    "Ying Li"
+   ],
+   "seatsTotal": 13,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "14:30",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 251",
+   "section": "A",
+   "title": "Data Analysis and Visualization",
+   "instructors": [
+    "Hannen Wolfe"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 251 L",
+   "section": "A",
+   "title": "Lab: Data Analysis/Vis",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "14:20",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 251 L",
+   "section": "B",
+   "title": "Lab: Data Analysis/Vis",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "14:30",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 252",
+   "section": "A",
+   "title": "Mathematical Data Analysis and Visualization",
+   "instructors": [
+    "Oliver Layton"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 252 L",
+   "section": "A",
+   "title": "Lab: Math Data Analysis",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "14:20",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 252 L",
+   "section": "B",
+   "title": "Lab: Math Data Analysis",
+   "instructors": [
+    "Naser Al Madi"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "14:30",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 310",
+   "section": "A",
+   "title": "Creating Future Worlds: Computing, Ethics, and Society",
+   "instructors": [
+    "Stacy Doore"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 333",
+   "section": "A",
+   "title": "Programming Languages",
+   "instructors": [
+    "Maximillian Bender"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 343",
+   "section": "A",
+   "title": "Neural Networks",
+   "instructors": [
+    "Tahiya Chowdhury"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 346",
+   "section": "A",
+   "title": "Computational Modeling Simulation I: Interdisciplinary Science",
+   "instructors": [
+    "Eric Aaron"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 375",
+   "section": "A",
+   "title": "Analysis of Algorithms",
+   "instructors": [
+    "Eric Aaron"
+   ],
+   "seatsTotal": 22,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 376",
+   "section": "A",
+   "title": "Algorithm Design and Analysis",
+   "instructors": [
+    "Eric Aaron"
+   ],
+   "seatsTotal": 22,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 430",
+   "section": "A",
+   "title": "Advanced Database Design, Development, and Deployment",
+   "instructors": [
+    "Stacy Doore"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 431",
+   "section": "A",
+   "title": "Advanced Computer Networks",
+   "instructors": [
+    "Ying Li"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 444",
+   "section": "A",
+   "title": "Deep Learning",
+   "instructors": [
+    "Oliver Layton"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 36,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 486",
+   "section": "A",
+   "title": "Modern Topics in Algorithmic Game Theory",
+   "instructors": [
+    "Maximillian Bender"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "CS 498",
+   "section": "A",
+   "title": "Language Models",
+   "instructors": [
+    "Vijayanta Jain"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Computer Science"
+  },
+  {
+   "code": "EA 146",
+   "section": "A",
+   "title": "Modern East Asian History, 1600-Present",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 146-A",
+    "HI 146-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "EA 150",
+   "section": "A",
+   "title": "Foundations in East Asian Studies",
+   "instructors": [
+    "Kim Besio"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "EA 210",
+   "section": "A",
+   "title": "Popular Music in East Asia: Hybridization and Globalization",
+   "instructors": [
+    "Yiqing Ma"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 210-A",
+    "MU 212-A"
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "EA 216",
+   "section": "A",
+   "title": "Nuclear Disasters and Trauma in Japanese Cinema and BeyondNuclear Disasters and Trauma in Japanese Cinema and Beyond",
+   "instructors": [
+    "Rio Katayama"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 18,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "EA 229",
+   "section": "A",
+   "title": "Gods, Ghosts, and Goblins: Japanese Mythology and Folklore",
+   "instructors": [
+    "Laura Nuffer"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 20,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "EA 231",
+   "section": "A",
+   "title": "The Chinese Novel: Vignettes of Life in Imperial China",
+   "instructors": [
+    "Kim Besio"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "EA 256",
+   "section": "A",
+   "title": "Introduction to East Asian Politics",
+   "instructors": [
+    "Gloria Xiong"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 256-A",
+    "GO 256-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "EA 280A",
+   "section": "A",
+   "title": "Topics in Global Cinema: Contemporary South Korean Culture",
+   "instructors": [
+    "Seth Kim"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CI 280A-A",
+    "EA 280A-A"
+   ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "EA 298A",
+   "section": "A",
+   "title": "Mongols and More: Inner Asia in China’s Past",
+   "instructors": [
+    "Sarah Bramao-Ramos"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 298A-A",
+    "HI 298A-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "EA 351",
+   "section": "A",
+   "title": "Desiring Asia: Gender and Sexuality in East Asia",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 351-A",
+    "HI 351-A",
+    "WG 351-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "EA 398A",
+   "section": "A",
+   "title": "History from the Inner Chambers: Women and Gender in Chinese History",
+   "instructors": [
+    "Sarah Bramao-Ramos"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 398A-A",
+    "HI 398A-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "EC 133",
+   "section": "A",
+   "title": "Principles of Microeconomics",
+   "instructors": [
+    "Mary Peshoff"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 133",
+   "section": "B",
+   "title": "Principles of Microeconomics",
+   "instructors": [
+    "Mary Peshoff"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 133",
+   "section": "C",
+   "title": "Principles of Microeconomics",
+   "instructors": [
+    "Mary Peshoff"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 134",
+   "section": "A",
+   "title": "Principles of Macroeconomics",
+   "instructors": [
+    "James Siodla"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 134",
+   "section": "B",
+   "title": "Principles of Macroeconomics",
+   "instructors": [
+    "James Siodla"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 134",
+   "section": "C",
+   "title": "Principles of Macroeconomics",
+   "instructors": [
+    "Kathrin Ellieroth"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "08:00",
+     "endTime": "09:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 134",
+   "section": "D",
+   "title": "Principles of Macroeconomics",
+   "instructors": [
+    "Kathrin Ellieroth"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 210",
+   "section": "A",
+   "title": "Financial Accounting and Analysis",
+   "instructors": [
+    "Linwood Downs"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 211",
+   "section": "A",
+   "title": "Corporate Finance I",
+   "instructors": [
+    "Yang Fan"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 223",
+   "section": "A",
+   "title": "Microeconomic Theory",
+   "instructors": [
+    "Erin Giffin"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 223",
+   "section": "B",
+   "title": "Microeconomic Theory",
+   "instructors": [
+    "Erin Giffin"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 224",
+   "section": "A",
+   "title": "Macroeconomic Theory",
+   "instructors": [
+    "Dave Findlay"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:30",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 224",
+   "section": "B",
+   "title": "Macroeconomic Theory",
+   "instructors": [
+    "Effie Karfaki"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 23,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 224",
+   "section": "C",
+   "title": "Macroeconomic Theory",
+   "instructors": [
+    "Effie Karfaki"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 225",
+   "section": "A",
+   "title": "Research Methods and Statistics for Economics",
+   "instructors": [
+    "Andreas Waldkirch"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 225",
+   "section": "B",
+   "title": "Research Methods and Statistics for Economics",
+   "instructors": [
+    "Andreas Waldkirch"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 225",
+   "section": "C",
+   "title": "Research Methods and Statistics for Economics",
+   "instructors": [
+    "Benjamin Scharadin"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 225",
+   "section": "D",
+   "title": "Research Methods and Statistics for Economics",
+   "instructors": [
+    "Benjamin Scharadin"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 231",
+   "section": "A",
+   "title": "Environmental and Natural Resource Economics",
+   "instructors": [
+    "Jen Meredith"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EC 231-A",
+    "ES 231-A"
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 235",
+   "section": "A",
+   "title": "Organizational Strategy and Economics",
+   "instructors": [
+    "Linwood Downs"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 253",
+   "section": "A",
+   "title": "The American Dream and the American Worker",
+   "instructors": [
+    "Rob Lester"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 22,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 311",
+   "section": "A",
+   "title": "Corporate Finance II",
+   "instructors": [
+    "Ekaterina Seregina"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 23,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 311",
+   "section": "B",
+   "title": "Corporate Finance II",
+   "instructors": [
+    "Ekaterina Seregina"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 316",
+   "section": "A",
+   "title": "The Political Economy of Public Health",
+   "instructors": [
+    "Raymond Caraher"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 24,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 325",
+   "section": "A",
+   "title": "Econometrics",
+   "instructors": [
+    "Daniel LaFave"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 325",
+   "section": "B",
+   "title": "Econometrics",
+   "instructors": [
+    "Sanval Nasim"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 24,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 325",
+   "section": "C",
+   "title": "Econometrics",
+   "instructors": [
+    "Sanval Nasim"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 334",
+   "section": "A",
+   "title": "Economics of Education",
+   "instructors": [
+    "Stephanie Owen"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 23,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 338",
+   "section": "A",
+   "title": "Money, Banking, and Monetary Policy",
+   "instructors": [
+    "Dave Findlay"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 343",
+   "section": "A",
+   "title": "Environment and Development",
+   "instructors": [
+    "Jen Meredith"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 379",
+   "section": "A",
+   "title": "Game Theory",
+   "instructors": [
+    "Tim Hubbard"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 24,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 432",
+   "section": "A",
+   "title": "Reproductive Rights, Health, and Policy",
+   "instructors": [
+    "Raymond Caraher"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 15,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 452",
+   "section": "A",
+   "title": "Senior Thesis Seminar",
+   "instructors": [
+    "Kathrin Ellieroth"
+   ],
+   "seatsTotal": 99,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "15:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 469",
+   "section": "A",
+   "title": "Seminar: Quantitative Methods in Finance",
+   "instructors": [
+    "Yang Fan"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 474",
+   "section": "A",
+   "title": "Seminar: Cradles and Careers over US History.",
+   "instructors": [
+    "Rob Lester"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 475",
+   "section": "A",
+   "title": "Seminar: Health and Global Development",
+   "instructors": [
+    "Daniel LaFave"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 15,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 476",
+   "section": "A",
+   "title": "Seminar: Access, Affordability, and Equity in Higher Education",
+   "instructors": [
+    "Stephanie Owen"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 478",
+   "section": "A",
+   "title": "Seminar: U.S. Social Safety Net",
+   "instructors": [
+    "Samara Gunter"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Economics"
+  },
+  {
+   "code": "EC 479",
+   "section": "A",
+   "title": "Seminar: Auctions",
+   "instructors": [
+    "Tim Hubbard"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 15,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "ED 101",
+   "section": "A",
+   "title": "Education and Social Justice",
+   "instructors": [
+    "Lauren Yoshizawa"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 192",
+   "section": "A",
+   "title": "Sexual Violence Prevention Peer Educator Training",
+   "instructors": [
+    "Emily Schusterbauer"
+   ],
+   "seatsTotal": 99,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "19:00",
+     "endTime": "20:00",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 214",
+   "section": "A",
+   "title": "The Ethics and Uses of Technology in Education",
+   "instructors": [
+    "Sherry Pineau Brown"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 217",
+   "section": "A",
+   "title": "Education Policy and Reform",
+   "instructors": [
+    "Lauren Yoshizawa"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 248",
+   "section": "A",
+   "title": "Emerging Adults: College, Career, and Postsecondary Development",
+   "instructors": [
+    "Pei Pei Liu"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 342",
+   "section": "A",
+   "title": "Community-Focused Project-Based Learning Experience in Schools",
+   "instructors": [
+    "Sherry Pineau Brown"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "creditsMax": 2,
+   "dept": "Education"
+  },
+  {
+   "code": "ED 398",
+   "section": "A",
+   "title": "Decolonizing Education",
+   "instructors": [
+    "Nicole Auffant"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 398A",
+   "section": "A",
+   "title": "Gender and Education",
+   "instructors": [
+    "Nicole Auffant"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 433",
+   "section": "A",
+   "title": "Student Teaching Practicum",
+   "instructors": [
+    "Sherry Pineau Brown"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "19:00",
+     "endTime": "21:30",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "ED 493B",
+   "section": "A",
+   "title": "Senior Seminar: Instructional Theory and Design",
+   "instructors": [
+    "Pei Pei Liu"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Education"
+  },
+  {
+   "code": "EN 120J",
+   "section": "A",
+   "title": "Language, Thought, and Writing: True Crime",
+   "instructors": [
+    "Melissa Heide"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 120Q",
+   "section": "A",
+   "title": "Language, Thought, and Writing: Scenes of Displacement, Migration, and Exile",
+   "instructors": [
+    "Mohammad Shabangu"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 178",
+   "section": "A",
+   "title": "Language, Thought, and Writing: Introduction to Creative Writing",
+   "instructors": [
+    "emily danforth"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 200",
+   "section": "A",
+   "title": "Foundations of Literary Studies",
+   "instructors": [
+    "Megan Cook"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 200",
+   "section": "B",
+   "title": "Foundations of Literary Studies",
+   "instructors": [
+    "Katherine Stubbs"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 205",
+   "section": "B",
+   "title": "Enlightenment to AI",
+   "instructors": [
+    "Aaron Hanlon"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 21,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 252",
+   "section": "A",
+   "title": "History of International Cinema II",
+   "instructors": [
+    "Steve Wurtzler"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "CI 252-A",
+    "EN 252-A"
+   ],
+   "dept": "Cinema Studies"
+  },
+  {
+   "code": "EN 264D",
+   "section": "A",
+   "title": "Comparative Studies: American Literature and Foodways, Eaters and the Eaten",
+   "instructors": [
+    "Grace McGowan"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 264D-A",
+    "ES 264D-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 265",
+   "section": "A",
+   "title": "Early British Literary History: from Beowulf to Blake",
+   "instructors": [
+    "Melissa Heide"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 271",
+   "section": "A",
+   "title": "Critical Theory",
+   "instructors": [
+    "Nicholas Silcox"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 278",
+   "section": "A",
+   "title": "Fiction Writing I",
+   "instructors": [
+    "emily danforth"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 278",
+   "section": "B",
+   "title": "Fiction Writing I",
+   "instructors": [
+    "emily danforth"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 278",
+   "section": "C",
+   "title": "Fiction Writing I",
+   "instructors": [
+    "Sarah Braunstein"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 279",
+   "section": "A",
+   "title": "Poetry Writing I",
+   "instructors": [
+    "Arisa White"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 280",
+   "section": "A",
+   "title": "Creative Nonfiction Writing I",
+   "instructors": [
+    "Emerson Whitney"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 305",
+   "section": "A",
+   "title": "Oceanic Humanities",
+   "instructors": [
+    "Nicholas Silcox"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 305-A",
+    "ES 305-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 342",
+   "section": "A",
+   "title": "Literature of the Urban and Rural",
+   "instructors": [
+    "Grace McGowan"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 342-A",
+    "ES 322-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 354",
+   "section": "A",
+   "title": "Reading with Computers",
+   "instructors": [
+    "Aaron Hanlon"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 355",
+   "section": "A",
+   "title": "Staging Pirates and Captives in Early Modern Romance",
+   "instructors": [
+    "Dyani Taff"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 355-A",
+    "ES 355-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 366",
+   "section": "A",
+   "title": "Writing the Crisis: Post-Apartheid Literature in Focus",
+   "instructors": [
+    "Mohammad Shabangu"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 378",
+   "section": "A",
+   "title": "Fiction Writing II",
+   "instructors": [
+    "Sarah Braunstein"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 379B",
+   "section": "A",
+   "title": "Poetry Writing II: Experimental Poetics",
+   "instructors": [
+    "Zach Peckham"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 380",
+   "section": "A",
+   "title": "Creative Nonfiction Writing II: Advanced course in creative nonfiction",
+   "instructors": [
+    "Emerson Whitney"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 386K",
+   "section": "A",
+   "title": "Special Topics: Literary Editing & PublishingSpecial Topics: Literary Editing & Publishing",
+   "instructors": [
+    "Zach Peckham"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 413D",
+   "section": "A",
+   "title": "Author Course: Geoffrey Chaucer",
+   "instructors": [
+    "Megan Cook"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 413K",
+   "section": "A",
+   "title": "Author Course: Toni Morrison",
+   "instructors": [
+    "Grace McGowan"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 493L",
+   "section": "A",
+   "title": "Seminar: Women, Science, and Politics in 17th C Literature",
+   "instructors": [
+    "Dyani Taff"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 493L-A",
+    "ES 493L-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "EN 493T",
+   "section": "A",
+   "title": "Senior Seminar: The Gilded Age and Its Shadows",
+   "instructors": [
+    "Katherine Stubbs"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "ER 122",
+   "section": "A",
+   "title": "Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122-A",
+    "ER 122-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "ER 122 L",
+   "section": "A",
+   "title": "Lab: Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122 L-A",
+    "ER 122 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "ER 122 L",
+   "section": "A",
+   "title": "Lab: Earth Systems Chemistry II",
+   "instructors": [
+    "Greg Drozd"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 122 L-B",
+    "ER 122 L-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "ER 123",
+   "section": "A",
+   "title": "How to Build a Habitable Planet",
+   "instructors": [
+    "Bill Sullivan"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 123 L",
+   "section": "A",
+   "title": "Lab: Habitable Planet",
+   "instructors": [
+    "Tom Whittaker"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 123 L",
+   "section": "B",
+   "title": "Lab: Habitable Planet",
+   "instructors": [
+    "Tom Whittaker"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 129",
+   "section": "A",
+   "title": "The Water Planet",
+   "instructors": [
+    "Evan Dethier"
+   ],
+   "seatsTotal": 36,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 129 L",
+   "section": "A",
+   "title": "Lab: The Water Planet",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 129 L",
+   "section": "B",
+   "title": "Lab: The Water Planet",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 228",
+   "section": "A",
+   "title": "Earth Materials",
+   "instructors": [
+    "Tasha Dunn"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 262",
+   "section": "A",
+   "title": "Earth's Climate: Past, Present, and Future",
+   "instructors": [
+    "Bess Koffman"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "ER 262-A",
+    "ES 262-A"
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ER 331",
+   "section": "A",
+   "title": "Plate Tectonics",
+   "instructors": [
+    "Bill Sullivan"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ES 118",
+   "section": "A",
+   "title": "Environment and Society",
+   "instructors": [
+    "Alison Bates"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 118",
+   "section": "B",
+   "title": "Environment and Society",
+   "instructors": [
+    "Chris Walker"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 118",
+   "section": "C",
+   "title": "Environment and Society",
+   "instructors": [
+    "Nick Funnell"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 120E",
+   "section": "B",
+   "title": "Writing a Path to Sensible Environmental Solutions",
+   "instructors": [
+    "Amanda Gavin"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 212",
+   "section": "A",
+   "title": "Introduction to GIS and Remote Sensing",
+   "instructors": [
+    "Philip Nyhus"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 218",
+   "section": "A",
+   "title": "Exploratory Data Analysis in R",
+   "instructors": [
+    "Manny Gimond"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 222",
+   "section": "A",
+   "title": "Communicating Global Change Science",
+   "instructors": [
+    "Rachel Sipler"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 231",
+   "section": "A",
+   "title": "Environmental and Natural Resource Economics",
+   "instructors": [
+    "Jen Meredith"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EC 231-A",
+    "ES 231-A"
+   ],
+   "dept": "Economics"
+  },
+  {
+   "code": "ES 233",
+   "section": "A",
+   "title": "Environmental Policy",
+   "instructors": [
+    "Philip Nyhus"
+   ],
+   "seatsTotal": 50,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 238",
+   "section": "A",
+   "title": "Renewable Energy Systems",
+   "instructors": [
+    "Alison Bates"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 243",
+   "section": "A",
+   "title": "Environmental Ethics",
+   "instructors": [
+    "Keith Peterson"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ES 243-A",
+    "PL 243-A"
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "ES 250",
+   "section": "A",
+   "title": "Methods and Analysis for Environmental Studies",
+   "instructors": [
+    "Diana Elhard"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 261",
+   "section": "A",
+   "title": "Chemistry of Aqueous Environments",
+   "instructors": [
+    "Whitney King"
+   ],
+   "seatsTotal": 32,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "CH 261-A",
+    "ES 261-A"
+   ],
+   "dept": "Chemistry"
+  },
+  {
+   "code": "ES 262",
+   "section": "A",
+   "title": "Earth's Climate: Past, Present, and Future",
+   "instructors": [
+    "Bess Koffman"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "ER 262-A",
+    "ES 262-A"
+   ],
+   "dept": "Earth Sciences (formerly Geology)"
+  },
+  {
+   "code": "ES 264D",
+   "section": "A",
+   "title": "Comparative Studies: American Literature and Foodways, Eaters and the Eaten",
+   "instructors": [
+    "Grace McGowan"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 264D-A",
+    "ES 264D-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "ES 270",
+   "section": "A",
+   "title": "Applied Ecology",
+   "instructors": [
+    "Justin Becknell"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 270 L",
+   "section": "A",
+   "title": "Lab: Applied Ecology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 270 L",
+   "section": "B",
+   "title": "Lab: Applied Ecology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 305",
+   "section": "A",
+   "title": "Oceanic Humanities",
+   "instructors": [
+    "Nicholas Silcox"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 305-A",
+    "ES 305-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "ES 315",
+   "section": "A",
+   "title": "Plastics, Power, Politics",
+   "instructors": [
+    "Diana Elhard"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 320",
+   "section": "A",
+   "title": "Tropical Island Resiliency",
+   "instructors": [
+    "Alejandra Ortiz"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 322",
+   "section": "A",
+   "title": "Literature of the Urban and Rural",
+   "instructors": [
+    "Grace McGowan"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 342-A",
+    "ES 322-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "ES 328",
+   "section": "A",
+   "title": "Community Ecology",
+   "instructors": [
+    "Allison Barner"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 328-A",
+    "ES 328-A"
+   ],
    "dept": "Biology"
   },
   {
-   "code": "BI 124",
+   "code": "ES 328 L",
    "section": "A",
-   "title": "Unraveling the Answers to Beautiful Biological Questions",
+   "title": "Laboratory: Community Ecology",
+   "instructors": [],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 328 L-A",
+    "ES 328 L-A"
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "ES 338",
+   "section": "A",
+   "title": "Forest Ecosystems",
    "instructors": [
-    "Carol Hurney"
+    "Colby Bosley-Smith"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 338-A",
+    "ES 338-A"
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 344",
+   "section": "A",
+   "title": "Marine Fisheries Management",
+   "instructors": [
+    "Nick Funnell"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 347",
+   "section": "A",
+   "title": "Smart Earth: AI and Remote Sensing for Environmental Challenges",
+   "instructors": [
+    "Alejandra Ortiz"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 348",
+   "section": "A",
+   "title": "U.S. Environmental History",
+   "instructors": [
+    "Danae Jacobson"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ES 348-A",
+    "HI 348-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "ES 355",
+   "section": "A",
+   "title": "Staging Pirates and Captives in Early Modern Romance",
+   "instructors": [
+    "Dyani Taff"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 355-A",
+    "ES 355-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "ES 356",
+   "section": "A",
+   "title": "Aquatic Ecosystems",
+   "instructors": [
+    "Amanda Gavin"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 366",
+   "section": "A",
+   "title": "Pollution and Human Health",
+   "instructors": [
+    "Gail Carlson"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 382",
+   "section": "A",
+   "title": "Population Modeling",
+   "instructors": [
+    "Kyle Coblentz"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "crossList": [
+    "BI 382-A",
+    "ES 382-A"
+   ],
+   "dept": "Biology"
+  },
+  {
+   "code": "ES 398",
+   "section": "A",
+   "title": "Environmental and Social Drivers of Reproductive Health",
+   "instructors": [
+    "Brianna Keefe-Oates"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 402",
+   "section": "A",
+   "title": "Environmental Studies Colloquium",
+   "instructors": [
+    "Justin Becknell"
+   ],
+   "seatsTotal": 55,
+   "seatsFilled": 28,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "20:15",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Environmental Studies"
+  },
+  {
+   "code": "ES 493L",
+   "section": "A",
+   "title": "Seminar: Women, Science, and Politics in 17th C Literature",
+   "instructors": [
+    "Dyani Taff"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EN 493L-A",
+    "ES 493L-A"
+   ],
+   "dept": "English"
+  },
+  {
+   "code": "FR 125",
+   "section": "A",
+   "title": "French I",
+   "instructors": [
+    "Chanelle Dupuis"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 126",
+   "section": "A",
+   "title": "French II",
+   "instructors": [
+    "Audrey Brunetaux"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 126",
+   "section": "B",
+   "title": "French II",
+   "instructors": [
+    "Audrey Brunetaux"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 127",
+   "section": "A",
+   "title": "French III",
+   "instructors": [
+    "Flavien Falantin"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 127",
+   "section": "B",
+   "title": "French III",
+   "instructors": [
+    "Flavien Falantin"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 128",
+   "section": "A",
+   "title": "Cultural Encounters: Engaging with Literature and Media",
+   "instructors": [
+    "Chanelle Dupuis"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 232",
+   "section": "A",
+   "title": "French Cultural History: Eating the Other - From Colonialism to Cannibalism",
+   "instructors": [
+    "Valerie Dionne"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 234",
+   "section": "A",
+   "title": "Intensive Spoken French",
+   "instructors": [
+    "Axel Bonamy"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 252",
+   "section": "A",
+   "title": "Provocative Texts: A Critical Toolbox",
+   "instructors": [
+    "Adrianna Paliyenko"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 332",
+   "section": "A",
+   "title": "Voices of Dissent: What do Witches Want?",
+   "instructors": [
+    "Valerie Dionne"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 357",
+   "section": "A",
+   "title": "Illuminating Turns to Science in 19th-Century France",
+   "instructors": [
+    "Adrianna Paliyenko"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 493I",
+   "section": "A",
+   "title": "Seminar: Voices of Dissent: What do Witches Want?",
+   "instructors": [
+    "Valerie Dionne"
+   ],
+   "seatsTotal": 5,
+   "seatsFilled": 5,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "FR 493V",
+   "section": "A",
+   "title": "Illuminating Turns to Science in 19th-Century France",
+   "instructors": [
+    "Adrianna Paliyenko"
+   ],
+   "seatsTotal": 5,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "GK 111",
+   "section": "A",
+   "title": "Introductory Ancient Greek",
+   "instructors": [
+    "James Taylor"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "GK 131",
+   "section": "A",
+   "title": "Introduction to Greek Literature",
+   "instructors": [
+    "Kassandra Miller"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "GK 232",
+   "section": "A",
+   "title": "Sophocles' Philoctetes",
+   "instructors": [
+    "Kassandra Miller"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "GM 126",
+   "section": "A",
+   "title": "Elementary German II",
+   "instructors": [
+    "Arne Koch"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTRF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 126",
+   "section": "B",
+   "title": "Elementary German II",
+   "instructors": [
+    "Arne Koch"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTRF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 128",
+   "section": "A",
+   "title": "Intermediate German II: Readings in Cultural Contexts",
+   "instructors": [
+    "Alicia Ellis"
+   ],
+   "seatsTotal": 19,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTRF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 130",
+   "section": "A",
+   "title": "Conversation Group",
+   "instructors": [
+    "Sophie Fröhlich"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "19:00",
+     "endTime": "19:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 236",
+   "section": "A",
+   "title": "ConTexts in German Culture",
+   "instructors": [
+    "Alicia Ellis"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 330",
+   "section": "A",
+   "title": "Current Topics",
+   "instructors": [
+    "Sophie Fröhlich"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "19:00",
+     "endTime": "19:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GM 493",
+   "section": "A",
+   "title": "Seminar: Ideologies and Identities",
+   "instructors": [
+    "Alicia Ellis"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "GO 111",
+   "section": "A",
+   "title": "Introduction to American Government and Politics",
+   "instructors": [
+    "Vivian Ferrillo"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 111",
+   "section": "B",
+   "title": "Introduction to American Government and Politics",
+   "instructors": [
+    "Dan Shea"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 131",
+   "section": "A",
+   "title": "Introduction to International Relations",
+   "instructors": [
+    "Gloria Xiong"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 153",
+   "section": "A",
+   "title": "Democracy and Dictatorship around the World",
+   "instructors": [
+    "Lindsay Mayka"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 171",
+   "section": "A",
+   "title": "Introduction to Political Theory",
+   "instructors": [
+    "Joseph Reisert"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 220",
+   "section": "A",
+   "title": "Urban Politics and Policy in 21st Century Cities",
+   "instructors": [
+    "Allison Verrilli"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 241",
+   "section": "A",
+   "title": "Politics of Public Policy in the United States",
+   "instructors": [
+    "Nicholas Jacobs"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 244",
+   "section": "A",
+   "title": "Sexuality, Gender, Feminism",
+   "instructors": [
+    "Nazli Konya"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 242-A",
+    "GO 244-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 251",
+   "section": "A",
+   "title": "Israeli-Palestinian Conflict",
+   "instructors": [
+    "Guilain Denoeux"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 255",
+   "section": "A",
+   "title": "Introduction to African Politics",
+   "instructors": [
+    "Holly Dunn"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 255-A",
+    "GO 255-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 256",
+   "section": "A",
+   "title": "Introduction to East Asian Politics",
+   "instructors": [
+    "Gloria Xiong"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 256-A",
+    "GO 256-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 263",
+   "section": "A",
+   "title": "Global Crisis of Democracy and Democracy Assistance",
+   "instructors": [
+    "Guilain Denoeux"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 264",
+   "section": "A",
+   "title": "Democracy and Human Rights in Latin America",
+   "instructors": [
+    "Lindsay Mayka"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GO 264-A",
+    "LA 264-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 281",
+   "section": "A",
+   "title": "Concepts and Methods of Political Science Research",
+   "instructors": [
+    "Dan Shea"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 281",
+   "section": "B",
+   "title": "Concepts and Methods of Political Science Research",
+   "instructors": [
+    "Dan Shea"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 312",
+   "section": "A",
+   "title": "Suburban Politics",
+   "instructors": [
+    "Carrie LeVan"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 312-A",
+    "GO 312-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 315",
+   "section": "A",
+   "title": "Minority Representation",
+   "instructors": [
+    "Carrie LeVan"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 17,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 315-A",
+    "GO 315-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 329",
+   "section": "A",
+   "title": "Elements of the Law",
+   "instructors": [
+    "Nirav Shah"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 346",
+   "section": "A",
+   "title": "Incarceration/Decarceration",
+   "instructors": [
+    "Nazli Konya"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 348",
+   "section": "A",
+   "title": "Comparative Law",
+   "instructors": [
+    "Holly Dunn"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 363",
+   "section": "A",
+   "title": "Law and Justice in Transitioning Countries",
+   "instructors": [
+    "Holly Dunn"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 418",
+   "section": "A",
+   "title": "Seminar: The United States and China amid Global Uncertainty",
+   "instructors": [
+    "Gloria Xiong"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 428",
+   "section": "A",
+   "title": "Seminar: Politics in the Digital Age",
+   "instructors": [
+    "Vivian Ferrillo"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "GO 461",
+   "section": "A",
+   "title": "Policy Lab Practicum",
+   "instructors": [
+    "Nicholas Jacobs"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GO 461-A",
+    "PO 461-A",
+    "SO 461-A"
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "GS 101",
+   "section": "A",
+   "title": "Introduction to Global Studies",
+   "instructors": [
+    "Tanzeen R. Doha"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Global Studies"
+  },
+  {
+   "code": "GS 276",
+   "section": "A",
+   "title": "Global History",
+   "instructors": [
+    "Kelly Brignac"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GS 276-A",
+    "HI 276-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "GS 276",
+   "section": "B",
+   "title": "Global History",
+   "instructors": [
+    "Kelly Brignac"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "08:00",
+     "endTime": "09:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GS 276-B",
+    "HI 276-B"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "GS 313",
+   "section": "A",
+   "title": "Ethnographic Research Methods",
+   "instructors": [
+    "Farah Qureshi"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 313-A",
+    "GS 313-A"
+   ],
+   "dept": "Anthropology"
+  },
+  {
+   "code": "GS 323",
+   "section": "A",
+   "title": "Medicine, Religion, and Bioethics",
+   "instructors": [
+    "Britt Halvorson"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 15,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 323-A",
+    "GS 323-A",
+    "ST 323-A"
+   ],
+   "dept": "Anthropology"
+  },
+  {
+   "code": "GS 455",
+   "section": "A",
+   "title": "Intervention: The Ethics and Politics of Humanitarianism",
+   "instructors": [
+    "Tanzeen R. Doha"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 455-A",
+    "GS 455-A"
+   ],
+   "dept": "Global Studies"
+  },
+  {
+   "code": "GS 457",
+   "section": "A",
+   "title": "Insurgent Mobilities: Migrants, Activists, and the Struggle against Borders",
+   "instructors": [
+    "Maple Razsa"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 457-A",
+    "GS 457-A"
+   ],
+   "dept": "Global Studies"
+  },
+  {
+   "code": "HI 112",
+   "section": "A",
+   "title": "Europe Since the Seventeenth Century",
+   "instructors": [
+    "Raffael Scheck"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 120H",
+   "section": "A",
+   "title": "Metropolis: The Modern European City since 1800",
+   "instructors": [
+    "Jesse Meredith"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 121",
+   "section": "A",
+   "title": "A Global History of AIDS",
+   "instructors": [
+    "Sarah Duff"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 132",
+   "section": "A",
+   "title": "Survey of U.S. History, 1865 to the Present",
+   "instructors": [
+    "Rob Weisbrot"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 132-A",
+    "HI 132-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 146",
+   "section": "A",
+   "title": "Modern East Asian History, 1600-Present",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 146-A",
+    "HI 146-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 174",
+   "section": "A",
+   "title": "Introduction to Latin American Studies",
+   "instructors": [
+    "Eloy Romero Blanco"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "HI 174-A",
+    "LA 174-A"
+   ],
+   "dept": "Latin American Studies"
+  },
+  {
+   "code": "HI 198",
+   "section": "A",
+   "title": "Spain's Jews, Christians, and Muslims",
+   "instructors": [
+    "Alexa Herlands"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 249",
+   "section": "A",
+   "title": "A Shrinking Island? Britain since 1900",
+   "instructors": [
+    "Jesse Meredith"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 255",
+   "section": "A",
+   "title": "Histories of Southeast Asia: Slavery, Diasporas, and Revolutions",
+   "instructors": [
+    "Arnout van der Meer"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 30,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 276",
+   "section": "A",
+   "title": "Global History",
+   "instructors": [
+    "Kelly Brignac"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GS 276-A",
+    "HI 276-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 276",
+   "section": "B",
+   "title": "Global History",
+   "instructors": [
+    "Kelly Brignac"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "08:00",
+     "endTime": "09:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GS 276-B",
+    "HI 276-B"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 298A",
+   "section": "A",
+   "title": "Mongols and More: Inner Asia in China’s Past",
+   "instructors": [
+    "Sarah Bramao-Ramos"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 298A-A",
+    "HI 298A-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 305",
+   "section": "A",
+   "title": "Plague: Death and Disease in Premodern Europe",
+   "instructors": [
+    "Larissa Taylor"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 325",
+   "section": "A",
+   "title": "The Century of Camps: Prisoners of War and Civilian Internees Since 1900",
+   "instructors": [
+    "Raffael Scheck"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 331",
+   "section": "A",
+   "title": "Slavery and Capitalism",
+   "instructors": [
+    "Kelly Brignac"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 341",
+   "section": "A",
+   "title": "U.S. Empire",
+   "instructors": [
+    "Danae Jacobson"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 345",
+   "section": "A",
+   "title": "Weapons of the Weak? Everyday Resistance to Colonialism in Asia",
+   "instructors": [
+    "Arnout van der Meer"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 348",
+   "section": "A",
+   "title": "U.S. Environmental History",
+   "instructors": [
+    "Danae Jacobson"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ES 348-A",
+    "HI 348-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 351",
+   "section": "A",
+   "title": "Desiring Asia: Gender and Sexuality in East Asia",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 351-A",
+    "HI 351-A",
+    "WG 351-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 376",
+   "section": "A",
+   "title": "Doing History",
+   "instructors": [
+    "Alexa Herlands"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 398",
+   "section": "A",
+   "title": "Of Beasts and Angels: The Italian Renaissance",
+   "instructors": [
+    "Larissa Taylor"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "HI 398-A",
+    "IT 398-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 398A",
+   "section": "A",
+   "title": "History from the Inner Chambers: Women and Gender in Chinese History",
+   "instructors": [
+    "Sarah Bramao-Ramos"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 398A-A",
+    "HI 398A-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 401",
+   "section": "A",
+   "title": "Humanities Scholars",
+   "instructors": [
+    "Dean Allbritton"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "crossList": [
+    "AH 401-A",
+    "HI 401-A"
+   ],
+   "dept": "Center for Arts and Humanities"
+  },
+  {
+   "code": "HI 430",
+   "section": "A",
+   "title": "Making the Perfect Man: Eugenic Dreams & Dysgenic Nightmares",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 447",
+   "section": "A",
+   "title": "Research Seminar: The Cold War",
+   "instructors": [
+    "Rob Weisbrot"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "21:30",
+     "location": ""
+    }
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "HI 476",
+   "section": "A",
+   "title": "The History Senior Colloquium",
+   "instructors": [
+    "Sarah Duff"
+   ],
+   "seatsTotal": 50,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "History"
+  },
+  {
+   "code": "HL 199",
+   "section": "A",
+   "title": "Discover and Define: Problems to Venture Concepts in 11 Weeks",
+   "instructors": [
+    "Jonathan Godbout"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:00",
+     "location": ""
+    }
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "HL 199B",
+   "section": "A",
+   "title": "Start or Scale: Ideas to Impact in 11 weeks",
+   "instructors": [
+    "Jonathan Godbout"
+   ],
+   "seatsTotal": 40,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "15:00",
+     "location": ""
+    }
+   ],
+   "dept": "Colby College"
+  },
+  {
+   "code": "IT 126",
+   "section": "A",
+   "title": "Italian II",
+   "instructors": [
+    "Giovanni Miglianti"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "IT 126",
+   "section": "B",
+   "title": "Italian II",
+   "instructors": [
+    "Giovanni Miglianti"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "IT 128",
+   "section": "A",
+   "title": "Italian through Film and Visual Culture",
+   "instructors": [
+    "Gianluca Rizzo"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "IT 235",
+   "section": "A",
+   "title": "Italian Conversation",
+   "instructors": [
+    "Marianna Ciampo"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "French and Italian"
+  },
+  {
+   "code": "IT 298",
+   "section": "A",
+   "title": "Archive Lab: Remixing the Past, Making the Future",
+   "instructors": [
+    "Gianluca Rizzo"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "French and Italian"
+  },
+  {
+   "code": "IT 398",
+   "section": "A",
+   "title": "Of Beasts and Angels: The Italian Renaissance",
+   "instructors": [
+    "Larissa Taylor"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "HI 398-A",
+    "IT 398-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "JA 126",
+   "section": "A",
+   "title": "Elementary Japanese II",
+   "instructors": [
+    "Laura Nuffer"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 5,
+   "schedule": [
+    {
+     "days": "MTWRF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 128",
+   "section": "A",
+   "title": "Intermediate Japanese II",
+   "instructors": [
+    "Rio Katayama"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 135",
+   "section": "A",
+   "title": "Conversational Japanese I",
+   "instructors": [
+    "Yumiko Goto"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 235",
+   "section": "A",
+   "title": "Conversational Japanese II",
+   "instructors": [
+    "Yumiko Goto"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 322",
+   "section": "A",
+   "title": "Third-Year Japanese",
+   "instructors": [
+    "Rio Katayama"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 335",
+   "section": "A",
+   "title": "Conversational Japanese III",
+   "instructors": [
+    "Yumiko Goto"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JA 422",
+   "section": "A",
+   "title": "Fourth-Year Japanese",
+   "instructors": [
+    "Rio Katayama"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "East Asian Languages and Cultures"
+  },
+  {
+   "code": "JS 123",
+   "section": "A",
+   "title": "Beit Midrash - Jewish Ideas Lab",
+   "instructors": [
+    "David Freidenreich"
+   ],
+   "seatsTotal": 50,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "21:00",
+     "location": ""
+    }
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 126",
+   "section": "A",
+   "title": "Hebrew II",
+   "instructors": [
+    "Rachel Isaacs"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 144",
+   "section": "A",
+   "title": "Introduction to the New Testament",
+   "instructors": [
+    "Kerry Sonia"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 28,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "JS 144-A",
+    "RE 144-A"
+   ],
+   "dept": "Religious Studies"
+  },
+  {
+   "code": "JS 182",
+   "section": "A",
+   "title": "Jews, Judaism, and the Modern World",
+   "instructors": [
+    "David Freidenreich"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "JS 182-A",
+    "RE 182-A"
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 214",
+   "section": "A",
+   "title": "Civic Leadership and the Common Good",
+   "instructors": [
+    "Chris Asch"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 231",
+   "section": "A",
+   "title": "Israeli and Palestinian Literature",
+   "instructors": [
+    "Lauren Cohen Fisher"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 325",
+   "section": "A",
+   "title": "Otherness and belonging in Jewish, Christian, and Islamic law",
+   "instructors": [
+    "David Freidenreich"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "JS 325-A",
+    "RE 325-A"
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "JS 423",
+   "section": "A",
+   "title": "Jewish Studies Capstone: Designing the Jewish Studies Lab",
+   "instructors": [
+    "David Freidenreich"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "21:00",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "LA 174",
+   "section": "A",
+   "title": "Introduction to Latin American Studies",
+   "instructors": [
+    "Eloy Romero Blanco"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "HI 174-A",
+    "LA 174-A"
+   ],
+   "dept": "Latin American Studies"
+  },
+  {
+   "code": "LA 255",
+   "section": "A",
+   "title": "Aqui estamos: U.S. Latinx in the 20th and 21st Centuries (in English)",
+   "instructors": [
+    "Hector Ramos Flores"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 253-A",
+    "LA 255-A",
+    "SP 254-A"
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "LA 264",
+   "section": "A",
+   "title": "Democracy and Human Rights in Latin America",
+   "instructors": [
+    "Lindsay Mayka"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GO 264-A",
+    "LA 264-A"
+   ],
+   "dept": "Government"
+  },
+  {
+   "code": "LT 112",
+   "section": "A",
+   "title": "Intermediate Latin",
+   "instructors": [
+    "David Wright"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "LT 248",
+   "section": "A",
+   "title": "Topics in Latin Literature:",
+   "instructors": [
+    "Kerill O'Neill"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "LT 341",
+   "section": "A",
+   "title": "Sacred Rites and Erotic Magic: Propertius 4",
+   "instructors": [
+    "Kerill O'Neill"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Classics"
+  },
+  {
+   "code": "MA 125",
+   "section": "A",
+   "title": "Single-Variable Calculus",
+   "instructors": [
+    "Tamar Friedmann"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 130",
+   "section": "A",
+   "title": "Single-Variable Calculus Revisited",
+   "instructors": [
+    "Tristan Phillips"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWRF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 130",
+   "section": "B",
+   "title": "Single-Variable Calculus Revisited",
+   "instructors": [
+    "Zach Winkeler"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 160",
+   "section": "A",
+   "title": "Series and Multi-variable Calculus",
+   "instructors": [
+    "Zach Winkeler"
+   ],
+   "seatsTotal": 28,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 160",
+   "section": "B",
+   "title": "Series and Multi-variable Calculus",
+   "instructors": [
+    "Jack Petok"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWRF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 160",
+   "section": "C",
+   "title": "Series and Multi-variable Calculus",
+   "instructors": [
+    "Nora Youngs"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 160",
+   "section": "D",
+   "title": "Series and Multi-variable Calculus",
+   "instructors": [
+    "Casey Cavanaugh"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 165",
+   "section": "A",
+   "title": "Honors Calculus II",
+   "instructors": [
+    "Evan Randles"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 253",
+   "section": "A",
+   "title": "Linear Algebra",
+   "instructors": [
+    "Nora Youngs"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 253",
+   "section": "B",
+   "title": "Linear Algebra",
+   "instructors": [
+    "Matt Jones"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 253",
+   "section": "C",
+   "title": "Linear Algebra",
+   "instructors": [
+    "Stephanie Dodson"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 262",
+   "section": "A",
+   "title": "Vector Calculus",
+   "instructors": [
+    "Jack Petok"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 274",
+   "section": "A",
+   "title": "Mathematical Reasoning",
+   "instructors": [
+    "Lei Xue"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 274",
+   "section": "B",
+   "title": "Mathematical Reasoning",
+   "instructors": [
+    "Tamar Friedmann"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 311",
+   "section": "A",
+   "title": "Ordinary Differential Equations",
+   "instructors": [
+    "Casey Cavanaugh"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 338",
+   "section": "A",
+   "title": "Real Analysis",
+   "instructors": [
+    "Evan Randles"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 355",
+   "section": "A",
+   "title": "Combinatorics",
+   "instructors": [
+    "Lei Xue"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 376",
+   "section": "A",
+   "title": "History of Mathematics",
+   "instructors": [
+    "Fernando Gouvea"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 381",
+   "section": "A",
+   "title": "Probability",
+   "instructors": [
+    "Matt Jones"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "14:30",
+     "endTime": "15:20",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "MA 381-A",
+    "SC 381-A"
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 398",
+   "section": "A",
+   "title": "Analytic Number Theory",
+   "instructors": [
+    "Tristan Phillips"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 411",
+   "section": "A",
+   "title": "Topics in Differential Equations",
+   "instructors": [
+    "Stephanie Dodson"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 434",
+   "section": "A",
+   "title": "Topics in Abstract Algebra",
+   "instructors": [
+    "Fernando Gouvea"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "MA 482",
+   "section": "A",
+   "title": "Topics in Statistical Inference",
+   "instructors": [
+    "Jerzy Wieczorek"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 24,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "MA 482-A",
+    "SC 482-A"
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "MU 111",
+   "section": "A",
+   "title": "Introduction to Music",
+   "instructors": [
+    "Emmalouise St. Amand"
+   ],
+   "seatsTotal": 60,
+   "seatsFilled": 25,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 120",
+   "section": "A",
+   "title": "Exploring Popular Music Through Writing",
+   "instructors": [
+    "Natalie Zelensky"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 182",
+   "section": "A",
+   "title": "Music Theory II",
+   "instructors": [
+    "Yiqing Ma"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 212",
+   "section": "A",
+   "title": "Popular Music in East Asia: Hybridization and Globalization",
+   "instructors": [
+    "Yiqing Ma"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 210-A",
+    "MU 212-A"
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 228",
+   "section": "A",
+   "title": "Art of Signal: Sound Synthesis and Design",
+   "instructors": [
+    "José Martínez"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 240",
+   "section": "A",
+   "title": "Soundscape and Sonic Narratives",
+   "instructors": [
+    "José Martínez"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 314",
+   "section": "A",
+   "title": "Commodified: Locating Authenticity in American Popular Music, from Bob Dylan to Nirvana",
+   "instructors": [
+    "Natalie Zelensky"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "MU 493",
+   "section": "A",
+   "title": "Seminar: Hearing History, Sensing Sound",
+   "instructors": [
+    "Emmalouise St. Amand"
+   ],
+   "seatsTotal": 8,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Music"
+  },
+  {
+   "code": "PH 145",
+   "section": "A",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "Charles Conover"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145",
+   "section": "B",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "Charles Conover"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145",
+   "section": "C",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "Charles Conover"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:30",
+     "endTime": "15:20",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145",
+   "section": "D",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "Charles Conover"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145",
+   "section": "E",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "James Porter"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145",
+   "section": "F",
+   "title": "Foundations of Electromagnetism and Optics",
+   "instructors": [
+    "James Porter"
+   ],
+   "seatsTotal": 21,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "A",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "B",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "C",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "14:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "D",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "E",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "08:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "F",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "14:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 145 L",
+   "section": "G",
+   "title": "Lab: Electromagnetism/Optics",
+   "instructors": [],
+   "seatsTotal": 18,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 242",
+   "section": "A",
+   "title": "Modern Physics II",
+   "instructors": [
+    "Duncan Tate"
    ],
    "seatsTotal": 36,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 250",
+   "section": "A",
+   "title": "Experiments in Modern Physics",
+   "instructors": [
+    "Duncan Tate"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "15:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 250",
+   "section": "B",
+   "title": "Experiments in Modern Physics",
+   "instructors": [
+    "Anna Reine"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:00",
+     "endTime": "16:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 332",
+   "section": "A",
+   "title": "Thermodynamics and Statistical Mechanics",
+   "instructors": [
+    "Elizabeth McGrath"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 20,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 338",
+   "section": "A",
+   "title": "Nuclear and Particle Physics",
+   "instructors": [
+    "Anna Reine"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTRF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 401",
+   "section": "A",
+   "title": "Senior Physics and Astronomy Seminar",
+   "instructors": [
+    "Robert Bluhm"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PH 431",
+   "section": "A",
+   "title": "Quantum Mechanics",
+   "instructors": [
+    "Robert Bluhm"
+   ],
+   "seatsTotal": 22,
+   "seatsFilled": 22,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Physics and Astronomy"
+  },
+  {
+   "code": "PL 113",
+   "section": "A",
+   "title": "Central Philosophical Issues: On Being Human",
+   "instructors": [
+    "Samuel Underwood"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 120",
+   "section": "A",
+   "title": "Central Philosophical Issues: Mind, Body, and Machine",
+   "instructors": [
+    "Ben Baker"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 10,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 151",
+   "section": "A",
+   "title": "Logic and Argumentation",
+   "instructors": [
+    "Dan Cohen"
+   ],
+   "seatsTotal": 75,
+   "seatsFilled": 18,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 222",
+   "section": "A",
+   "title": "Philosophy of Sex and Gender",
+   "instructors": [
+    "Elizabeth Hill"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 232",
+   "section": "A",
+   "title": "History of Modern Philosophy",
+   "instructors": [
+    "Samuel Underwood"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 243",
+   "section": "A",
+   "title": "Environmental Ethics",
+   "instructors": [
+    "Keith Peterson"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ES 243-A",
+    "PL 243-A"
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 255",
+   "section": "A",
+   "title": "Philosophy of Movement, Dance, and Mind",
+   "instructors": [
+    "Ben Baker"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 20,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "PL 255-A",
+    "TD 255-A"
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 274",
+   "section": "A",
+   "title": "Philosophy of Religion",
+   "instructors": [
+    "Jim Behuniak"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 277",
+   "section": "A",
+   "title": "Reuman Reading Group",
+   "instructors": [],
+   "seatsTotal": 16,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:00",
+     "endTime": "20:15",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 373",
+   "section": "A",
+   "title": "History of Medieval Philosophy",
+   "instructors": [
+    "Dan Cohen"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 380B",
+   "section": "A",
+   "title": "Material Ethics",
+   "instructors": [
+    "Keith Peterson"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 384",
+   "section": "A",
+   "title": "Philosophers in Focus: John Dewey",
+   "instructors": [
+    "Jim Behuniak"
+   ],
+   "seatsTotal": 14,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PL 422",
+   "section": "A",
+   "title": "Philosophical Encounters:",
+   "instructors": [
+    "Elizabeth Hill"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "PO 461",
+   "section": "A",
+   "title": "Policy Lab Practicum",
+   "instructors": [
+    "Nicholas Jacobs"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GO 461-A",
+    "PO 461-A",
+    "SO 461-A"
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "PS 111",
+   "section": "A",
+   "title": "Introduction to Psychology",
+   "instructors": [
+    "Tarja Raag"
+   ],
+   "seatsTotal": 90,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 123",
+   "section": "A",
+   "title": "Social Media in our Social World",
+   "instructors": [
+    "Claire Robertson"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215",
+   "section": "A",
+   "title": "Research Methods and Statistics in Psychology II",
+   "instructors": [
+    "Veronica Romero"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215",
+   "section": "B",
+   "title": "Research Methods and Statistics in Psychology II",
+   "instructors": [
+    "Veronica Romero"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215",
+   "section": "C",
+   "title": "Research Methods and Statistics in Psychology II",
+   "instructors": [
+    "Veronica Romero"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215 L",
+   "section": "A",
+   "title": "Lab: Research Methods and Statistics in Psychology II",
+   "instructors": [],
+   "seatsTotal": 14,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215 L",
+   "section": "B",
+   "title": "Lab: Research Methods and Statistics in Psychology II",
+   "instructors": [],
+   "seatsTotal": 14,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215 L",
+   "section": "C",
+   "title": "Lab: Research Methods and Statistics in Psychology II",
+   "instructors": [],
+   "seatsTotal": 14,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215 L",
+   "section": "D",
+   "title": "Lab: Research Methods and Statistics in Psychology II",
+   "instructors": [],
+   "seatsTotal": 14,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 215 L",
+   "section": "E",
+   "title": "Lab: Research Methods and Statistics in Psychology II",
+   "instructors": [],
+   "seatsTotal": 14,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 219",
+   "section": "A",
+   "title": "Judgment and Decision Making",
+   "instructors": [
+    "Claire Robertson"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 16,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 230",
+   "section": "A",
+   "title": "Childhood Psychopathology",
+   "instructors": [
+    "Michael Sanders"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 232",
+   "section": "A",
+   "title": "Cognitive Psychology",
+   "instructors": [
+    "Jen Coane"
+   ],
+   "seatsTotal": 35,
    "seatsFilled": 15,
    "status": "O",
    "rawStatus": "Open",
@@ -2190,83 +12268,17 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 142",
+   "code": "PS 233",
    "section": "A",
-   "title": "Cancer: From the Clinic to the Lab and Back",
+   "title": "Biological Basis of Behavior",
    "instructors": [
-    "Johanna van Oers"
+    "Rae Herman"
    ],
-   "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 142",
-   "section": "B",
-   "title": "Cancer: From the Clinic to the Lab and Back",
-   "instructors": [
-    "Johanna van Oers"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 163",
-   "section": "A",
-   "title": "The Cellular Basis of Life",
-   "instructors": [
-    "Russell Johnson"
-   ],
-   "seatsTotal": 57,
-   "seatsFilled": 54,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 163",
-   "section": "B",
-   "title": "The Cellular Basis of Life",
-   "instructors": [
-    "Christina Cota"
-   ],
-   "seatsTotal": 57,
-   "seatsFilled": 55,
+   "seatsTotal": 35,
+   "seatsFilled": 10,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -2278,246 +12290,138 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 163",
-   "section": "C",
-   "title": "The Cellular Basis of Life",
-   "instructors": [
-    "Robert Augustine"
-   ],
-   "seatsTotal": 57,
-   "seatsFilled": 55,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 163",
-   "section": "D",
-   "title": "The Cellular Basis of Life",
-   "instructors": [
-    "Yee Mon Thu"
-   ],
-   "seatsTotal": 57,
-   "seatsFilled": 52,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "12:00",
-     "endTime": "12:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 201",
+   "code": "PS 253",
    "section": "A",
-   "title": "Biology Accelerator",
+   "title": "Social Psychology",
    "instructors": [
-    "Catherine Bevier"
+    "Elizabeth Seto"
    ],
-   "seatsTotal": 16,
-   "seatsFilled": 14,
+   "seatsTotal": 35,
+   "seatsFilled": 5,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 211",
+   "code": "PS 254",
    "section": "A",
-   "title": "Taxonomy of Flowering Plants",
+   "title": "Psychological Disorders",
    "instructors": [
-    "Kristen Nolting"
+    "Erin Sheets"
    ],
-   "seatsTotal": 32,
-   "seatsFilled": 29,
+   "seatsTotal": 35,
+   "seatsFilled": 6,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
    "schedule": [
     {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
      "location": ""
     }
    ],
-   "crossList": [
-    "BI 211-A",
-    "ES 211-A"
-   ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 218",
+   "code": "PS 332",
    "section": "A",
-   "title": "Evolutionary Cell Biology",
+   "title": "Seminar in Diversity Science",
    "instructors": [
-    "John Burns"
+    "Rachel King"
    ],
-   "seatsTotal": 15,
-   "seatsFilled": 15,
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 333",
+   "section": "A",
+   "title": "Collaborative Research in Diversity Science",
+   "instructors": [
+    "Rachel King"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 352E",
+   "section": "A",
+   "title": "Seminar: Developmental Psychology",
+   "instructors": [
+    "Tarja Raag"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 12,
    "status": "C",
    "rawStatus": "Waitlist",
-   "credits": 3,
+   "credits": 4,
    "schedule": [
     {
      "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
+     "startTime": "13:00",
+     "endTime": "14:15",
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 225",
+   "code": "PS 352F",
    "section": "A",
-   "title": "Immunology",
+   "title": "Seminar: Neuroscience of Addiction",
    "instructors": [
-    "Andrea Wegrzynowicz"
+    "Rae Herman"
    ],
-   "seatsTotal": 32,
-   "seatsFilled": 32,
+   "seatsTotal": 12,
+   "seatsFilled": 12,
    "status": "C",
-   "rawStatus": "Closed",
+   "rawStatus": "Waitlist",
    "credits": 4,
    "schedule": [
     {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 230",
+   "code": "PS 358",
    "section": "A",
-   "title": "Food: Biochemistry to Biopolitics",
+   "title": "Seminar in Cognitive Neuroscience",
    "instructors": [
-    "Thom Klepach"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 14,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 3,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "BI 230-A",
-    "ST 230-A"
-   ],
-   "dept": "Science, Technology and Society"
-  },
-  {
-   "code": "BI 241",
-   "section": "A",
-   "title": "Entomology",
-   "instructors": [
-    "Suegene Noh"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 15,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 244",
-   "section": "A",
-   "title": "Marine Communities",
-   "instructors": [
-    "Nick Funnell"
-   ],
-   "seatsTotal": 22,
-   "seatsFilled": 19,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "BI 244-A",
-    "ES 244-A"
-   ],
-   "dept": "Environmental Studies"
-  },
-  {
-   "code": "BI 248",
-   "section": "A",
-   "title": "Microbiology",
-   "instructors": [
-    "Ron Peck"
-   ],
-   "seatsTotal": 36,
-   "seatsFilled": 36,
-   "status": "C",
-   "rawStatus": "Closed",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 254",
-   "section": "A",
-   "title": "Marine Biology of Coastal Maine",
-   "instructors": [
-    "Allison Barner"
+    "Derek Huffman"
    ],
    "seatsTotal": 12,
    "seatsFilled": 8,
@@ -2532,208 +12436,112 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "crossList": [
-    "BI 254-A",
-    "ES 255-A"
-   ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 271",
+   "code": "PS 359",
    "section": "A",
-   "title": "Ecology",
+   "title": "Collaborative Research in Cognitive Neuroscience",
    "instructors": [
-    "Amanda Gallinat"
+    "Derek Huffman"
    ],
-   "seatsTotal": 36,
-   "seatsFilled": 31,
+   "seatsTotal": 12,
+   "seatsFilled": 8,
    "status": "O",
    "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "BI 271-A",
-    "ES 271-A"
-   ],
-   "dept": "Biology"
+   "credits": 1,
+   "dept": "Psychology"
   },
   {
-   "code": "BI 271",
-   "section": "B",
-   "title": "Ecology",
-   "instructors": [
-    "Kyle Coblentz"
-   ],
-   "seatsTotal": 36,
-   "seatsFilled": 29,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "BI 271-B",
-    "ES 271-B"
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 274",
+   "code": "PS 398",
    "section": "A",
-   "title": "Neurobiology",
+   "title": "Seminar in Industrial and Organizational Psychology",
    "instructors": [
-    "Josh Martin"
+    "Luke Brooks-Shesler"
    ],
-   "seatsTotal": 36,
-   "seatsFilled": 36,
+   "seatsTotal": 12,
+   "seatsFilled": 12,
    "status": "C",
-   "rawStatus": "Closed",
+   "rawStatus": "Waitlist",
    "credits": 4,
    "schedule": [
     {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 277",
-   "section": "A",
-   "title": "Vertebrate Natural History",
-   "instructors": [
-    "Catherine Bevier"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 17,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 279",
-   "section": "A",
-   "title": "Genetics",
-   "instructors": [
-    "Dave Angelini"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 24,
-   "status": "C",
-   "rawStatus": "Closed",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "BI 319",
-   "section": "A",
-   "title": "Conservation Biology",
-   "instructors": [
-    "Philip Nyhus"
-   ],
-   "seatsTotal": 36,
-   "seatsFilled": 30,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "BI 319-A",
-    "ES 319-A"
-   ],
-   "dept": "Environmental Studies"
-  },
-  {
-   "code": "BI 344",
-   "section": "A",
-   "title": "Microbiomes in Health and Disease",
-   "instructors": [
-    "Susan Childers"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 10,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
+     "days": "MW",
      "startTime": "11:00",
      "endTime": "12:15",
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Psychology"
   },
   {
-   "code": "BI 374",
+   "code": "PS 398A",
    "section": "A",
-   "title": "Advanced Neurobiology",
+   "title": "Collaborative Research in Industrial and Organizational Psychology",
    "instructors": [
-    "Josh Martin"
+    "Luke Brooks-Shesler"
    ],
-   "seatsTotal": 20,
-   "seatsFilled": 15,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
+   "seatsTotal": 12,
+   "seatsFilled": 12,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 1,
+   "dept": "Psychology"
+  },
+  {
+   "code": "PS 420",
+   "section": "A",
+   "title": "Senior Integrative Seminar",
+   "instructors": [
+    "Tarja Raag"
+   ],
+   "seatsTotal": 14,
+   "seatsFilled": 14,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 3,
    "schedule": [
     {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "partialSchedule": true,
+   "dept": "Psychology"
   },
   {
-   "code": "BI 392",
-   "section": "A",
-   "title": "Cell Biology of Cancer",
+   "code": "PS 420",
+   "section": "B",
+   "title": "Senior Integrative Seminar",
    "instructors": [
-    "Christina Cota"
+    "Erin Sheets"
    ],
-   "seatsTotal": 16,
+   "seatsTotal": 14,
+   "seatsFilled": 14,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 3,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "19:00",
+     "endTime": "21:30",
+     "location": ""
+    }
+   ],
+   "partialSchedule": true,
+   "dept": "Psychology"
+  },
+  {
+   "code": "RE 111",
+   "section": "A",
+   "title": "Religions of India",
+   "instructors": [
+    "Nikky Singh"
+   ],
+   "seatsTotal": 30,
    "seatsFilled": 9,
    "status": "O",
    "rawStatus": "Open",
@@ -2746,564 +12554,19 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Biology"
+   "dept": "Religious Studies"
   },
   {
-   "code": "BI 397",
+   "code": "RE 144",
    "section": "A",
-   "title": "Introduction to Hematology",
+   "title": "Introduction to the New Testament",
    "instructors": [
-    "David Bodine"
+    "Kerry Sonia"
    ],
-   "seatsTotal": 18,
-   "seatsFilled": 18,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Biology"
-  },
-  {
-   "code": "CH 121",
-   "section": "A",
-   "title": "Earth Systems Chemistry I",
-   "instructors": [
-    "Karena McKinney"
-   ],
-   "seatsTotal": 32,
-   "seatsFilled": 32,
-   "status": "C",
-   "rawStatus": "Closed",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "CH 121-A",
-    "ER 121-A"
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 141",
-   "section": "A",
-   "title": "General Chemistry I",
-   "instructors": [
-    "Lindsey Madison"
-   ],
-   "seatsTotal": 72,
-   "seatsFilled": 71,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 141",
-   "section": "B",
-   "title": "General Chemistry I",
-   "instructors": [
-    "Reuben Hudson"
-   ],
-   "seatsTotal": 72,
-   "seatsFilled": 69,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 147",
-   "section": "A",
-   "title": "Comprehensive General Chemistry",
-   "instructors": [
-    "Whitney King"
-   ],
-   "seatsTotal": 32,
-   "seatsFilled": 31,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 241",
-   "section": "A",
-   "title": "Organic Chemistry I",
-   "instructors": [
-    "Dasan Thamattoor"
-   ],
-   "seatsTotal": 56,
-   "seatsFilled": 56,
-   "status": "C",
-   "rawStatus": "Closed",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 241",
-   "section": "B",
-   "title": "Organic Chemistry I",
-   "instructors": [
-    "Dasan Thamattoor"
-   ],
-   "seatsTotal": 56,
-   "seatsFilled": 55,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 263",
-   "section": "A",
-   "title": "Atmospheric Chemistry",
-   "instructors": [
-    "Karena McKinney"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 10,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "12:00",
-     "endTime": "12:50",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "CH 263-A",
-    "ES 263-A"
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 341",
-   "section": "A",
-   "title": "Physical Chemistry: Thermodynamics and Kinetics",
-   "instructors": [
-    "Greg Drozd"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 20,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 5,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 432",
-   "section": "A",
-   "title": "Advanced Organic Chemistry",
-   "instructors": [
-    "Jeff Katz"
-   ],
-   "seatsTotal": 16,
-   "seatsFilled": 11,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CH 493",
-   "section": "A",
-   "title": "Senior Seminar",
-   "instructors": [
-    "Lindsey Madison"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 13,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 1,
-   "schedule": [
-    {
-     "days": "F",
-     "startTime": "15:00",
-     "endTime": "15:50",
-     "location": ""
-    }
-   ],
-   "dept": "Chemistry"
-  },
-  {
-   "code": "CS 151",
-   "section": "A",
-   "title": "Computational Thinking: Visual Media",
-   "instructors": [
-    "Hannen Wolfe"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 22,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 151",
-   "section": "B",
-   "title": "Computational Thinking: Visual Media",
-   "instructors": [
-    "Hannen Wolfe"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 23,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 152",
-   "section": "A",
-   "title": "Computational Thinking: Science",
-   "instructors": [
-    "Allen Harper"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 24,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 166",
-   "section": "A",
-   "title": "Computational Thinking: Computer Vision",
-   "instructors": [
-    "Tahiya Chowdhury"
-   ],
-   "seatsTotal": 24,
-   "seatsFilled": 13,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "M",
-     "startTime": "13:00",
-     "endTime": "14:20",
-     "location": ""
-    }
-   ],
-   "partialSchedule": true,
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 231",
-   "section": "A",
-   "title": "Data Structures and Algorithms",
-   "instructors": [
-    "Naser Al Madi"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 13,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "11:00",
-     "endTime": "11:50",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 231",
-   "section": "B",
-   "title": "Data Structures and Algorithms",
-   "instructors": [
-    "Naser Al Madi"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 14,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "12:00",
-     "endTime": "12:50",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 232",
-   "section": "A",
-   "title": "Computer Organization",
-   "instructors": [
-    "Tahiya Chowdhury"
-   ],
-   "seatsTotal": 28,
-   "seatsFilled": 26,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "09:00",
-     "endTime": "09:50",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 251",
-   "section": "A",
-   "title": "Data Analysis and Visualization",
-   "instructors": [
-    "Oliver Layton"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 20,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 310",
-   "section": "A",
-   "title": "Creating Future Worlds: Computing, Ethics, and Society",
-   "instructors": [
-    "Stacy Doore"
-   ],
-   "seatsTotal": 28,
+   "seatsTotal": 35,
    "seatsFilled": 28,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "11:00",
-     "endTime": "12:15",
-     "location": ""
-    }
-   ],
-   "crossList": [
-    "CS 310-A",
-    "ST 310-A"
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 330",
-   "section": "A",
-   "title": "Real-World Database Design, Development, and Deployment",
-   "instructors": [
-    "Stacy Doore"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 17,
    "status": "O",
    "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 331",
-   "section": "A",
-   "title": "Computer Networks",
-   "instructors": [
-    "Ying Li"
-   ],
-   "seatsTotal": 20,
-   "seatsFilled": 14,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 333",
-   "section": "A",
-   "title": "Programming Languages",
-   "instructors": [
-    "Ying Li"
-   ],
-   "seatsTotal": 25,
-   "seatsFilled": 20,
-   "status": "O",
-   "rawStatus": "Open",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "MWF",
-     "startTime": "10:00",
-     "endTime": "10:50",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 343",
-   "section": "A",
-   "title": "Neural Networks",
-   "instructors": [
-    "Oliver Layton"
-   ],
-   "seatsTotal": 30,
-   "seatsFilled": 30,
-   "status": "C",
-   "rawStatus": "Waitlist",
-   "credits": 4,
-   "schedule": [
-    {
-     "days": "TR",
-     "startTime": "09:30",
-     "endTime": "10:45",
-     "location": ""
-    }
-   ],
-   "dept": "Computer Science"
-  },
-  {
-   "code": "CS 375",
-   "section": "A",
-   "title": "Analysis of Algorithms",
-   "instructors": [
-    "Maximillian Bender"
-   ],
-   "seatsTotal": 23,
-   "seatsFilled": 23,
-   "status": "C",
-   "rawStatus": "Waitlist",
    "credits": 4,
    "schedule": [
     {
@@ -3313,17 +12576,21 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Computer Science"
+   "crossList": [
+    "JS 144-A",
+    "RE 144-A"
+   ],
+   "dept": "Religious Studies"
   },
   {
-   "code": "CS 386",
+   "code": "RE 182",
    "section": "A",
-   "title": "Algorithmic Game Theory",
+   "title": "Jews, Judaism, and the Modern World",
    "instructors": [
-    "Maximillian Bender"
+    "David Freidenreich"
    ],
-   "seatsTotal": 20,
-   "seatsFilled": 19,
+   "seatsTotal": 35,
+   "seatsFilled": 6,
    "status": "O",
    "rawStatus": "Open",
    "credits": 4,
@@ -3335,7 +12602,2434 @@ window.CMG_SEATS = {
      "location": ""
     }
    ],
-   "dept": "Computer Science"
+   "crossList": [
+    "JS 182-A",
+    "RE 182-A"
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "RE 248",
+   "section": "A",
+   "title": "Gender, Sexuality, and the Bible",
+   "instructors": [
+    "Kerry Sonia"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Religious Studies"
+  },
+  {
+   "code": "RE 319",
+   "section": "A",
+   "title": "Bollywood and Beyond: South Asian Religions through Film",
+   "instructors": [
+    "Nikky Singh"
+   ],
+   "seatsTotal": 14,
+   "seatsFilled": 14,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Religious Studies"
+  },
+  {
+   "code": "RE 325",
+   "section": "A",
+   "title": "Otherness and belonging in Jewish, Christian, and Islamic law",
+   "instructors": [
+    "David Freidenreich"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "JS 325-A",
+    "RE 325-A"
+   ],
+   "dept": "Jewish Studies"
+  },
+  {
+   "code": "RE 471",
+   "section": "A",
+   "title": "Senior Capstone",
+   "instructors": [
+    "Kerry Sonia"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "creditsMax": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Religious Studies"
+  },
+  {
+   "code": "RU 126",
+   "section": "A",
+   "title": "Elementary Russian II",
+   "instructors": [
+    "Elena Monastireva-Ansdell"
+   ],
+   "seatsTotal": 19,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 128",
+   "section": "A",
+   "title": "Intermediate Russian II",
+   "instructors": [
+    "Melissa Miller"
+   ],
+   "seatsTotal": 19,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 136",
+   "section": "A",
+   "title": "Beginning Russian Tutorial II",
+   "instructors": [
+    "Barbara Grushko"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 197",
+   "section": "A",
+   "title": "Explore Russian: Language and Culture",
+   "instructors": [
+    "Elena Monastireva-Ansdell"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "19:00",
+     "endTime": "20:15",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 234",
+   "section": "A",
+   "title": "Many Facets of Russian Nature",
+   "instructors": [
+    "Elena Monastireva-Ansdell"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 236",
+   "section": "A",
+   "title": "Intermediate Russian Tutorial II",
+   "instructors": [
+    "Barbara Grushko"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 326",
+   "section": "A",
+   "title": "Conversation and Composition",
+   "instructors": [
+    "Melissa Miller"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 335",
+   "section": "A",
+   "title": "Advanced Russian Tutorial",
+   "instructors": [
+    "Barbara Grushko"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "RU 428",
+   "section": "A",
+   "title": "Seminar in Russian Culture and Literature",
+   "instructors": [
+    "Melissa Miller"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "German and Russian"
+  },
+  {
+   "code": "SC 212",
+   "section": "A",
+   "title": "Introduction to Statistics and Data Science",
+   "instructors": [
+    "Yingchao Zhou"
+   ],
+   "seatsTotal": 28,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 212",
+   "section": "B",
+   "title": "Introduction to Statistics and Data Science",
+   "instructors": [
+    "Yingchao Zhou"
+   ],
+   "seatsTotal": 28,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 212",
+   "section": "C",
+   "title": "Introduction to Statistics and Data Science",
+   "instructors": [
+    "Jim Scott"
+   ],
+   "seatsTotal": 28,
+   "seatsFilled": 8,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 212",
+   "section": "D",
+   "title": "Introduction to Statistics and Data Science",
+   "instructors": [
+    "Brianna Keefe-Oates"
+   ],
+   "seatsTotal": 28,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 306",
+   "section": "A",
+   "title": "Epidemiological Methods",
+   "instructors": [
+    "Jim Scott"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "BI 306-A",
+    "SC 306-A"
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 321",
+   "section": "A",
+   "title": "Statistical Modeling",
+   "instructors": [
+    "Zihui Wang"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 321",
+   "section": "B",
+   "title": "Statistical Modeling",
+   "instructors": [
+    "Zihui Wang"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 324",
+   "section": "A",
+   "title": "Statistical Machine Learning",
+   "instructors": [
+    "Jerzy Wieczorek"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 381",
+   "section": "A",
+   "title": "Probability",
+   "instructors": [
+    "Matt Jones"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "14:30",
+     "endTime": "15:20",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "MA 381-A",
+    "SC 381-A"
+   ],
+   "dept": "Mathematics"
+  },
+  {
+   "code": "SC 398",
+   "section": "A",
+   "title": "Outbreaks & Epidemics",
+   "instructors": [
+    "Nirav Shah"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 16,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 398A",
+   "section": "A",
+   "title": "Introduction to Time Series Analysis with R",
+   "instructors": [
+    "Yingchao Zhou"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "13:00",
+     "endTime": "13:50",
+     "location": ""
+    }
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SC 482",
+   "section": "A",
+   "title": "Topics in Statistical Inference",
+   "instructors": [
+    "Jerzy Wieczorek"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 24,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "MA 482-A",
+    "SC 482-A"
+   ],
+   "dept": "Statistics"
+  },
+  {
+   "code": "SO 131",
+   "section": "A",
+   "title": "Introduction to Sociology",
+   "instructors": [
+    "Luis Tenorio"
+   ],
+   "seatsTotal": 35,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 215",
+   "section": "A",
+   "title": "Classical Sociological Theory",
+   "instructors": [
+    "Damon Mayrl"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 225",
+   "section": "A",
+   "title": "Tax Policy and Society",
+   "instructors": [
+    "Steven Karceski"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 20,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 236",
+   "section": "A",
+   "title": "American Religion and Society",
+   "instructors": [
+    "Damon Mayrl"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 262",
+   "section": "A",
+   "title": "Comparative Perspectives on Inequality",
+   "instructors": [
+    "Christel Kesler"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 271",
+   "section": "A",
+   "title": "Introduction to Sociological Research Methods",
+   "instructors": [
+    "Christel Kesler"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 317",
+   "section": "A",
+   "title": "Practice of Policymaking",
+   "instructors": [
+    "Steven Karceski"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 319",
+   "section": "A",
+   "title": "Population Problems",
+   "instructors": [
+    "Nicole Denier"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 14,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 325",
+   "section": "A",
+   "title": "Future of Work",
+   "instructors": [
+    "Nicole Denier"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 15,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 345",
+   "section": "A",
+   "title": "Current Topics in Sociology",
+   "instructors": [
+    "Luis Tenorio"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 367",
+   "section": "A",
+   "title": "Art and Science of Data Analysis",
+   "instructors": [
+    "Nicole Denier"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SO 461",
+   "section": "A",
+   "title": "Policy Lab Practicum",
+   "instructors": [
+    "Nicholas Jacobs"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "GO 461-A",
+    "PO 461-A",
+    "SO 461-A"
+   ],
+   "dept": "Sociology"
+  },
+  {
+   "code": "SP 125",
+   "section": "A",
+   "title": "Elementary Spanish I",
+   "instructors": [
+    "Anna Tybinko"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 126",
+   "section": "A",
+   "title": "Elementary Spanish II",
+   "instructors": [
+    "Emma Jasnoch"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "08:00",
+     "endTime": "08:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 126",
+   "section": "B",
+   "title": "Elementary Spanish II",
+   "instructors": [
+    "Emma Jasnoch"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 126",
+   "section": "D",
+   "title": "Elementary Spanish II",
+   "instructors": [
+    "Ana Almeyda-Cohen"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 126",
+   "section": "E",
+   "title": "Elementary Spanish II",
+   "instructors": [
+    "Emma Jasnoch"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127",
+   "section": "A",
+   "title": "Intermediate Spanish I",
+   "instructors": [
+    "Javier Zapata Claveria"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127",
+   "section": "B",
+   "title": "Intermediate Spanish I",
+   "instructors": [
+    "Javier Zapata Claveria"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127",
+   "section": "C",
+   "title": "Intermediate Spanish I",
+   "instructors": [
+    "Brett White"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127",
+   "section": "D",
+   "title": "Intermediate Spanish I",
+   "instructors": [
+    "Brett White"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127",
+   "section": "E",
+   "title": "Intermediate Spanish I",
+   "instructors": [
+    "Damaris Mayans"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "12:00",
+     "endTime": "12:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 127H",
+   "section": "A",
+   "title": "Spanish Language for Heritage Learners",
+   "instructors": [
+    "Sandra Bernal Heredia"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 128",
+   "section": "A",
+   "title": "Conversation, Composition, and Culture",
+   "instructors": [
+    "Luis Millones"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 128",
+   "section": "B",
+   "title": "Conversation, Composition, and Culture",
+   "instructors": [
+    "Hector Ramos Flores"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 131H",
+   "section": "A",
+   "title": "Spanish Composition for Heritage Learners",
+   "instructors": [
+    "Sandra Bernal Heredia"
+   ],
+   "seatsTotal": 10,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 135A",
+   "section": "A",
+   "title": "Introduction to Critical Analysis: Eco-Fiction and Eco-Thought",
+   "instructors": [
+    "Luis Millones"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 135D",
+   "section": "A",
+   "title": "Introduction to Critical Analysis: Visibility and Mobility",
+   "instructors": [
+    "Brett White"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 231",
+   "section": "A",
+   "title": "Advanced Spanish",
+   "instructors": [
+    "Damaris Mayans"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MTWR",
+     "startTime": "11:00",
+     "endTime": "11:50",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 254",
+   "section": "A",
+   "title": "Aqui estamos: U.S. Latinx in the 20th and 21st Centuries (in English)",
+   "instructors": [
+    "Hector Ramos Flores"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 253-A",
+    "LA 255-A",
+    "SP 254-A"
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 320",
+   "section": "A",
+   "title": "Indigenous Futurisms of the Americas",
+   "instructors": [
+    "Sandra Bernal Heredia"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 336",
+   "section": "A",
+   "title": "Bad Women and B-Films in Contemporary Latin America",
+   "instructors": [
+    "Ana Almeyda-Cohen"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 342",
+   "section": "A",
+   "title": "Spanish Metropolis: Colonialism, Empire, and the Modern City",
+   "instructors": [
+    "Anna Tybinko"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "SP 498",
+   "section": "A",
+   "title": "Medical Spanish",
+   "instructors": [
+    "Dean Allbritton"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 12,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Spanish"
+  },
+  {
+   "code": "ST 112",
+   "section": "A",
+   "title": "Science, Technology, and Society",
+   "instructors": [
+    "Thom Klepach"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "08:00",
+     "endTime": "09:15",
+     "location": ""
+    }
+   ],
+   "dept": "Science, Technology and Society"
+  },
+  {
+   "code": "ST 112",
+   "section": "B",
+   "title": "Science, Technology, and Society",
+   "instructors": [
+    "Thom Klepach"
+   ],
+   "seatsTotal": 5,
+   "seatsFilled": 5,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Science, Technology and Society"
+  },
+  {
+   "code": "ST 112",
+   "section": "C",
+   "title": "Science, Technology, and Society",
+   "instructors": [
+    "Prerna Srigyan"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Science, Technology and Society"
+  },
+  {
+   "code": "ST 120D",
+   "section": "A",
+   "title": "Artificial Intelligence and Society: Exploring Use and Misuse",
+   "instructors": [
+    "Kara Kugelmeyer"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Science, Technology and Society"
+  },
+  {
+   "code": "ST 236",
+   "section": "A",
+   "title": "Concepts and Methods in STS",
+   "instructors": [
+    "Caroline Cunfer"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 7,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Science, Technology and Society"
+  },
+  {
+   "code": "ST 252",
+   "section": "A",
+   "title": "Medicine and Visual Culture",
+   "instructors": [
+    "Tanya Sheehan"
+   ],
+   "seatsTotal": 24,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "WF",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AR 252-A",
+    "ST 252-A"
+   ],
+   "dept": "Art"
+  },
+  {
+   "code": "ST 265",
+   "section": "A",
+   "title": "AI and Inequality",
+   "instructors": [
+    "Farah Qureshi"
+   ],
+   "seatsTotal": 18,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 265-A",
+    "ST 265-A"
+   ],
+   "dept": "Anthropology"
+  },
+  {
+   "code": "ST 323",
+   "section": "A",
+   "title": "Medicine, Religion, and Bioethics",
+   "instructors": [
+    "Britt Halvorson"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 15,
+   "status": "C",
+   "rawStatus": "Waitlist",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AY 323-A",
+    "GS 323-A",
+    "ST 323-A"
+   ],
+   "dept": "Anthropology"
+  },
+  {
+   "code": "ST 352",
+   "section": "A",
+   "title": "Theorizing Medicine: Critical Race Studies to Trans of Color Critique",
+   "instructors": [
+    "Jay Sibara"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "WF",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ST 352-A",
+    "WG 352-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "ST 398M",
+   "section": "A",
+   "title": "Reproductive Justice",
+   "instructors": [
+    "Caroline Cunfer"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 239-A",
+    "ST 398M-A",
+    "WG 236-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "TD 021",
+   "section": "A",
+   "title": "Intermediate Dance: Techniques in Context",
+   "instructors": [
+    "Kate Marchessault"
+   ],
+   "seatsTotal": 8,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 0,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "16:00",
+     "endTime": "17:30",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 139",
+   "section": "A",
+   "title": "Stagecraft I",
+   "instructors": [
+    "John Ervin"
+   ],
+   "seatsTotal": 4,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 139",
+   "section": "B",
+   "title": "Stagecraft I",
+   "instructors": [
+    "John Ervin"
+   ],
+   "seatsTotal": 4,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 139",
+   "section": "C",
+   "title": "Stagecraft I",
+   "instructors": [
+    "John Ervin"
+   ],
+   "seatsTotal": 4,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "R",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 141",
+   "section": "A",
+   "title": "Beginning Playwriting",
+   "instructors": [
+    "Bess Welden"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 3,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:30",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 164",
+   "section": "A",
+   "title": "Applied Performance/Production",
+   "instructors": [
+    "Matthew Cumbie"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "creditsMax": 2,
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 221",
+   "section": "A",
+   "title": "Intermediate Dance: Techniques in Context",
+   "instructors": [
+    "Matthew Cumbie"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 19,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 2,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "16:00",
+     "endTime": "17:30",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 239",
+   "section": "A",
+   "title": "Stagecraft II",
+   "instructors": [
+    "John Ervin"
+   ],
+   "seatsTotal": 4,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "F",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 255",
+   "section": "A",
+   "title": "Philosophy of Movement, Dance, and Mind",
+   "instructors": [
+    "Ben Baker"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 20,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "PL 255-A",
+    "TD 255-A"
+   ],
+   "dept": "Philosophy"
+  },
+  {
+   "code": "TD 262",
+   "section": "A",
+   "title": "Colby Collaborative Company: Sanctuary for the Slowed Heart",
+   "instructors": [
+    "Rachel Anderson-Rabern"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:30",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 264C",
+   "section": "A",
+   "title": "Theater Company: Les Misérables",
+   "instructors": [
+    "Jim Thurston"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "creditsMax": 3,
+   "schedule": [
+    {
+     "days": "WR",
+     "startTime": "18:00",
+     "endTime": "21:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 271",
+   "section": "A",
+   "title": "Acting II",
+   "instructors": [
+    "Bess Welden"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 281",
+   "section": "B",
+   "title": "Directing",
+   "instructors": [
+    "Rachel Anderson-Rabern"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 5,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 285",
+   "section": "A",
+   "title": "Choreographic Process",
+   "instructors": [
+    "Matthew Cumbie"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 3,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "14:30",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 321",
+   "section": "A",
+   "title": "Advanced Dance: Contemporary Technique",
+   "instructors": [
+    "Scott McPheeters"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "16:00",
+     "endTime": "17:30",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 322",
+   "section": "A",
+   "title": "Space is the Place: Critical Topics in Performance Studies",
+   "instructors": [
+    "Gwyneth Shanks"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AR 322-A",
+    "TD 322-A"
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 339",
+   "section": "A",
+   "title": "Stagecraft III",
+   "instructors": [
+    "John Ervin"
+   ],
+   "seatsTotal": 4,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "TD 365",
+   "section": "A",
+   "title": "Advanced Topics in Design: Architectural Imaging",
+   "instructors": [
+    "Jim Thurston"
+   ],
+   "seatsTotal": 12,
+   "seatsFilled": 4,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "14:30",
+     "endTime": "16:00",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AR 267-A",
+    "TD 365-A"
+   ],
+   "dept": "Performance, Theater, and Dance"
+  },
+  {
+   "code": "WD 112",
+   "section": "A",
+   "title": "Writers' Workshop",
+   "instructors": [
+    "Ghada Gherwash"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 13,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 1,
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115C",
+   "section": "A",
+   "title": "First-Year Writing: Reimagining the Essay",
+   "instructors": [
+    "Elizabeth Ketner"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115D",
+   "section": "A",
+   "title": "First-Year Writing: Food for Thought",
+   "instructors": [
+    "Elisabeth Fairfield"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "09:00",
+     "endTime": "09:50",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115D",
+   "section": "B",
+   "title": "First-Year Writing: Food for Thought",
+   "instructors": [
+    "Elisabeth Fairfield"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "10:00",
+     "endTime": "10:50",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115S",
+   "section": "A",
+   "title": "First-Year Writing: Writing about STEM Writing",
+   "instructors": [
+    "Rebecca Taylor"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115T",
+   "section": "A",
+   "title": "First-year Writing: Monster Theory Across Genres",
+   "instructors": [
+    "Patti Miller"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "11:00",
+     "endTime": "12:15",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115T",
+   "section": "B",
+   "title": "First-year Writing: Monster Theory Across Genres",
+   "instructors": [
+    "Patti Miller"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115U",
+   "section": "A",
+   "title": "First-Year Writing: The Public Conversation",
+   "instructors": [
+    "Hillory Oakes"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 115V",
+   "section": "A",
+   "title": "First-Year Writing: Writing and Communication in the Age of the Internet",
+   "instructors": [
+    "Aaron Thibodeau"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MWF",
+     "startTime": "14:00",
+     "endTime": "14:50",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 120A",
+   "section": "A",
+   "title": "Language, Thought, and Writing: Literary Conversations",
+   "instructors": [
+    "Elizabeth Ketner"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 203",
+   "section": "A",
+   "title": "Generative AI and Writing",
+   "instructors": [
+    "Elisabeth Fairfield"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 11,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "T",
+     "startTime": "19:30",
+     "endTime": "21:30",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WD 214",
+   "section": "A",
+   "title": "Tutoring Writing in Theory and Practice",
+   "instructors": [
+    "Ghada Gherwash"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "MW",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "dept": "Writing Department"
+  },
+  {
+   "code": "WG 101",
+   "section": "A",
+   "title": "Introduction to Women's, Gender, and Sexuality Studies",
+   "instructors": [
+    "Jay Sibara"
+   ],
+   "seatsTotal": 30,
+   "seatsFilled": 0,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "WF",
+     "startTime": "14:30",
+     "endTime": "15:45",
+     "location": ""
+    }
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "WG 215",
+   "section": "A",
+   "title": "Indian Matchmaking",
+   "instructors": [
+    "Sonja Thomas"
+   ],
+   "seatsTotal": 25,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "09:30",
+     "endTime": "10:45",
+     "location": ""
+    }
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "WG 236",
+   "section": "A",
+   "title": "Reproductive Justice",
+   "instructors": [
+    "Caroline Cunfer"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 9,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 239-A",
+    "ST 398M-A",
+    "WG 236-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "WG 328",
+   "section": "A",
+   "title": "Black Girlhood Studies",
+   "instructors": [
+    "Sonya Donaldson"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 2,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "W",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AA 328-A",
+    "WG 328-A"
+   ],
+   "dept": "African-American Studies"
+  },
+  {
+   "code": "WG 338",
+   "section": "A",
+   "title": "Indigeneous Storytellers: Gender and Sexuality",
+   "instructors": [
+    "Laura Sachiko Fugikawa"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 1,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "AM 338-A",
+    "WG 338-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "WG 351",
+   "section": "A",
+   "title": "Desiring Asia: Gender and Sexuality in East Asia",
+   "instructors": [
+    "Inga Diederich"
+   ],
+   "seatsTotal": 16,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "TR",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "EA 351-A",
+    "HI 351-A",
+    "WG 351-A"
+   ],
+   "dept": "History"
+  },
+  {
+   "code": "WG 352",
+   "section": "A",
+   "title": "Theorizing Medicine: Critical Race Studies to Trans of Color Critique",
+   "instructors": [
+    "Jay Sibara"
+   ],
+   "seatsTotal": 15,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "WF",
+     "startTime": "13:00",
+     "endTime": "14:15",
+     "location": ""
+    }
+   ],
+   "crossList": [
+    "ST 352-A",
+    "WG 352-A"
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
+  },
+  {
+   "code": "WG 493",
+   "section": "A",
+   "title": "Sem: Capstone in WGSS",
+   "instructors": [
+    "Sonja Thomas"
+   ],
+   "seatsTotal": 20,
+   "seatsFilled": 6,
+   "status": "O",
+   "rawStatus": "Open",
+   "credits": 4,
+   "schedule": [
+    {
+     "days": "M",
+     "startTime": "13:00",
+     "endTime": "15:30",
+     "location": ""
+    }
+   ],
+   "dept": "Women's, Gender, and Sexuality Studies"
   }
  ]
 };
