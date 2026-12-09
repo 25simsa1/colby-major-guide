@@ -1,11 +1,11 @@
 /* ColbyMajorGuide: the shared layer every page loads after data.js.
  * Program lookup, the course codes pulled out of each route, the "courses I've
  * taken" list (and its tray, on the pages that carry one), and window.CMG, the
- * small surface plan.js, planner.js, seats.js, timetable.js and report.js read. */
+ * small surface plan.js, planner.js and report.js read. */
 
-import { deriveSlots, progressWith } from './slots.js';
+import { deriveSlots, progressWith, electiveSlot } from './slots.js';
 import { areasFrom, tagsOf } from './areas.js';
-import { TITLES, JAN } from '../titles.js';
+import { TITLES, JAN } from '../courses.js';
 
 (function () {
   'use strict';
@@ -109,7 +109,7 @@ import { TITLES, JAN } from '../titles.js';
             var lastCode = run.pop();
             flush();
             run = lastCode ? [lastCode] : []; seps = ['or'];
-          } else if (sep.length > 45 || /\band\b|;|\.|[()]/.test(sep)) flush(); else seps.push(sep);   /* a bracket is an aside, not a choice */
+          } else if (sep.length > 45 || /\band\b|\bplus\b|;|\.|[()]/.test(sep)) flush(); else seps.push(sep);   /* a bracket is an aside, not a choice */
         }
         if (code && run.indexOf(code) === -1) run.push(code);
         prevEnd = m.index + m[0].length;
@@ -122,11 +122,26 @@ import { TITLES, JAN } from '../titles.js';
   /* What a program actually requires: each choice once, and nothing the route marks
      as optional ("Honours students run CS 483/484"). A course in a sentence about
      honours, options or recommendations is not counted against anyone. */
-  var OPTIONAL = /honou?rs|optional|recommend|if you|students who|may also/i;
+  var OPTIONAL = /honou?rs|optional|recommend|if you|students who|may also|may count|can be one|can count|not counted/i;
   var UNITS = Object.create(null);
+  /* "two from 120C, 219, 223", "One of CS 341, 343, 346": the courses after are a
+     menu, met by any N of them, so they are one choice of N, not N+ requirements */
+  var CHOICE = /\b(one|two|three|four|five|six)\b(?![^;.:]*\b(?:credits?|hours?|semesters?)\b)[^;.:]{0,60}?\b(?:from|of)\b[^;.]*$/i;
+  var CHOICES = Object.create(null);    /* program id -> [{ n, list }] */
+  var NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  /* the last "N ... from" before a code owns it: "one biology course from 225, 276,
+     and one course from PS 352F" is two menus, not one */
+  function nearestMenu(lead) {
+    var re = /\b(one|two|three|four|five|six)\b/gi, m, best = null;
+    while ((m = re.exec(lead)) !== null) {
+      var r = CHOICE.exec(lead.slice(m.index));
+      if (r && r.index === 0) best = { n: NUMW[m[1].toLowerCase()], at: m.index };
+    }
+    return best;
+  }
   function requiredUnits(p) {
     if (UNITS[p.id]) return UNITS[p.id];
-    var rows = stageCodeMap(p), opt = Object.create(null), groups = altGroups(p);
+    var rows = stageCodeMap(p), opt = Object.create(null), groups = altGroups(p), choices = {}, menu = {}, outside = {};
     p.path.forEach(function (st, si) {
       var html = st.what, re = /<span class="code">[^<]+<\/span>/g, m, idx = 0;
       while ((m = re.exec(html)) !== null) {
@@ -134,8 +149,21 @@ import { TITLES, JAN } from '../titles.js';
         var from = html.lastIndexOf('.', m.index), to = html.indexOf('.', m.index + m[0].length);
         var sentence = html.slice(from + 1, to < 0 ? html.length : to);
         if (cs && OPTIONAL.test(sentence)) cs.forEach(function (c) { opt[c] = true; });
+        /* the clause this code sits in, and the words before its first code */
+        var cFrom = Math.max(html.lastIndexOf(';', m.index), html.lastIndexOf('.', m.index));
+        /* the clause up to this code: "CH 341 and 342, two courses from 261/263" puts
+           261 and 263 in a menu, and leaves 341 and 342 required */
+        var lead = html.slice(cFrom + 1, m.index).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ');
+        var ch = cs && nearestMenu(lead);
+        if (ch && /\bplus\b/i.test(lead.slice(ch.at))) ch = null;   /* "two from A, B, plus C": C is its own */
+        if (ch) {
+          var key = si + ':' + cFrom + ':' + ch.at, c0 = choices[key] || (choices[key] = { n: ch.n, list: [] });
+          cs.forEach(function (c) { menu[c] = true; if (c0.list.indexOf(c) === -1) c0.list.push(c); });
+        } else if (cs) cs.forEach(function (c) { outside[c] = true; });
       }
     });
+    CHOICES[p.id] = Object.keys(choices).map(function (k) { return choices[k]; });
+    Object.keys(menu).forEach(function (c) { if (!outside[c]) opt[c] = true; });
     var units = [], seen = Object.create(null);
     (PROGRAM_COURSES[p.id] || []).forEach(function (c) {
       if (opt[c] || seen[c]) return;
@@ -152,6 +180,18 @@ import { TITLES, JAN } from '../titles.js';
   /* the open requirements each route leaves ("one Colby computer science course"),
      read from the prose by slots.js: the database of which courses count where */
   var SLOTS = deriveSlots(PROGRAMS);
+  PROGRAMS.forEach(function (p) {
+    var sl = SLOTS[p.id] || (SLOTS[p.id] = []);
+    requiredUnits(p);
+    /* a menu becomes a slot, unless slots.js already read the same menu */
+    CHOICES[p.id].forEach(function (c) {
+      var bases = c.list.map(base);
+      if (sl.some(function (s) { return s.list && s.list.some(function (x) { return bases.indexOf(x) !== -1; }); })) return;
+      sl.push({ label: c.n + ' from ' + c.list.join(', '), n: Math.min(c.n, bases.length), prefixes: [], min: 0, max: 999, list: bases });
+    });
+    var gap = electiveSlot(p, requiredUnits(p).length + sl.reduce(function (t, s) { return t + s.n; }, 0));
+    if (gap) sl.push(gap);
+  });
 
   /* named courses plus open slots; has(code) is 'done', 'going' or nothing */
   function progressFor(id, codes, has) {

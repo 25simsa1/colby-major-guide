@@ -31,7 +31,15 @@ jobs:
       - name: Verify data and build
         run: npm run build
       - name: Install browser
-        run: npx playwright install --with-deps chromium
+        # normally ~2 min; a stuck apt mirror or download once hung it until the job timed
+        # out, so each attempt gets 4 minutes and a stuck one is retried
+        timeout-minutes: 12
+        run: |
+          for attempt in 1 2 3; do
+            timeout 240 npx playwright install --with-deps chromium && exit 0
+            echo "Browser install attempt $attempt failed or stalled; retrying"
+          done
+          exit 1
       - name: Smoke tests (desktop + phone)
         run: npm run test:e2e
       - name: Upload traces from failed tests

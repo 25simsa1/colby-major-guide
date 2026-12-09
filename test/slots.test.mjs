@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { deriveSlots, progressWith, fits } from '../src/components/slots.js';
+import { deriveSlots, progressWith, fits, electiveSlot } from '../src/components/slots.js';
 
 const ctx = {};
 runInNewContext(readFileSync(new URL('../src/data.js', import.meta.url), 'utf8') + ';globalThis.P = PROGRAMS', ctx);
@@ -54,4 +54,17 @@ test('a seminar the route asks for in words becomes a slot; one it names by numb
   const aas = SLOTS.aas.find((s) => s.seminar);
   assert.ok(fits(aas, 'HI 351') && fits(aas, 'AA 410') && !fits(aas, 'AA 251'), '300- or 400-level, any department');
   assert.ok(!SLOTS.religion.some((s) => s.seminar), '"a single course may count for ... seminar" is a rule');
+});
+
+test('Economics counts its three electives: 10 courses, not 7', () => {
+  const econ = ctx.P.find((p) => p.id === 'econ');
+  const gap = electiveSlot(econ, 7);
+  assert.equal(gap.n, 3);
+  assert.ok(fits(gap, 'EC 351'));
+  const named = ['EC 133', 'EC 223', 'EC 134', 'EC 225', 'EC 224', 'EC 325'];
+  const taken = [...named, 'EC 351', 'EC 372'];
+  const pr = progressWith(named, [...SLOTS.econ, gap], taken, (c) => (taken.includes(c) ? 'done' : null));
+  assert.equal(pr.total, 10);
+  assert.equal(pr.done, 8);
+  assert.equal(electiveSlot(econ, 10), null);
 });

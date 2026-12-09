@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Resources · ColbyMajorGuide</title>
+<meta name="description" content="Every major, concentration and minor at Colby College charted as one network: shared gateway courses, joint degrees, and the rules that lock majors out of each other.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%23002169%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M24%203a21%2021%200%201%200%200%2042a21%2021%200%201%200%200-42zm0%205.5a15.5%2015.5%200%201%201%200%2031a15.5%2015.5%200%201%201%200-31z%22%2F%3E%3Cpath%20d%3D%22M24%2010%2029%2024%2024%2038%2019%2024z%20M10%2024%2024%2019.5%2038%2024%2024%2028.5z%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%223%22%20fill%3D%22%23002169%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#002169">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ColbyMajorGuide: the Colby program chart">
+<meta property="og:description" content="All 100 Colby College programs charted as one network: shared gateway courses, joint degrees, the rules that lock majors out of each other, and everything every student owes whichever major they pick.">
+<meta property="og:image" content="https://colbymajorguide.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Colby program chart: 101 programs in three coloured territories, linked by shared requirements.">
+<meta property="og:url" content="https://colbymajorguide.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="preload" href="/fonts/archivo-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/azeret-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles/site.css">
+</head>
+<body>
+
+<div class="masthead">
+<canvas id="flow" aria-hidden="true"></canvas>
+<header class="head">
+  <a class="head__brand" href="./">
+    <img class="head__logo" src="/colby-wordmark.png" width="480" height="238"
+         alt="Colby" fetchpriority="high">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" hidden><path fill-rule="evenodd" d="M24 2.5a21.5 21.5 0 1 0 0 43a21.5 21.5 0 1 0 0-43zm0 4a17.5 17.5 0 1 1 0 35a17.5 17.5 0 1 1 0-35z"/><path d="M24 11.5 27.6 24 24 36.5 20.4 24z M11.5 24 24 20.4 36.5 24 24 27.6z" opacity=".5"/><path d="M24 4.5 28.2 24h-8.4z"/><circle cx="24" cy="24" r="2.6" fill="var(--ground)"/></svg>
+    <span class="head__mark"><b>Major</b>Guide</span>
+  </a>
+  <div class="head__meta">
+    <span class="tag-unofficial" title="Not a Colby College publication">Unofficial</span>
+    <nav class="head__nav" aria-label="Pages"><a href="./">Map</a><a href="plan.html">Your plan</a><a href="programs.html">Programs</a><a href="requirements.html">Requirements</a><a href="resources.html" aria-current="page">Resources</a></nav>
+  </div>
+</header>
+  <section class="shell title">
+    <h1 class="lift" style="--i:0">Resources</h1>
+    <p class="title__lede lift" style="--i:1">The Registrar&rsquo;s forms for declaring or changing a major, minor or concentration, and for requesting a transcript, with how to file each one.</p>
+  </section>
+</div>
+
+<main id="top">
+  <section class="shell datum privacy res" id="resources" aria-labelledby="resources-h">
+    <h2 id="resources-h" class="res__h">What do you need to do?</h2>
+    <p>Pick the card that fits, download its form, then return it using the steps below.</p>
+
+    <div class="res__cards">
+      <article class="res__card">
+        <p class="res__when">First time</p>
+        <h3>Declare a major, minor or concentration</h3>
+        <p>For your first declaration.</p>
+        <dl class="res__facts"><dt>Signatures</dt><dd>Only yours</dd><dt>Form</dt><dd>Initial Declaration, rev. 02/26</dd></dl>
+        <a class="cta__btn privacy__btn res__btn" href="/forms/Program-of-Study-Initial-Declaration-2026.pdf" download>Download form (PDF)</a>
+      </article>
+      <article class="res__card">
+        <p class="res__when">Already declared</p>
+        <h3>Add or drop a program</h3>
+        <p>Change a major, minor or concentration already on your record.</p>
+        <dl class="res__facts"><dt>Signatures</dt><dd>Yours, plus the department chair of each program you add</dd><dt>Form</dt><dd>Change Request, rev. 02/25</dd></dl>
+        <a class="cta__btn privacy__btn res__btn" href="/forms/Program-of-Study-Change-2-2025.pdf" download>Download form (PDF)</a>
+      </article>
+      <article class="res__card">
+        <p class="res__when">Left Colby</p>
+        <h3>Request a transcript</h3>
+        <p>For former students. Free; allow at least three business days.</p>
+        <dl class="res__facts"><dt>Signatures</dt><dd>Only yours</dd><dt>Form</dt><dd>Transcript Request, rev. 12/2025</dd></dl>
+        <a class="cta__btn privacy__btn res__btn" href="/forms/Transcript-Req-Former-Stu-2026.pdf" download>Download form (PDF)</a>
+      </article>
+    </div>
+    <p class="spec">These copies can go out of date. The Registrar&rsquo;s <a href="https://www.colby.edu/people/offices-directory/registrar/resources/forms-for-students/">Forms for Students</a> page always has the current versions, and other forms too.</p>
+
+    <div class="res__return">
+    <h2 class="res__h">How to return a form</h2>
+    <ol class="res__steps">
+      <li><b>Fill it out.</b> Print it if needed; the PDF opens in any browser or in Adobe Reader.</li>
+      <li><b>Get the signatures</b> the card above lists.</li>
+      <li><b>Send it to the Registrar&rsquo;s Office</b>, whichever way is easiest:
+        <ul class="res__ways">
+          <li><span>Email a scan</span> <a href="mailto:registrar@colby.edu">registrar@colby.edu</a></li>
+          <li><span>In person</span> Eustis 201</li>
+          <li><span>Mail</span> 4620 Mayflower Hill, Waterville, ME 04901</li>
+          <li><span>Fax</span> 207-859-4623</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="spec">Deadlines or restrictions may apply: check the Registrar&rsquo;s Critical Dates and the form itself.</p>
+    </div>
+
+    <h2 class="res__h">Questions</h2>
+    <div class="res__faq">
+      <details><summary>How many programs can I declare?</summary>
+        <p>Up to two majors and one minor, or one major and two minors. A concentration sits inside a major.</p></details>
+      <details><summary>Who signs when I add a program?</summary>
+        <p>The chair of the department you are adding. If you add two programs, each chair signs. Dropping a program needs only your signature.</p></details>
+      <details><summary>Which programs can I combine?</summary>
+        <p>Some majors exclude each other; Economics and Economics: Financial Markets, for example. The <a href="./">map</a> and each <a href="programs.html">program</a> card list those rules, and <a href="plan.html">Your plan</a> shows how far along you already are.</p></details>
+      <details><summary>How do I get a transcript sent?</summary>
+        <p>On the Transcript Request form choose electronic (official) delivery by email, a mailed copy, or an unofficial fax. Transcripts are free, and you are emailed when they are sent. Allow at least three business days, longer at the end of a semester, during registration and over holidays.</p></details>
+      <details><summary>Do my transfer credits count on the transcript?</summary>
+        <p>They may appear on a Colby transcript, but they are official only on a transcript from the school where you earned them.</p></details>
+      <details><summary>Who can I ask?</summary>
+        <p>The Registrar&rsquo;s Office: <a href="mailto:registrar@colby.edu">registrar@colby.edu</a>, 207-859-4620. Your advisor and the department chair can tell you whether a program fits your plan.</p></details>
+      <details><summary>Something wrong on this site?</summary>
+        <p>This guide is an unofficial student project. If a requirement, count or link looks wrong, tell us through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSc-LKfysp0AGPUzgeef5yAvJhoDNCclltbYyZ8KQVwsVgkPvQ/viewform" target="_blank" rel="noopener">feedback form</a>.</p></details>
+    </div>
+  </section>
+</main>
+
+  <!-- footer -->
+
+<script type="module" src="../components/flow.js"></script>
+</body>
+</html>
